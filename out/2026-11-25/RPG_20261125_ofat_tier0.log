@@ -1,0 +1,19 @@
+intermediate_p3_e2_rule: 50/400, states=1533, seconds=49
+complex_p3_e1_rule: 50/400, states=1000, seconds=68
+intermediate_p3_e2_rule: 100/400, states=3092, seconds=99
+complex_p3_e1_rule: 100/400, states=1969, seconds=133
+intermediate_p3_e2_rule: 150/400, states=4641, seconds=150
+intermediate_p3_e2_rule: 200/400, states=6191, seconds=200
+complex_p3_e1_rule: 150/400, states=2973, seconds=201
+intermediate_p3_e2_rule: 250/400, states=7724, seconds=250
+complex_p3_e1_rule: 200/400, states=4016, seconds=270
+intermediate_p3_e2_rule: 300/400, states=9261, seconds=298
+complex_p3_e1_rule: 250/400, states=5050, seconds=336
+intermediate_p3_e2_rule: 350/400, states=10792, seconds=345
+intermediate_p3_e2_rule: 400/400, states=12322, seconds=391
+COMPLETE {"tag": "intermediate_p3_e2_rule", "kind": "intermediate", "party": 3, "enemies": 2, "policy": "rule", "states": 12321, "initial_probes": 1, "continuations": 788608, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 400, "seconds": 391.3279999999795}
+complex_p3_e1_rule: 300/400, states=6071, seconds=400
+complex_p3_e1_rule: 350/400, states=7091, seconds=459
+complex_p3_e1_rule: 400/400, states=8103, seconds=517
+COMPLETE {"tag": "complex_p3_e1_rule", "kind": "complex", "party": 3, "enemies": 1, "policy": "rule", "states": 8102, "initial_probes": 1, "continuations": 518592, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 380, "seconds": 517.4370000000345}
+[('env_complex', 'out\\RPG_20261125_ofat\\env_complex\\complex_p3_e1_rule', 'new'), ('enemy2', 'out\\RPG_20261125_ofat\\enemy2\\intermediate_p3_e2_rule', 'new')]

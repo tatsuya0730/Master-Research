@@ -1,0 +1,2 @@
+VERIFY passed: baseline parity, indicator parity, restore reproducibility
+ALL COMPLETE [('env_simple', 916, False), ('baseline', 3563, False), ('env_complex', 2453, False), ('enemy2', 3676, False), ('enemy3', 3692, True), ('actions2', 4496, False), ('actions3', 5910, False)]

@@ -1,0 +1,56 @@
+VERIFY passed: baseline parity, indicator parity, restore reproducibility
+intermediate_p3_e1_rule: 50/400, states=1852, seconds=60
+intermediate_p3_e1_rule: 50/400, states=2422, seconds=106
+intermediate_p3_e1_rule: 100/400, states=3759, seconds=124
+intermediate_p3_e1_rule: 150/400, states=5717, seconds=189
+intermediate_p3_e1_rule: 100/400, states=4865, seconds=215
+intermediate_p3_e1_rule: 200/400, states=7617, seconds=252
+intermediate_p3_e1_rule: 250/400, states=9496, seconds=316
+intermediate_p3_e1_rule: 150/400, states=7300, seconds=321
+intermediate_p3_e1_rule: 300/400, states=11383, seconds=389
+intermediate_p3_e1_rule: 200/400, states=9808, seconds=451
+intermediate_p3_e1_rule: 350/400, states=13287, seconds=462
+intermediate_p3_e1_rule: 400/400, states=15102, seconds=533
+COMPLETE {"tag": "intermediate_p3_e1_rule", "kind": "intermediate", "party": 3, "enemies": 1, "policy": "rule", "states": 15101, "initial_probes": 1, "continuations": 966528, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 111, "seconds": 533.344000000041}
+intermediate_p3_e1_rule: 250/400, states=12234, seconds=573
+intermediate_p3_e1_rule: 300/400, states=14628, seconds=691
+intermediate_p3_e1_rule: 350/400, states=17123, seconds=803
+intermediate_p3_e1_rule: 400/400, states=19586, seconds=911
+COMPLETE {"tag": "intermediate_p3_e1_rule", "kind": "intermediate", "party": 3, "enemies": 1, "policy": "rule", "states": 19585, "initial_probes": 1, "continuations": 1253504, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 229, "seconds": 911.3910000000615}
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1116-1220-0_26.1116.1220.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\concurrent\futures\process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tatsu\Master-Research\RPG_20261125_ofat.py", line 74, in run
+    old.run_condition(index, kind, 3, enemies, 'rule', root=ROOT/tag)
+  File "C:\Users\tatsu\Master-Research\RPG_20261124.py", line 372, in run_condition
+    b.step()
+  File "C:\Users\tatsu\Master-Research\RPG_20261125_ofat.py", line 44, in step
+    return old.ExperimentBattle.step(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tatsu\Master-Research\RPG_20261125_ofat.py", line 44, in step
+    return old.ExperimentBattle.step(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tatsu\Master-Research\RPG_20261125_ofat.py", line 44, in step
+    return old.ExperimentBattle.step(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 989 more times]
+RecursionError: maximum recursion depth exceeded
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\tatsu\Master-Research\RPG_20261125_ofat.py", line 155, in <module>
+    
+  File "C:\Users\tatsu\Master-Research\RPG_20261125_ofat.py", line 149, in main
+    with ProcessPoolExecutor(max_workers=4) as pool:
+                                                     
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1116-1220-0_26.1116.1220.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1116-1220-0_26.1116.1220.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+RecursionError: maximum recursion depth exceeded
