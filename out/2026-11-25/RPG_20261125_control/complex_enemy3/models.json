@@ -1,0 +1,56 @@
+{
+  "kind": "complex",
+  "arm": "enemy3",
+  "models": {
+    "hp": {
+      "keys": [
+        "hp"
+      ],
+      "center": [
+        0.33437058202229475
+      ],
+      "scale": [
+        0.27421425902755864
+      ],
+      "constant": 1.0,
+      "degenerate": true
+    },
+    "ltd2": {
+      "keys": [
+        "ltd2"
+      ],
+      "center": [
+        876.7651707873054
+      ],
+      "scale": [
+        249.55911885851918
+      ],
+      "constant": 1.0,
+      "degenerate": true
+    },
+    "time": {
+      "keys": [
+        "time"
+      ],
+      "center": [
+        0.4245660491143775
+      ],
+      "scale": [
+        0.3412316409402073
+      ],
+      "constant": 1.0,
+      "degenerate": true
+    }
+  },
+  "heldout_binary_brier": {
+    "hp": 0.0,
+    "ltd2": 0.0,
+    "time": 0.0
+  },
+  "source_battles": 400,
+  "source_win_rate": 1.0,
+  "source_truncations": 0,
+  "training_median_turns": 21.0,
+  "training_states": 5969,
+  "heldout_states": 2528
+}

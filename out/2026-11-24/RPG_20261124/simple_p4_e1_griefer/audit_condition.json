@@ -1,0 +1,35 @@
+{
+  "tag": "simple_p4_e1_griefer",
+  "states": 2251,
+  "trials": 144064,
+  "coverage": true,
+  "binary_counts": true,
+  "actor_bounds": true,
+  "seed_sequence_unique": true,
+  "seed_range": [
+    1080000000000,
+    1080000144063
+  ],
+  "fingerprint": {
+    "complete.json": [
+      2704,
+      1795532138061971900
+    ],
+    "source_battles.csv": [
+      11054,
+      1795532138031971000
+    ],
+    "state_results.csv": [
+      642639,
+      1795532138060971300
+    ],
+    "sampled_states.jsonl": [
+      1890255,
+      1795532138019971600
+    ],
+    "rollouts.csv": [
+      4087370,
+      1795532138019971600
+    ]
+  }
+}

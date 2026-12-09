@@ -1,0 +1,9 @@
+{
+  "role": "separate synthetic diagnostic states; no model fitting or selection",
+  "hp": "integer apportionment to exactly 10% aggregate HP for each team",
+  "mp": "full or zero; full HP full MP control",
+  "repeats": 64,
+  "caution": "synthetic states need not be reachable under a policy; sampling uncertainty; not representative prevalence",
+  "states": 108,
+  "continuations": 6912
+}

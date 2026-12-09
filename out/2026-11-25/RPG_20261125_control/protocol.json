@@ -1,0 +1,1369 @@
+{
+  "date": "2026-11-25",
+  "conditions": [
+    [
+      0,
+      "simple",
+      "base",
+      1,
+      0
+    ],
+    [
+      1,
+      "simple",
+      "enemy2",
+      2,
+      0
+    ],
+    [
+      2,
+      "simple",
+      "enemy3",
+      3,
+      0
+    ],
+    [
+      3,
+      "simple",
+      "actions2",
+      1,
+      1
+    ],
+    [
+      4,
+      "simple",
+      "actions3",
+      1,
+      2
+    ],
+    [
+      5,
+      "intermediate",
+      "base",
+      1,
+      0
+    ],
+    [
+      6,
+      "intermediate",
+      "enemy2",
+      2,
+      0
+    ],
+    [
+      7,
+      "intermediate",
+      "enemy3",
+      3,
+      0
+    ],
+    [
+      8,
+      "intermediate",
+      "actions2",
+      1,
+      1
+    ],
+    [
+      9,
+      "intermediate",
+      "actions3",
+      1,
+      2
+    ],
+    [
+      10,
+      "complex",
+      "base",
+      1,
+      0
+    ],
+    [
+      11,
+      "complex",
+      "enemy2",
+      2,
+      0
+    ],
+    [
+      12,
+      "complex",
+      "enemy3",
+      3,
+      0
+    ],
+    [
+      13,
+      "complex",
+      "actions2",
+      1,
+      1
+    ],
+    [
+      14,
+      "complex",
+      "actions3",
+      1,
+      2
+    ]
+  ],
+  "hero_policy": "previous rule; complex includes 12% random alternate action",
+  "enemy_actions": {
+    "basic": [
+      "attack"
+    ],
+    "medium": [
+      "attack",
+      "defend",
+      "strong"
+    ],
+    "rich": [
+      "attack",
+      "defend",
+      "strong",
+      "enemy_heal",
+      "self_buff"
+    ]
+  },
+  "costs": {
+    "strong": "6 MP; 1.5x attack",
+    "enemy_heal": "8 MP; 8% target maximum HP rounded",
+    "self_buff": "6 MP; 1.35x attack for casting round and next 2 rounds",
+    "defend": "0 MP; half incoming damage until next own action"
+  },
+  "total_enemy_mp": 60,
+  "total_enemy_hp_attack": "exact integer partition of original totals; armor/speed unchanged per enemy",
+  "environment_changes": "new enemy action sets in every environment; old complex area/charge removed; complex choices now at actual handoff; simple support resolves before simultaneous damage",
+  "calibration": "400 independent random-skill-policy battles per condition; first 280 train, remaining 120 heldout; all pre-terminal end-round states labeled with actual binary eventual outcome, not 64-rollout labels; per-condition univariate logistic fits, equal source-battle weights; constant labels flagged",
+  "reference_policy": "uniform legal skill then uniform legal target, same across all metrics in a condition; depends on condition",
+  "goals": {
+    "level": [
+      [
+        0,
+        0.5
+      ],
+      [
+        1,
+        0.5
+      ]
+    ],
+    "comeback": [
+      [
+        0,
+        0.5
+      ],
+      [
+        0.5,
+        0.25
+      ],
+      [
+        1,
+        0.75
+      ]
+    ]
+  },
+  "horizon": "baseline basic-enemy1 random median duration, from calibration 280 training battles, per environment; minimum 4",
+  "controller": "one-action preview, 4 independent planning draws per legal candidate; minimize squared deviation of expected predicted win probability; no future actual RNG read; legal-order tie break",
+  "main": "400 independent evaluation battles per group; source seeds disjoint from calibration; same seed paired across modes/goals/arms within environment; streams diverge after different actions",
+  "audit": "first 40 main battles per group selected in advance; initial and quarter/half/three-quarter/full-horizon states; 64 fixed-reference continuations per nonterminal checkpoint; terminal states absorb to 0/1; terminal draw/truncation = nonwin",
+  "main_metric": "mean checkpoint squared error to external rollout-estimated q, with absorbing early terminal states; initial included and shared; finite-64 variance bias retained and separately corrected in output",
+  "success": "audited comeback: nonterminal at middle with q<=.35 and actual eventual hero win; this tests middle inferiority then victory, not every detail of full curve",
+  "limit": "primary q is conditional on future fixed random enemy, not controller continuation or optimal play; no claim of human naturalness; immediate-preview controller may be myopic; no factorial interaction estimable",
+  "evaluation_budget": {
+    "source_battles_per_condition": 400,
+    "main_per_group": 400,
+    "audit_battles_per_group": 40,
+    "rollouts": 64,
+    "preview_draws": 4
+  },
+  "configuration": {
+    "simple_base": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 20,
+          "armor": 0,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 140,
+          "mp": 0,
+          "attack": 70,
+          "armor": 0,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 0,
+          "attack": 40,
+          "armor": 0,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 800,
+          "mp": 60,
+          "attack": 80,
+          "armor": 0,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "simple",
+      "party": 3,
+      "enemies": 1,
+      "enemy_tier": 0
+    },
+    "simple_enemy2": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 20,
+          "armor": 0,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 140,
+          "mp": 0,
+          "attack": 70,
+          "armor": 0,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 0,
+          "attack": 40,
+          "armor": 0,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 400,
+          "mp": 30,
+          "attack": 40,
+          "armor": 0,
+          "speed": 27
+        },
+        "enemy1": {
+          "hp": 400,
+          "mp": 30,
+          "attack": 40,
+          "armor": 0,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "simple",
+      "party": 3,
+      "enemies": 2,
+      "enemy_tier": 0
+    },
+    "simple_enemy3": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 20,
+          "armor": 0,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 140,
+          "mp": 0,
+          "attack": 70,
+          "armor": 0,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 0,
+          "attack": 40,
+          "armor": 0,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 267,
+          "mp": 20,
+          "attack": 27,
+          "armor": 0,
+          "speed": 27
+        },
+        "enemy1": {
+          "hp": 267,
+          "mp": 20,
+          "attack": 27,
+          "armor": 0,
+          "speed": 27
+        },
+        "enemy2": {
+          "hp": 266,
+          "mp": 20,
+          "attack": 26,
+          "armor": 0,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "simple",
+      "party": 3,
+      "enemies": 3,
+      "enemy_tier": 0
+    },
+    "simple_actions2": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 20,
+          "armor": 0,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 140,
+          "mp": 0,
+          "attack": 70,
+          "armor": 0,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 0,
+          "attack": 40,
+          "armor": 0,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 800,
+          "mp": 60,
+          "attack": 80,
+          "armor": 0,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "simple",
+      "party": 3,
+      "enemies": 1,
+      "enemy_tier": 1
+    },
+    "simple_actions3": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 20,
+          "armor": 0,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 140,
+          "mp": 0,
+          "attack": 70,
+          "armor": 0,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 0,
+          "attack": 40,
+          "armor": 0,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 800,
+          "mp": 60,
+          "attack": 80,
+          "armor": 0,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "simple",
+      "party": 3,
+      "enemies": 1,
+      "enemy_tier": 2
+    },
+    "intermediate_base": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 65,
+          "armor": 0,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 190,
+          "mp": 100,
+          "attack": 24,
+          "armor": 0,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 120,
+          "attack": 22,
+          "armor": 0,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 3600,
+          "mp": 60,
+          "attack": 80,
+          "armor": 0,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "intermediate",
+      "party": 3,
+      "enemies": 1,
+      "enemy_tier": 0
+    },
+    "intermediate_enemy2": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 65,
+          "armor": 0,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 190,
+          "mp": 100,
+          "attack": 24,
+          "armor": 0,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 120,
+          "attack": 22,
+          "armor": 0,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 1800,
+          "mp": 30,
+          "attack": 40,
+          "armor": 0,
+          "speed": 27
+        },
+        "enemy1": {
+          "hp": 1800,
+          "mp": 30,
+          "attack": 40,
+          "armor": 0,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "intermediate",
+      "party": 3,
+      "enemies": 2,
+      "enemy_tier": 0
+    },
+    "intermediate_enemy3": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 65,
+          "armor": 0,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 190,
+          "mp": 100,
+          "attack": 24,
+          "armor": 0,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 120,
+          "attack": 22,
+          "armor": 0,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 1200,
+          "mp": 20,
+          "attack": 27,
+          "armor": 0,
+          "speed": 27
+        },
+        "enemy1": {
+          "hp": 1200,
+          "mp": 20,
+          "attack": 27,
+          "armor": 0,
+          "speed": 27
+        },
+        "enemy2": {
+          "hp": 1200,
+          "mp": 20,
+          "attack": 26,
+          "armor": 0,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "intermediate",
+      "party": 3,
+      "enemies": 3,
+      "enemy_tier": 0
+    },
+    "intermediate_actions2": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 65,
+          "armor": 0,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 190,
+          "mp": 100,
+          "attack": 24,
+          "armor": 0,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 120,
+          "attack": 22,
+          "armor": 0,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 3600,
+          "mp": 60,
+          "attack": 80,
+          "armor": 0,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "intermediate",
+      "party": 3,
+      "enemies": 1,
+      "enemy_tier": 1
+    },
+    "intermediate_actions3": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 65,
+          "armor": 0,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 190,
+          "mp": 100,
+          "attack": 24,
+          "armor": 0,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 120,
+          "attack": 22,
+          "armor": 0,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 3600,
+          "mp": 60,
+          "attack": 80,
+          "armor": 0,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "intermediate",
+      "party": 3,
+      "enemies": 1,
+      "enemy_tier": 2
+    },
+    "complex_base": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 65,
+          "armor": 22,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 190,
+          "mp": 100,
+          "attack": 24,
+          "armor": 10,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 120,
+          "attack": 22,
+          "armor": 14,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 2200,
+          "mp": 60,
+          "attack": 85,
+          "armor": 18,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "complex",
+      "party": 3,
+      "enemies": 1,
+      "enemy_tier": 0
+    },
+    "complex_enemy2": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 65,
+          "armor": 22,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 190,
+          "mp": 100,
+          "attack": 24,
+          "armor": 10,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 120,
+          "attack": 22,
+          "armor": 14,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 1100,
+          "mp": 30,
+          "attack": 43,
+          "armor": 18,
+          "speed": 27
+        },
+        "enemy1": {
+          "hp": 1100,
+          "mp": 30,
+          "attack": 42,
+          "armor": 18,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "complex",
+      "party": 3,
+      "enemies": 2,
+      "enemy_tier": 0
+    },
+    "complex_enemy3": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 65,
+          "armor": 22,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 190,
+          "mp": 100,
+          "attack": 24,
+          "armor": 10,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 120,
+          "attack": 22,
+          "armor": 14,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 734,
+          "mp": 20,
+          "attack": 29,
+          "armor": 18,
+          "speed": 27
+        },
+        "enemy1": {
+          "hp": 733,
+          "mp": 20,
+          "attack": 28,
+          "armor": 18,
+          "speed": 27
+        },
+        "enemy2": {
+          "hp": 733,
+          "mp": 20,
+          "attack": 28,
+          "armor": 18,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "complex",
+      "party": 3,
+      "enemies": 3,
+      "enemy_tier": 0
+    },
+    "complex_actions2": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 65,
+          "armor": 22,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 190,
+          "mp": 100,
+          "attack": 24,
+          "armor": 10,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 120,
+          "attack": 22,
+          "armor": 14,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 2200,
+          "mp": 60,
+          "attack": 85,
+          "armor": 18,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "complex",
+      "party": 3,
+      "enemies": 1,
+      "enemy_tier": 1
+    },
+    "complex_actions3": {
+      "max_turns": 100,
+      "alternate_probability": 0.12,
+      "attack_hit": 0.92,
+      "magic_hit": 0.95,
+      "boss_hit": 0.9,
+      "damage_scale": 1.0,
+      "defense_factor": 0.5,
+      "buff_duration": 3,
+      "attack_buff": 1.5,
+      "ward_factor": 0.7,
+      "speed_buff": 1.5,
+      "boss_buff_duration": 3,
+      "boss_attack_buff": 1.35,
+      "magic_power": 110,
+      "magic_cost": 10,
+      "heal_power": 95,
+      "heal_cost": 8,
+      "heal_threshold": 0.55,
+      "revive_fraction": 0.25,
+      "revive_cost": 18,
+      "boss_single_power": 1.0,
+      "boss_area_power": 0.65,
+      "boss_big_power": 1.25,
+      "boss_weights": {
+        "attack": 4,
+        "area": 2,
+        "self_buff": 1,
+        "charge": 1
+      },
+      "actors": {
+        "warrior": {
+          "hp": 300,
+          "mp": 0,
+          "attack": 65,
+          "armor": 22,
+          "speed": 28
+        },
+        "mage": {
+          "hp": 190,
+          "mp": 100,
+          "attack": 24,
+          "armor": 10,
+          "speed": 25
+        },
+        "priest": {
+          "hp": 220,
+          "mp": 120,
+          "attack": 22,
+          "armor": 14,
+          "speed": 30
+        },
+        "enemy0": {
+          "hp": 2200,
+          "mp": 60,
+          "attack": 85,
+          "armor": 18,
+          "speed": 27
+        }
+      },
+      "support_cost": 6,
+      "provisional_rules": {
+        "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+        "speed_tie": "ターン開始時に抽選した固定順位",
+        "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+        "area_hit": "対象ごとに独立判定",
+        "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+        "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+        "victory_check": "各行動終了後に判定"
+      },
+      "kind": "complex",
+      "party": 3,
+      "enemies": 1,
+      "enemy_tier": 2
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "intermediate",
+  "arm": "enemy2",
+  "enemies": 2,
+  "tier": 0,
+  "mode": "ltd2",
+  "goal": "comeback",
+  "n": 400,
+  "audit_n": 40,
+  "horizon": 31,
+  "checkpoints": [
+    0,
+    8,
+    16,
+    23,
+    31
+  ],
+  "win_rate": 0.9925,
+  "mean_turns": 32.0625,
+  "early_end_rate": 0.2475,
+  "truncated": 0,
+  "external_mse": 0.30060811466530635,
+  "corrected_mse": 0.30059794213926466,
+  "comeback_success": 0,
+  "action_counts": {
+    "attack": 16929
+  },
+  "elapsed_seconds": 21.82799999997951,
+  "total_rollouts": 11840,
+  "truncated_rollouts": 0
+}

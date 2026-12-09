@@ -1,0 +1,41 @@
+{
+  "design": "HP-only difficulty matching across 1,2,3 enemies",
+  "target_win_rate": 0.5,
+  "tuning_battles_per_candidate": 512,
+  "binary_search_steps": 8,
+  "selection": "closest tuning win rate to 50%; ties lower HP",
+  "main_battles_per_condition": 400,
+  "train": 280,
+  "test": 120,
+  "state_continuations": 64,
+  "main_actual_source_seed_base": 980261111,
+  "tuning_seed_bases": [
+    1200100000,
+    1200200000,
+    1200300000
+  ],
+  "continuation_seed_condition_indices": [
+    301,
+    302,
+    303
+  ],
+  "total_base_attack": 80,
+  "individual_attacks": [
+    [
+      80
+    ],
+    [
+      40,
+      40
+    ],
+    [
+      27,
+      27,
+      26
+    ]
+  ],
+  "other_conditions": "3 heroes, rule policy, MP/magic/healing, fixed order, enemies attack only",
+  "max_turns": 100,
+  "HP_grid": "total HP divisible by 6",
+  "limitations": "matched initial win rate does not match battle length or state distributions"
+}

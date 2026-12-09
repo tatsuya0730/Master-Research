@@ -1,0 +1,268 @@
+{
+  "date_jst": "2026-11-24",
+  "conditions": [
+    [
+      "simple",
+      3,
+      1,
+      "rule"
+    ],
+    [
+      "simple",
+      3,
+      1,
+      "random"
+    ],
+    [
+      "simple",
+      3,
+      1,
+      "griefer"
+    ],
+    [
+      "simple",
+      3,
+      3,
+      "rule"
+    ],
+    [
+      "simple",
+      3,
+      3,
+      "random"
+    ],
+    [
+      "simple",
+      3,
+      3,
+      "griefer"
+    ],
+    [
+      "simple",
+      4,
+      1,
+      "rule"
+    ],
+    [
+      "simple",
+      4,
+      1,
+      "random"
+    ],
+    [
+      "simple",
+      4,
+      1,
+      "griefer"
+    ],
+    [
+      "simple",
+      4,
+      3,
+      "rule"
+    ],
+    [
+      "simple",
+      4,
+      3,
+      "random"
+    ],
+    [
+      "simple",
+      4,
+      3,
+      "griefer"
+    ],
+    [
+      "intermediate",
+      3,
+      1,
+      "rule"
+    ],
+    [
+      "intermediate",
+      3,
+      1,
+      "random"
+    ],
+    [
+      "intermediate",
+      3,
+      1,
+      "griefer"
+    ],
+    [
+      "intermediate",
+      3,
+      3,
+      "rule"
+    ],
+    [
+      "intermediate",
+      3,
+      3,
+      "random"
+    ],
+    [
+      "intermediate",
+      3,
+      3,
+      "griefer"
+    ],
+    [
+      "intermediate",
+      4,
+      1,
+      "rule"
+    ],
+    [
+      "intermediate",
+      4,
+      1,
+      "random"
+    ],
+    [
+      "intermediate",
+      4,
+      1,
+      "griefer"
+    ],
+    [
+      "intermediate",
+      4,
+      3,
+      "rule"
+    ],
+    [
+      "intermediate",
+      4,
+      3,
+      "random"
+    ],
+    [
+      "intermediate",
+      4,
+      3,
+      "griefer"
+    ],
+    [
+      "complex",
+      3,
+      1,
+      "rule"
+    ],
+    [
+      "complex",
+      3,
+      1,
+      "random"
+    ],
+    [
+      "complex",
+      3,
+      1,
+      "griefer"
+    ],
+    [
+      "complex",
+      3,
+      3,
+      "rule"
+    ],
+    [
+      "complex",
+      3,
+      3,
+      "random"
+    ],
+    [
+      "complex",
+      3,
+      3,
+      "griefer"
+    ],
+    [
+      "complex",
+      4,
+      1,
+      "rule"
+    ],
+    [
+      "complex",
+      4,
+      1,
+      "random"
+    ],
+    [
+      "complex",
+      4,
+      1,
+      "griefer"
+    ],
+    [
+      "complex",
+      4,
+      3,
+      "rule"
+    ],
+    [
+      "complex",
+      4,
+      3,
+      "random"
+    ],
+    [
+      "complex",
+      4,
+      3,
+      "griefer"
+    ]
+  ],
+  "battles_per_condition": 400,
+  "repeats": 64,
+  "train_test": [
+    280,
+    120
+  ],
+  "sampling": "all nonterminal completed turns; one separate initial probe per condition",
+  "max_turns": 100,
+  "pilot": "none; original balance retained",
+  "models": {
+    "hp": [
+      "hp"
+    ],
+    "ltd2": [
+      "ltd2"
+    ],
+    "time": [
+      "time"
+    ],
+    "hp_joint": [
+      "hp",
+      "hp_level"
+    ],
+    "resource_time": [
+      "resource_time"
+    ]
+  },
+  "hp_level": "(party_HP/initial_party_max_HP + enemy_HP/initial_enemy_max_HP)/2",
+  "hp_joint": "two standardized inputs, hp difference and hp level; no scalar advantage order claimed",
+  "resource_time": "finite mage casts; safe-window and MP-limited priest heals; subtract priest attack opportunities; solve attrition horizons by 30 damped fixed point iterations",
+  "resource_limits": "approximation; no future resurrection/buff/speed effects; no predicted future deaths except priest safe window; no target-by-target future enemy elimination; not a complete combat planner",
+  "policies": {
+    "rule": "original rules, including complex 12% alternate action; target lowest current enemy HP",
+    "random": "uniform over legal action-target pairs",
+    "griefer": "defend if legal; otherwise normal attack on healthiest enemy; no healing"
+  },
+  "simple_policy_limit": "only attack actions exist; rule and griefer coincide against one enemy; not distinct skill levels",
+  "enemy_partition": "original total max HP and base attack integer-partitioned across 3 enemies; original armor/speed retained",
+  "fourth_hero": "original support HP240 attack30; no skills in simple/intermediate; intermediate MP90 unused",
+  "truncation": "save all; do not issue final probability-performance rankings if any continuation truncated",
+  "evaluation": "Brier on binary win/nonwin; draw separately; source battle bootstrap1000; frozen model; equal-battle sensitivity; Spearman; ordering and adjacent change at win probability gap .20",
+  "files_sha256": {
+    "RPG_20261124.py": "374fb05a0c5ec2d3d78661af47f4669e26e0a1fadab62c2cb36a0defeb52fc62",
+    "RPG_1013.py": "1b0971e7ec0a919c696d4da224c277658ffee0253e737e9df67543f936c204f9",
+    "RPG_20261111.py": "bfcd61b32cebd47df49f9d0cbd30f38dc762fa544c987cc05901415f60084062",
+    "RPG_20261111_intermediate.py": "772120394d8ab56786bdff21cfd56fb5e40cb69c3095713d793f278ecd80fbd7"
+  }
+}

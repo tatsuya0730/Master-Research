@@ -1,0 +1,70 @@
+{
+  "enemies": 1,
+  "selected_total_hp": 3420,
+  "selected_hp_per_enemy": 3420,
+  "selected_tuning_win_rate": 0.50390625,
+  "observations": [
+    {
+      "total_hp": 600,
+      "wins": 512,
+      "battles": 512,
+      "win_rate": 1.0
+    },
+    {
+      "total_hp": 3600,
+      "wins": 119,
+      "battles": 512,
+      "win_rate": 0.232421875
+    },
+    {
+      "total_hp": 2100,
+      "wins": 512,
+      "battles": 512,
+      "win_rate": 1.0
+    },
+    {
+      "total_hp": 2850,
+      "wins": 507,
+      "battles": 512,
+      "win_rate": 0.990234375
+    },
+    {
+      "total_hp": 3228,
+      "wins": 396,
+      "battles": 512,
+      "win_rate": 0.7734375
+    },
+    {
+      "total_hp": 3414,
+      "wins": 268,
+      "battles": 512,
+      "win_rate": 0.5234375
+    },
+    {
+      "total_hp": 3504,
+      "wins": 183,
+      "battles": 512,
+      "win_rate": 0.357421875
+    },
+    {
+      "total_hp": 3456,
+      "wins": 230,
+      "battles": 512,
+      "win_rate": 0.44921875
+    },
+    {
+      "total_hp": 3432,
+      "wins": 252,
+      "battles": 512,
+      "win_rate": 0.4921875
+    },
+    {
+      "total_hp": 3420,
+      "wins": 258,
+      "battles": 512,
+      "win_rate": 0.50390625
+    }
+  ],
+  "tuning_seed_base": 1200100000,
+  "selection": "closest to 50%, ties lower HP"
+}

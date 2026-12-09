@@ -1,0 +1,645 @@
+{
+  "date": "2026-12-09",
+  "moves": [
+    {
+      "old": "AGAIN_data_items.txt",
+      "new": "docs/datasets/again/AGAIN_data_items.txt",
+      "inventory": {
+        "files": 1,
+        "bytes": 6222
+      },
+      "sha256_before": "fdabdbb2a561a3aadfc470cd5bdefd18f8b7212cce3f762b683662d1a74daa5b"
+    },
+    {
+      "old": "AGAIN_feature_translation.txt",
+      "new": "docs/datasets/again/AGAIN_feature_translation.txt",
+      "inventory": {
+        "files": 1,
+        "bytes": 5527
+      },
+      "sha256_before": "b848053f5dff8930819faaab0a2bd4f91310931fa562465bbe479024cc4c8e10"
+    },
+    {
+      "old": "AGAIN_README.md",
+      "new": "docs/datasets/again/AGAIN_README.md",
+      "inventory": {
+        "files": 1,
+        "bytes": 6699
+      },
+      "sha256_before": "e03cc52e8abc7cdbbbcde6b6585f19b2c21d0ee62a1bdd0270af5b963243355c"
+    },
+    {
+      "old": "AGAIN_README_ja.md",
+      "new": "docs/datasets/again/AGAIN_README_ja.md",
+      "inventory": {
+        "files": 1,
+        "bytes": 6397
+      },
+      "sha256_before": "1f63177f71c1d5a954449d6d7fb5d2b0db073cb64248a4d81cf7b37c1b085da8"
+    },
+    {
+      "old": "RPG_1013.py",
+      "new": "archive/2026-10-13/RPG_1013.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 23259
+      },
+      "sha256_before": "1b0971e7ec0a919c696d4da224c277658ffee0253e737e9df67543f936c204f9",
+      "sha256_after": "04e96940028e818502b466d271a5fbbf195b4279b8ad4da717e18a665a5a84ad"
+    },
+    {
+      "old": "RPG_1013_analysis.py",
+      "new": "archive/2026-10-13/RPG_1013_analysis.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 20482
+      },
+      "sha256_before": "aa04f9f5d6185bc38a7e088b7b8850db114c1afa39cdfc7198cfcb33bd761afe",
+      "sha256_after": "87be0522266eeec99a7cc62d44966bef7f866f14b9ba2475cdd1625d83916b52"
+    },
+    {
+      "old": "RPG_1013_README.md",
+      "new": "archive/2026-10-13/RPG_1013_README.md",
+      "inventory": {
+        "files": 1,
+        "bytes": 10003
+      },
+      "sha256_before": "6b719b61df336891aee2711b7df38f9d395f014bac5e8d3d216a2632d12548c7"
+    },
+    {
+      "old": "RPG_20261110.py",
+      "new": "archive/2026-11-10/RPG_20261110.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 25796
+      },
+      "sha256_before": "dbfa87349a44debd5aaf2de9c2a45820fa2584c6279cd20200df441d21823ac2",
+      "sha256_after": "30f4fa3cb5e16dbd6a0ca446f32910468318aaec57ee9e36a6b2fb4e269cf5ea"
+    },
+    {
+      "old": "RPG_20261110_README.md",
+      "new": "archive/2026-11-10/RPG_20261110_README.md",
+      "inventory": {
+        "files": 1,
+        "bytes": 7418
+      },
+      "sha256_before": "824f74f541bd7e1de933479272b6ceb61972b5eed481e0e6273aa3e3e61f421a"
+    },
+    {
+      "old": "RPG_20261111.py",
+      "new": "archive/2026-11-11/RPG_20261111.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 22107
+      },
+      "sha256_before": "bfcd61b32cebd47df49f9d0cbd30f38dc762fa544c987cc05901415f60084062",
+      "sha256_after": "e9e7b81a0466b1b70cea4fb97ee49656664adb4a308e767a834ad18ddb65c803"
+    },
+    {
+      "old": "RPG_20261111_intermediate.py",
+      "new": "archive/2026-11-11/RPG_20261111_intermediate.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 23667
+      },
+      "sha256_before": "772120394d8ab56786bdff21cfd56fb5e40cb69c3095713d793f278ecd80fbd7",
+      "sha256_after": "3c8830b0d94d222515c326e5496bbc6890bb77057c5943ac7710c67373de69a8"
+    },
+    {
+      "old": "RPG_20261111_intermediate_README.md",
+      "new": "archive/2026-11-11/RPG_20261111_intermediate_README.md",
+      "inventory": {
+        "files": 1,
+        "bytes": 6892
+      },
+      "sha256_before": "3daa286342df42f72fa9c437adbfda2a673c698522da4254047d8faf96306060"
+    },
+    {
+      "old": "RPG_20261111_README.md",
+      "new": "archive/2026-11-11/RPG_20261111_README.md",
+      "inventory": {
+        "files": 1,
+        "bytes": 6252
+      },
+      "sha256_before": "fac97c5429b7ecb49c3883c91eb3798b59eefbadd8d25f5811fabb5d7cac4b0e"
+    },
+    {
+      "old": "RPG_20261113_allturns.py",
+      "new": "archive/2026-11-13/RPG_20261113_allturns.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 2531
+      },
+      "sha256_before": "1bb32fdeb921ce1d58c9d1fc623ab39075d4b8baaea30e73c2b824061ae9852f",
+      "sha256_after": "42215a937257a9154d714ffbf6200b19ab8742e2195fb5989cdd0432ce7c6edb"
+    },
+    {
+      "old": "RPG_20261113_allturns_analysis.py",
+      "new": "archive/2026-11-13/RPG_20261113_allturns_analysis.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 9007
+      },
+      "sha256_before": "409917f7069f9499c0b0e6318e167f83d7ac7429351efe16281ec3b7019c0e07",
+      "sha256_after": "7e76d5630c1413bcbea117b8e0442c298ca7aacb41f6f363bfa7b8dd52981e28"
+    },
+    {
+      "old": "RPG_20261113_brier.py",
+      "new": "archive/2026-11-13/RPG_20261113_brier.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 7474
+      },
+      "sha256_before": "f0a6ba9afefac225a38ca6f371fc4f4598386692b92005731b64e1bb4e06a66c",
+      "sha256_after": "c6a7edd23ddaca295d799b32d00f6bb9b6e52f81cbf417d1aab9fcaac6c7e9bc"
+    },
+    {
+      "old": "RPG_20261113_evaluation.py",
+      "new": "archive/2026-11-13/RPG_20261113_evaluation.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 8613
+      },
+      "sha256_before": "5aa8b4c67bff485ec5bd7558548548849149e70ab4469092f592fe1874775f93",
+      "sha256_after": "0ed40a3642affc11a2838bf9ae17496e00dfb15037f418042ccd48c3b9cfaf82"
+    },
+    {
+      "old": "RPG_20261113_probability_scatter.py",
+      "new": "archive/2026-11-13/RPG_20261113_probability_scatter.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 7090
+      },
+      "sha256_before": "1a834f99a5058c315f4b7805b14d9ece7a8ef60af6a135779d82aed71f4433f0",
+      "sha256_after": "0916028bef397f1671666541582bf68e26de8a3c4595dba6147ff93e7245303f"
+    },
+    {
+      "old": "RPG_20261124.py",
+      "new": "archive/2026-11-24/RPG_20261124.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 23456
+      },
+      "sha256_before": "374fb05a0c5ec2d3d78661af47f4669e26e0a1fadab62c2cb36a0defeb52fc62",
+      "sha256_after": "065e4f65d91c8b216e8569b1187b4e450b79c620ad7b7b47b3db46e21ba73879"
+    },
+    {
+      "old": "RPG_20261124_analysis.py",
+      "new": "archive/2026-11-24/RPG_20261124_analysis.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 25062
+      },
+      "sha256_before": "1fe6b67350e3885d9e55574d6d3fad0e460d7271f4038547f188c842b8de096a",
+      "sha256_after": "215949930823956a084f63e1f584cc32dbd66d953e22afebf93995aee4236610"
+    },
+    {
+      "old": "RPG_20261124_audit.py",
+      "new": "archive/2026-11-24/RPG_20261124_audit.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 6745
+      },
+      "sha256_before": "b66e4257e32a4ddfdb1e5ca7d92da5e0103dd8b1100c65d7d96267bd3d477856",
+      "sha256_after": "1579a21f78f391e6afc428a6794af51bc48cb8dd0c37f3cb1885cd14feac8406"
+    },
+    {
+      "old": "RPG_20261124_probes.py",
+      "new": "archive/2026-11-24/RPG_20261124_probes.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 3042
+      },
+      "sha256_before": "57ebbfb2112695e8693aa35a1756193a5ee88f530e3c962515c30a6193f1a1f4",
+      "sha256_after": "868524c4adfd8620554f235a533b5a58be0273f91e4a1f4dededaae5315f68bb"
+    },
+    {
+      "old": "RPG_20261125_complex_hp.py",
+      "new": "archive/2026-11-25/RPG_20261125_complex_hp.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 7417
+      },
+      "sha256_before": "be240225e4521814001b8c3b02fa171607bc466e16e2095cc2acb4169c58d8cc",
+      "sha256_after": "6832a7fcd8054e2950731e2d381a87ccb4a26c97412e993e87ed4a2a3b1eeeb2"
+    },
+    {
+      "old": "RPG_20261125_control.py",
+      "new": "archive/2026-11-25/RPG_20261125_control.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 26889
+      },
+      "sha256_before": "575b3e8fb8466314464895c34568c9515c2727d2ca0f93e065688057b1829a39",
+      "sha256_after": "fd552be0beba1f955a9a0d08e11bc05982d9d3e1197f8de954ad8ea30e30d9ee"
+    },
+    {
+      "old": "RPG_20261125_control_analysis.py",
+      "new": "archive/2026-11-25/RPG_20261125_control_analysis.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 24038
+      },
+      "sha256_before": "7219b07dd8eaa3005baab19da27127f81f15babd09fd125e91c3aeac8e13d57b",
+      "sha256_after": "a5794607bb7147a7a70912a1b649743a30d8a2612efbbcaf54ee3ccf5998dc6d"
+    },
+    {
+      "old": "RPG_20261125_hp3600_pilot.py",
+      "new": "archive/2026-11-25/RPG_20261125_hp3600_pilot.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 3322
+      },
+      "sha256_before": "fdf2dfbe0391dccbfa2c78bcd75f9e8467cf5921975f63eeb050b29a4f4cf551",
+      "sha256_after": "1506895344fe72b38ca3045970b6b20a20ed47c57e11bc3313e80701eb9f8250"
+    },
+    {
+      "old": "RPG_20261125_hp_matched.py",
+      "new": "archive/2026-11-25/RPG_20261125_hp_matched.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 6390
+      },
+      "sha256_before": "d32936caf02eb63b53f0d18bb1ebd45bb962928a2df893bbd7494a65c4ebcfd7",
+      "sha256_after": "840bdfe9b558c6dba8e5bd1ee75bfa75382a990227a597e9efa9605d3dbae583"
+    },
+    {
+      "old": "RPG_20261125_hp_round.py",
+      "new": "archive/2026-11-25/RPG_20261125_hp_round.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 6227
+      },
+      "sha256_before": "f13d2827a3cdc0cc168ea926c6862177a158a8163d03d5a1183fd474a64aa47e",
+      "sha256_after": "7cb8ad1cfc3a4cc2b694378dacb696dfa18117e6127041eb58467eb0aee5a4ca"
+    },
+    {
+      "old": "RPG_20261125_ofat.py",
+      "new": "archive/2026-11-25/RPG_20261125_ofat.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 7652
+      },
+      "sha256_before": "bfbd3c9262a30c0cfbc8f9c0b88c7cfcb0ca461c33fa91c51425edf39172ab58",
+      "sha256_after": "b72893de14f21336f14a65e47579102a7b7884b5b2d70cc494bec4aada026254"
+    },
+    {
+      "old": "test_RPG_1013.py",
+      "new": "archive/2026-10-13/test_RPG_1013.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 2786
+      },
+      "sha256_before": "dca466525b80e36ce5bfdf194087e9c148a84c9aa50487032664ec235c54dd4d",
+      "sha256_after": "c0053696944f014a74001b1dbf6c096d195e0d66394df85333ed9c99aa8c4635"
+    },
+    {
+      "old": "test_RPG_1013_analysis.py",
+      "new": "archive/2026-10-13/test_RPG_1013_analysis.py",
+      "inventory": {
+        "files": 1,
+        "bytes": 1562
+      },
+      "sha256_before": "9cac904f56ddbe231c3e469d5c480193c2bea0e90ff5bcc915305b5cc8e081b1",
+      "sha256_after": "3aef9544bf4d8ffefc357fa788082e0dee8ecbed63d088ec1915ee21f393799f"
+    },
+    {
+      "old": "Mail_memo.md",
+      "new": "docs/notes/Mail_memo.md",
+      "inventory": {
+        "files": 1,
+        "bytes": 1871
+      },
+      "sha256_before": "c5e3b89c087e0c04438c08ca6bcc311ba7c9da8792d1d45824ff43ff50c166ec"
+    },
+    {
+      "old": "README.md",
+      "new": "docs/reference/DeepFace_README.md",
+      "inventory": {
+        "files": 1,
+        "bytes": 33570
+      },
+      "sha256_before": "b18caa09823199e7a6aec02f7ab2d538712d761703c7b975c76d2a56bc4f0c69"
+    },
+    {
+      "old": "csv",
+      "new": "data/csv",
+      "inventory": {
+        "files": 6,
+        "bytes": 504564
+      }
+    },
+    {
+      "old": "clean_data",
+      "new": "data/clean_data",
+      "inventory": {
+        "files": 2,
+        "bytes": 262769762
+      }
+    },
+    {
+      "old": "2026-04-22_131630_SlayTheSpire2.exe",
+      "new": "data/recordings/2026-04-22_131630_SlayTheSpire2.exe",
+      "inventory": {
+        "files": 8,
+        "bytes": 14078414
+      }
+    },
+    {
+      "old": "out/ChatGPT 画像 2026年10月13日 08_32_45.png",
+      "new": "out/2026-10-13/ChatGPT 画像 2026年10月13日 08_32_45.png",
+      "inventory": {
+        "files": 1,
+        "bytes": 763027
+      },
+      "sha256_before": "67ff691086528a085d256444393540d1e65da287821320ed147d8d1adfa2476b"
+    },
+    {
+      "old": "out/ChatGPT 画像 2026年10月13日 09_59_29.png",
+      "new": "out/2026-10-13/ChatGPT 画像 2026年10月13日 09_59_29.png",
+      "inventory": {
+        "files": 1,
+        "bytes": 1403870
+      },
+      "sha256_before": "53e702b5ff078bdfba7d7a14a7090b219f7c433b6229aa9b56cd3265cf91f573"
+    },
+    {
+      "old": "out/rpg_1013_graph_validation",
+      "new": "out/2026-10-13/rpg_1013_graph_validation",
+      "inventory": {
+        "files": 6,
+        "bytes": 867240
+      }
+    },
+    {
+      "old": "out/rpg_1013_logs_1000",
+      "new": "out/2026-10-13/rpg_1013_logs_1000",
+      "inventory": {
+        "files": 1014,
+        "bytes": 315341471
+      }
+    },
+    {
+      "old": "out/rpg_1013_validation",
+      "new": "out/2026-10-13/rpg_1013_validation",
+      "inventory": {
+        "files": 102,
+        "bytes": 30580163
+      }
+    },
+    {
+      "old": "out/RPG_20261110",
+      "new": "out/2026-11-10/RPG_20261110",
+      "inventory": {
+        "files": 8,
+        "bytes": 9077942
+      }
+    },
+    {
+      "old": "out/RPG_20261111",
+      "new": "out/2026-11-11/RPG_20261111",
+      "inventory": {
+        "files": 26,
+        "bytes": 7705764
+      }
+    },
+    {
+      "old": "out/RPG_20261111_complex_reseed",
+      "new": "out/2026-11-11/RPG_20261111_complex_reseed",
+      "inventory": {
+        "files": 13,
+        "bytes": 9375764
+      }
+    },
+    {
+      "old": "out/RPG_20261111_intermediate",
+      "new": "out/2026-11-11/RPG_20261111_intermediate",
+      "inventory": {
+        "files": 7,
+        "bytes": 6228121
+      }
+    },
+    {
+      "old": "out/RPG_20261111_intermediate_balanced",
+      "new": "out/2026-11-11/RPG_20261111_intermediate_balanced",
+      "inventory": {
+        "files": 10,
+        "bytes": 7743690
+      }
+    },
+    {
+      "old": "out/RPG_20261113_allturns",
+      "new": "out/2026-11-13/RPG_20261113_allturns",
+      "inventory": {
+        "files": 35,
+        "bytes": 93904376
+      }
+    },
+    {
+      "old": "out/RPG_20261113_brier",
+      "new": "out/2026-11-13/RPG_20261113_brier",
+      "inventory": {
+        "files": 7,
+        "bytes": 164735
+      }
+    },
+    {
+      "old": "out/RPG_20261113_evaluation",
+      "new": "out/2026-11-13/RPG_20261113_evaluation",
+      "inventory": {
+        "files": 4,
+        "bytes": 790332
+      }
+    },
+    {
+      "old": "out/RPG_20261124",
+      "new": "out/2026-11-24/RPG_20261124",
+      "inventory": {
+        "files": 301,
+        "bytes": 730930049
+      }
+    },
+    {
+      "old": "out/RPG_20261124_slides",
+      "new": "out/2026-11-24/RPG_20261124_slides",
+      "inventory": {
+        "files": 486,
+        "bytes": 97265506
+      }
+    },
+    {
+      "old": "out/RPG_20261125_complex_hp",
+      "new": "out/2026-11-25/RPG_20261125_complex_hp",
+      "inventory": {
+        "files": 15,
+        "bytes": 36724999
+      }
+    },
+    {
+      "old": "out/RPG_20261125_complex_hp_main.log",
+      "new": "out/2026-11-25/RPG_20261125_complex_hp_main.log",
+      "inventory": {
+        "files": 1,
+        "bytes": 742
+      },
+      "sha256_before": "66e2c35c3ec0a35fb819c0a2d5343f728c2c0d398335570cc87e71f36ded54fd"
+    },
+    {
+      "old": "out/RPG_20261125_complex_hp_tune.log",
+      "new": "out/2026-11-25/RPG_20261125_complex_hp_tune.log",
+      "inventory": {
+        "files": 1,
+        "bytes": 862
+      },
+      "sha256_before": "63cd10e5207e8961308484f027e7608d44c195fe5387454583b0e44369d58675"
+    },
+    {
+      "old": "out/RPG_20261125_control",
+      "new": "out/2026-11-25/RPG_20261125_control",
+      "inventory": {
+        "files": 912,
+        "bytes": 106223452
+      }
+    },
+    {
+      "old": "out/RPG_20261125_hp3600_pilot",
+      "new": "out/2026-11-25/RPG_20261125_hp3600_pilot",
+      "inventory": {
+        "files": 25,
+        "bytes": 27214861
+      }
+    },
+    {
+      "old": "out/RPG_20261125_hp3600_pilot.log",
+      "new": "out/2026-11-25/RPG_20261125_hp3600_pilot.log",
+      "inventory": {
+        "files": 1,
+        "bytes": 1251
+      },
+      "sha256_before": "b3064da476110c1b4601cf76b4086a34b37b15e9c7239144cc6c9b24303bd436"
+    },
+    {
+      "old": "out/RPG_20261125_hp_matched",
+      "new": "out/2026-11-25/RPG_20261125_hp_matched",
+      "inventory": {
+        "files": 32,
+        "bytes": 143049717
+      }
+    },
+    {
+      "old": "out/RPG_20261125_hp_matched_main.log",
+      "new": "out/2026-11-25/RPG_20261125_hp_matched_main.log",
+      "inventory": {
+        "files": 1,
+        "bytes": 2366
+      },
+      "sha256_before": "38c1dcf549a1718dfd0d3bbfd7b35bb0961e12cf48053c0f2a836c0d7bef82ff"
+    },
+    {
+      "old": "out/RPG_20261125_hp_matched_tune.log",
+      "new": "out/2026-11-25/RPG_20261125_hp_matched_tune.log",
+      "inventory": {
+        "files": 1,
+        "bytes": 745
+      },
+      "sha256_before": "7a1c9744d4c334fa49ecd24f17eccf4ad53efe8d119576c39e36a63a279b896b"
+    },
+    {
+      "old": "out/RPG_20261125_hp_round",
+      "new": "out/2026-11-25/RPG_20261125_hp_round",
+      "inventory": {
+        "files": 25,
+        "bytes": 112477313
+      }
+    },
+    {
+      "old": "out/RPG_20261125_hp_round.log",
+      "new": "out/2026-11-25/RPG_20261125_hp_round.log",
+      "inventory": {
+        "files": 1,
+        "bytes": 1722
+      },
+      "sha256_before": "5b27942b8592e59380cbb764bc83f5f2f52389c6da8e42e86ec79cfab642739e"
+    },
+    {
+      "old": "out/RPG_20261125_ofat",
+      "new": "out/2026-11-25/RPG_20261125_ofat",
+      "inventory": {
+        "files": 4108,
+        "bytes": 290024404
+      }
+    },
+    {
+      "old": "out/RPG_20261125_ofat_final.log",
+      "new": "out/2026-11-25/RPG_20261125_ofat_final.log",
+      "inventory": {
+        "files": 1,
+        "bytes": 278
+      },
+      "sha256_before": "4bc41bf5168aed723748c7b7dd9f7674250fbc7fea077ce12ce23708e2733fe1"
+    },
+    {
+      "old": "out/RPG_20261125_ofat_run.log",
+      "new": "out/2026-11-25/RPG_20261125_ofat_run.log",
+      "inventory": {
+        "files": 1,
+        "bytes": 3758
+      },
+      "sha256_before": "a15a4bbdc849ac5e7a2bc73d5088991809c21faebac4b622fa1867d917f81b30"
+    },
+    {
+      "old": "out/RPG_20261125_ofat_tier0.log",
+      "new": "out/2026-11-25/RPG_20261125_ofat_tier0.log",
+      "inventory": {
+        "files": 1,
+        "bytes": 1615
+      },
+      "sha256_before": "2973c934f9c46cb77aa723d89d4cb23afd2aa470e4eb9d1d7cf4734e9db4a574"
+    },
+    {
+      "old": "out/rpg_gui_preview.png",
+      "new": "out/rpg_gui/rpg_gui_preview.png",
+      "inventory": {
+        "files": 1,
+        "bytes": 214841
+      },
+      "sha256_before": "b7c2c940e606fe46de3a2cef036d41e8092859613781deeead2483248e1a5ed7"
+    }
+  ],
+  "path_adjusted_sources": [
+    "archive/2026-10-13/RPG_1013.py",
+    "archive/2026-10-13/RPG_1013_analysis.py",
+    "archive/2026-11-10/RPG_20261110.py",
+    "archive/2026-11-11/RPG_20261111.py",
+    "archive/2026-11-11/RPG_20261111_intermediate.py",
+    "archive/2026-11-13/RPG_20261113_allturns.py",
+    "archive/2026-11-13/RPG_20261113_allturns_analysis.py",
+    "archive/2026-11-13/RPG_20261113_brier.py",
+    "archive/2026-11-13/RPG_20261113_evaluation.py",
+    "archive/2026-11-13/RPG_20261113_probability_scatter.py",
+    "archive/2026-11-24/RPG_20261124.py",
+    "archive/2026-11-24/RPG_20261124_analysis.py",
+    "archive/2026-11-24/RPG_20261124_audit.py",
+    "archive/2026-11-24/RPG_20261124_probes.py",
+    "archive/2026-11-25/RPG_20261125_complex_hp.py",
+    "archive/2026-11-25/RPG_20261125_control.py",
+    "archive/2026-11-25/RPG_20261125_control_analysis.py",
+    "archive/2026-11-25/RPG_20261125_hp3600_pilot.py",
+    "archive/2026-11-25/RPG_20261125_hp_matched.py",
+    "archive/2026-11-25/RPG_20261125_hp_round.py",
+    "archive/2026-11-25/RPG_20261125_ofat.py",
+    "archive/2026-10-13/test_RPG_1013.py",
+    "archive/2026-10-13/test_RPG_1013_analysis.py"
+  ],
+  "notebook_sources_updated": [
+    "ipynb/0629.ipynb",
+    "ipynb/0702.ipynb",
+    "ipynb/0702_new.ipynb",
+    "ipynb/mouse.ipynb"
+  ],
+  "historical_results_modified": false,
+  "additional_path_adjusted_scripts": [
+    "out/2026-11-11/RPG_20261111_complex_reseed/compare_runs.py",
+    "out/RPG_three_experiments/make_plots.py"
+  ]
+}

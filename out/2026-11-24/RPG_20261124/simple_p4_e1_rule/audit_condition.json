@@ -1,0 +1,35 @@
+{
+  "tag": "simple_p4_e1_rule",
+  "states": 2251,
+  "trials": 144064,
+  "coverage": true,
+  "binary_counts": true,
+  "actor_bounds": true,
+  "seed_sequence_unique": true,
+  "seed_range": [
+    1060000000000,
+    1060000144063
+  ],
+  "fingerprint": {
+    "complete.json": [
+      2686,
+      1795532136295281100
+    ],
+    "source_battles.csv": [
+      11054,
+      1795532136263770400
+    ],
+    "state_results.csv": [
+      642655,
+      1795532136294279300
+    ],
+    "sampled_states.jsonl": [
+      1890255,
+      1795532136224770100
+    ],
+    "rollouts.csv": [
+      4087376,
+      1795532136171262700
+    ]
+  }
+}

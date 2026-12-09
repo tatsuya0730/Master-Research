@@ -1,0 +1,110 @@
+{
+  "date_jst": "2026-11-10",
+  "arguments": {
+    "battles": 400,
+    "states": 4,
+    "repeats": 64,
+    "seed": 20261110,
+    "out": "out\\RPG_20261110",
+    "plot_only": false
+  },
+  "config": {
+    "max_turns": 100,
+    "alternate_probability": 0.12,
+    "attack_hit": 0.92,
+    "magic_hit": 0.95,
+    "boss_hit": 0.9,
+    "damage_scale": 1.0,
+    "defense_factor": 0.5,
+    "buff_duration": 3,
+    "attack_buff": 1.5,
+    "ward_factor": 0.7,
+    "speed_buff": 1.5,
+    "boss_buff_duration": 3,
+    "boss_attack_buff": 1.35,
+    "magic_power": 110,
+    "magic_cost": 10,
+    "heal_power": 95,
+    "heal_cost": 8,
+    "heal_threshold": 0.55,
+    "revive_fraction": 0.25,
+    "revive_cost": 18,
+    "boss_single_power": 1.0,
+    "boss_area_power": 0.65,
+    "boss_big_power": 1.25,
+    "boss_weights": {
+      "attack": 4,
+      "area": 2,
+      "self_buff": 1,
+      "charge": 1
+    },
+    "actors": {
+      "warrior": {
+        "hp": 300,
+        "mp": 0,
+        "attack": 65,
+        "armor": 22,
+        "speed": 28
+      },
+      "mage": {
+        "hp": 190,
+        "mp": 100,
+        "attack": 24,
+        "armor": 10,
+        "speed": 25
+      },
+      "priest": {
+        "hp": 220,
+        "mp": 120,
+        "attack": 22,
+        "armor": 14,
+        "speed": 30
+      },
+      "support": {
+        "hp": 240,
+        "mp": 90,
+        "attack": 30,
+        "armor": 16,
+        "speed": 35
+      },
+      "boss": {
+        "hp": 2200,
+        "mp": 0,
+        "attack": 85,
+        "armor": 18,
+        "speed": 27
+      }
+    },
+    "support_cost": 6,
+    "provisional_rules": {
+      "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+      "speed_tie": "ターン開始時に抽選した固定順位",
+      "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+      "area_hit": "対象ごとに独立判定",
+      "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+      "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+      "victory_check": "各行動終了後に判定"
+    }
+  },
+  "engine_sha256": "1b0971e7ec0a919c696d4da224c277658ffee0253e737e9df67543f936c204f9",
+  "checks": {
+    "trajectory_parity_battles": 12,
+    "rng_parity": true,
+    "restore_reproducible": true,
+    "damage_checks": true
+  },
+  "states": 1600,
+  "continuations": 102400,
+  "seconds": 63.42200000025332,
+  "sampling": "up to 4 nonterminal post-turn boundaries uniformly without replacement per source battle; initial boundary excluded",
+  "split": "70/30 random source-battle split, before sampling; no source family spans splits",
+  "continuation": "unchanged default hero/boss AI; fresh independent deterministic seed per continuation; original absolute turn-100 cap",
+  "power": "maximum currently legal attack expected damage, without HP capping; single boss target averaged uniformly; AoE summed; charge forces big; buffs/armor/hit reflected",
+  "limitations": [
+    "fixed AI and one default balance",
+    "current maximum firepower is not actual AI action expectation",
+    "no future MP depletion, healing/revive, action order or future unit losses in scores",
+    "finite 64-trial Monte Carlo labels",
+    "full initial state identical and excluded"
+  ]
+}

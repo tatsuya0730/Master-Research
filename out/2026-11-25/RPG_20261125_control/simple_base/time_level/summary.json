@@ -1,0 +1,31 @@
+{
+  "kind": "simple",
+  "arm": "base",
+  "enemies": 1,
+  "tier": 0,
+  "mode": "time",
+  "goal": "level",
+  "n": 400,
+  "audit_n": 40,
+  "horizon": 9,
+  "checkpoints": [
+    0,
+    2,
+    4,
+    7,
+    9
+  ],
+  "win_rate": 0.9675,
+  "mean_turns": 7.555,
+  "early_end_rate": 0.8925,
+  "truncated": 0,
+  "external_mse": 0.129183349609375,
+  "corrected_mse": 0.127265625,
+  "comeback_success": 0.1,
+  "action_counts": {
+    "attack": 3022
+  },
+  "elapsed_seconds": 4.233999999938533,
+  "total_rollouts": 8960,
+  "truncated_rollouts": 0
+}

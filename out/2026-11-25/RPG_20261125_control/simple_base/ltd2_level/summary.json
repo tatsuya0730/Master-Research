@@ -1,0 +1,31 @@
+{
+  "kind": "simple",
+  "arm": "base",
+  "enemies": 1,
+  "tier": 0,
+  "mode": "ltd2",
+  "goal": "level",
+  "n": 400,
+  "audit_n": 40,
+  "horizon": 9,
+  "checkpoints": [
+    0,
+    2,
+    4,
+    7,
+    9
+  ],
+  "win_rate": 0.8075,
+  "mean_turns": 8.2125,
+  "early_end_rate": 0.6325,
+  "truncated": 0,
+  "external_mse": 0.116715087890625,
+  "corrected_mse": 0.11459945436507936,
+  "comeback_success": 0,
+  "action_counts": {
+    "attack": 3285
+  },
+  "elapsed_seconds": 3.406000000075437,
+  "total_rollouts": 9728,
+  "truncated_rollouts": 0
+}

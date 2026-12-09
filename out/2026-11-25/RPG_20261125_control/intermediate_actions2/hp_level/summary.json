@@ -1,0 +1,33 @@
+{
+  "kind": "intermediate",
+  "arm": "actions2",
+  "enemies": 1,
+  "tier": 1,
+  "mode": "hp",
+  "goal": "level",
+  "n": 400,
+  "audit_n": 40,
+  "horizon": 31,
+  "checkpoints": [
+    0,
+    8,
+    16,
+    23,
+    31
+  ],
+  "win_rate": 1.0,
+  "mean_turns": 62.8575,
+  "early_end_rate": 0,
+  "truncated": 0,
+  "external_mse": 0.08744140624999999,
+  "corrected_mse": 0.08486111111111111,
+  "comeback_success": 0,
+  "action_counts": {
+    "defend": 16390,
+    "attack": 4524,
+    "strong": 3829
+  },
+  "elapsed_seconds": 50.28100000007544,
+  "total_rollouts": 12800,
+  "truncated_rollouts": 0
+}

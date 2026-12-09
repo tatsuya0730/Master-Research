@@ -1,0 +1,7 @@
+{
+  "trajectories": 120,
+  "turns": 3348,
+  "continuation_restores": 433,
+  "exact_state_and_rng_parity": true,
+  "indicator_parity": true
+}

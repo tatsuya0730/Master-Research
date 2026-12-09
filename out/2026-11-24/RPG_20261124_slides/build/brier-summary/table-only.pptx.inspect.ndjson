@@ -1,0 +1,16 @@
+{"kind":"deck","id":"pr/bbkoby","name":"Deck"}
+{"kind":"layout","id":"ly/qlgne90j","editable":false,"name":"Master","type":"master"}
+{"kind":"layout","id":"ly/yl0vqpkf","editable":false,"name":"Title Slide","type":"title","placeholders":[{"name":"title","type":"title"},{"name":"subtitle","type":"subtitle"}]}
+{"kind":"layout","id":"ly/h0bqpkvy","editable":false,"name":"Section Header","type":"sectionHeader","placeholders":[{"name":"title","type":"title"}]}
+{"kind":"layout","id":"ly/u1sf2x0v","editable":false,"name":"Title and Body","type":"tx","placeholders":[{"name":"title","type":"title"},{"name":"body","type":"body"}]}
+{"kind":"layout","id":"ly/gvu9wvqx","editable":false,"name":"Title and Two Column","type":"twoColTx","placeholders":[{"name":"title","type":"title"},{"name":"Left column","type":"body"},{"name":"Right column","type":"body"}]}
+{"kind":"layout","id":"ly/wfel0jmd","editable":false,"name":"Title and One Column","type":"tx","placeholders":[{"name":"title","type":"title"},{"name":"body","type":"body"}]}
+{"kind":"layout","id":"ly/a9cjyxof","editable":false,"name":"Blank","type":"blank"}
+{"kind":"slide","id":"sl/yg3eiy","slideIndex":0,"layout":{"id":"ly/a9cjyxof","name":"Blank"},"title":"結果","textShapes":4,"backgroundColor":"rgba(255,255,255,1)"}
+{"kind":"textbox","id":"sh/07q983ux","slideIndex":0,"position":{"left":35,"top":22,"width":1080,"height":42},"text":"結果","geometry":"rect","lineWidth":0,"style":{"fontSize":26.67,"typeface":"Meiryo","color":"#000000","alignment":"left"}}
+{"kind":"textbox","id":"sh/z6x8zydc","slideIndex":0,"position":{"left":1175,"top":18,"width":75,"height":45},"text":"15","geometry":"rect","lineWidth":0,"style":{"fontSize":26.67,"typeface":"Meiryo","color":"#000000","alignment":"left"}}
+{"kind":"shape","id":"sh/y5or6tcr","slideIndex":0,"position":{"left":30,"top":67,"width":1220,"height":0},"geometry":"line","lineColor":"#606060","lineWidth":1}
+{"kind":"textbox","id":"sh/9czq5sve","slideIndex":0,"position":{"left":35,"top":90,"width":1210,"height":65},"text":"Brier誤差の比較","geometry":"rect","lineWidth":0,"style":{"fontSize":40,"typeface":"Meiryo","color":"#000000","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/nah83id8","slideIndex":0,"position":{"left":75,"top":610,"width":1130,"height":43},"text":"小さいほど良い。同じ行の中で比較。緑：最小値","geometry":"rect","lineWidth":0,"style":{"fontSize":20,"typeface":"Meiryo","color":"#000000","alignment":"left"}}
+{"kind":"table","id":"tb/hofy98na","slideIndex":0,"position":{"left":65,"top":185,"width":1150,"height":400},"name":"","rows":8,"cols":4,"preview":"条件 | HP比率差 | LTD2 | 撃破時間差"}
+{"kind":"notes","id":"nt/yg3eiy","slideIndex":0,"text":"直前3枚の最新版の掲載画像に対応。画像ハッシュによりRPG_20261125_complex_hp/png/01_environment_boss_hp3000.png、RPG_20261125_hp_round/png/01_enemy_count_round.png、RPG_20261125_ofat/png/03_enemy_actions.pngと一致を確認。基本設定は共通なので7条件に集約。出典：out/RPG_20261125_ofat/results.json、out/RPG_20261125_complex_hp/results.json、out/RPG_20261125_hp_round/results.jsonおよび各条件のheldout_predictions.csv。Brierは各継続の二値勝敗への二乗誤差、各状態等重み、4桁表示。環境③はボスHP3,000、敵2体は各HP2,400、敵3体は各HP1,800。全条件で勝率は非一定。緑は行内の点推定の最小値であり、有意差を意味しない。"}

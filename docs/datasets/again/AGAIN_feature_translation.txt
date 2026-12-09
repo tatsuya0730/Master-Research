@@ -1,0 +1,156 @@
+// Output (change in arousal)
+[output]arousal
+
+// Features common to all genres
+[general]time_passed: Elapsed time since the start of the game
+[general]input_intensity: Number of key/button inputs
+[general]input_diversity: Number of different input keys/buttons
+[general]activity: Ratio of time with no input
+[general]score: Score
+[general]bot_count: Number of visible enemies
+[general]bot_diversity: Number of different visible enemy types
+[general]bot_movement: Enemy movement amount
+[general]player_movement: Player movement amount
+[general]object_intensity: Number of objects
+[general]object_diversity: Number of object types
+[general]event_intensity: Number of events
+[general]event_diversity: Number of event types
+
+// Untagged features
+// All genres
+// Input
+key_press_count: Number of key/button presses (?)
+idle_time: Duration with no key/button input (?)
+
+player_score: Player score
+player_delta_distance: Player
+movement distance since previous frame
+
+bot_delta_distance: Enemy movement distance since previous frame
+visible_bot_count: Number of enemies visible on screen
+
+
+// Platformer / FPS
+player_kill_count: Number of enemies defeated
+player_speed_x: X-axis velocity
+player_speed_y: Y-axis velocity
+player_health: Player health
+player_damaged: Damage taken by the player (?)
+player_shooting: Player is shooting (0/1?)
+player_projectile_count: Number of player projectiles (?)
+player_projectile_distance: Distance from player to projectile (?)
+player_health_pickup: Number of health pickups collected
+
+bot_speed_x: Enemy X-axis velocity
+bot_speed_y: Enemy Y-axis velocity
+bot_health: Average enemy health
+bot_damaged: Damage taken by enemies (?)
+bot_shooting: Enemy is shooting
+bot_projectile_count: Number of enemy projectiles (?)
+bot_projectile_player_distance: Distance between enemy projectile and player (?)
+pick_ups_visible: Number of visible pickups (?)
+pick_up_player_distance: Distance to nearest pickup (?)
+player_death: Player death event
+
+// Platformer / Racing
+player_is_grounded: Player is grounded
+bot_player_distance: Average distance to enemies
+bot_is_grounded: Enemy is grounded
+
+// Racing / FPS
+player_delta_rotation: Player rotation since previous frame
+
+
+// Racing only
+player_standing: Player is stationary
+player_speed: Player speed magnitude
+player_speed_boost: Speed boost active
+player_is_mid_air: Player is airborne
+player_is_looping: Player is inside a loop
+player_is_crashing: Player is crashing
+player_is_off_road: Player is off the track
+player_gas_pedal: Accelerator input
+player_steering: Steering input
+player_lap: Current lap
+player_distance_to_way_point: Distance to next waypoint
+player_respawn: Respawn event (0/1?)
+
+bot_standing: Enemy is stationary
+bot_score: Average enemy score
+bot_speed: Average enemy speed
+bot_speed_boost: Enemy speed boost active
+bot_is_looping: Enemy is inside a loop
+bot_is_off_road: Enemy is off the track
+bot_is_crashing: Enemy is crashing
+bot_gas_pedal: Enemy accelerator input
+bot_steering: Enemy steering input
+bot_lap: Average enemy lap
+bot_distance_to_way_point: Distance to waypoint
+bot_delta_rotation: Enemy rotation since previous frame (definition may differ)
+bot_respawn: Enemy respawn event (0/1?)
+
+visible_jump_count: Number of visible jump pads
+visible_speed_boost_count: Number of visible speed boost pads
+visible_obstacle_count: Number of visible obstacles
+visible_loop_count: Number of visible loops
+
+// FPS only
+player_speed_z: Z-axis velocity
+player_healing: Player is healing (0/1?)
+player_reloading: Player is reloading (0/1?)
+reticle_delta_distance: Reticle movement distance
+player_crouching: Player is crouching
+player_sprinting: Player is sprinting
+player_aim_at_enemy: Player is aiming at an enemy (0/1?)
+player_aim_at_destructible: Player is aiming at a destructible object (0/1?)
+player_tries_shoot_on_reload: Player attempted to shoot while reloading
+
+bot_speed_z: Enemy Z-axis velocity
+bot_delta_rotation: Enemy rotation since previous frame (definition may differ)
+bot_reloading: Enemy is reloading
+bot_aim_at_player: Enemy is aiming at the player
+
+destructible_count: Number of destructible objects
+objects_destroyed: Number of destroyed objects
+
+// Platformer only
+player_has_collisions: Player has a collision (?)
+player_is_colliding_above: Player collides above (?)
+player_is_colliding_below: Player collides below (?)
+player_is_colliding_left: Player collides on the left (?)
+player_is_colliding_right: Player collides on the right (?)
+player_is_falling: Player is falling (0/1?)
+player_is_jumping: Player is jumping (0/1?)
+player_point_pickup: Point pickup collected (?)
+player_power_pickup: Power pickup collected (?)
+player_boost_pickup: Boost pickup collected (?)
+player_slow_pickup: Slow pickup collected (?)
+player_has_powerup: Player currently has a power-up (?)
+
+bot_has_collisions: Enemy has a collision (?)
+bot_is_colliding_above: Enemy collides above (?)
+bot_is_colliding_below: Enemy collides below (?)
+bot_is_colliding_left: Enemy collides on the left (?)
+bot_is_colliding_right: Enemy collides on the right (?)
+bot_is_falling: Enemy is falling (0/1?)
+bot_is_jumping: Enemy is jumping (0/1?)
+bot_charging: Enemy is charging (?)
+
+// Not used
+// Control variables (not intended for machine learning)
+[control]genre
+[control]player_id
+[control]session_id
+[control]game
+[control]time_index
+[control]epoch
+[control]time_stamp
+[control]engine_tick
+
+// String features
+[string]key_presses
+[string]player_aim_target
+[string]bot_damaged_by
+[string]player_damaged_by
+[string]bot_types
+[string]pick_up_types

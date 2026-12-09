@@ -1,0 +1,70 @@
+{
+  "deleted": [],
+  "date": "2026-12-09",
+  "moves": [
+    {
+      "new": "out/2026-11-11/chart_work/.chart-data-DZj2Aw",
+      "files": [
+        {
+          "relative": "candidate.pptx",
+          "sha256": "BE96EBB8DD147A32AB2FBDC7B50FEEB2EF920840A38AF736F76E530A87D81C84",
+          "bytes": 49644
+        },
+        {
+          "relative": "chart-data-snapshot.json",
+          "sha256": "3341D785B9C4846B1A5A32F47446D45345CE677077FB8C1E16A24681174CBB46",
+          "bytes": 1496
+        }
+      ],
+      "old": ".chart-data-DZj2Aw"
+    },
+    {
+      "new": "out/2026-11-11/chart_work/.chart-data-KtsOmi",
+      "files": [],
+      "old": ".chart-data-KtsOmi"
+    },
+    {
+      "new": "out/2026-11-11/chart_work/.chart-data-pJD8tU",
+      "files": [],
+      "old": ".chart-data-pJD8tU"
+    },
+    {
+      "new": "out/2026-11-11/chart_work/.chart-data-UIaXCj",
+      "files": [
+        {
+          "relative": "candidate.pptx",
+          "sha256": "1F312CE7DA81A05A15F4AA994F77AB14DB4A7D2766FD3F7070299C65B00CB2FF",
+          "bytes": 50250
+        },
+        {
+          "relative": "chart-data-snapshot.json",
+          "sha256": "04C84940DCF6139CC8D00529EC6F2D6900EBB29F68AF73FEC26280C9954FF2DC",
+          "bytes": 1496
+        }
+      ],
+      "old": ".chart-data-UIaXCj"
+    },
+    {
+      "new": "out/2026-11-11/chart_work/.chart-data-W35jlD",
+      "files": [],
+      "old": ".chart-data-W35jlD"
+    },
+    {
+      "new": "out/2026-11-11/chart_work/.chart-data-We6Pxz",
+      "files": [
+        {
+          "relative": "candidate.pptx",
+          "sha256": "FB54EE8526E948B6DFE57214C14C86FC99749E886E2BEFB916F6B0463B95A30C",
+          "bytes": 50253
+        },
+        {
+          "relative": "chart-data-snapshot.json",
+          "sha256": "28CC3270E11F466762923181097264210BA086EDBC479891AB7EB9B18240F13B",
+          "bytes": 1496
+        }
+      ],
+      "old": ".chart-data-We6Pxz"
+    }
+  ],
+  "sha256_verified": true
+}

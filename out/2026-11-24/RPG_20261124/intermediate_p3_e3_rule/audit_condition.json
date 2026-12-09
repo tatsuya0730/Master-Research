@@ -1,0 +1,35 @@
+{
+  "tag": "intermediate_p3_e3_rule",
+  "states": 12286,
+  "trials": 786304,
+  "coverage": true,
+  "binary_counts": true,
+  "actor_bounds": true,
+  "seed_sequence_unique": true,
+  "seed_range": [
+    1150000000000,
+    1150000786303
+  ],
+  "fingerprint": {
+    "complete.json": [
+      2854,
+      1795532685085730900
+    ],
+    "source_battles.csv": [
+      11826,
+      1795532684919714200
+    ],
+    "state_results.csv": [
+      3819934,
+      1795532685082730600
+    ],
+    "sampled_states.jsonl": [
+      12646255,
+      1795532684917712500
+    ],
+    "rollouts.csv": [
+      23313688,
+      1795532684917712500
+    ]
+  }
+}

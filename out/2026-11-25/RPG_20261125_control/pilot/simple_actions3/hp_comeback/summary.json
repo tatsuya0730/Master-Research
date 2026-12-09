@@ -1,0 +1,33 @@
+{
+  "kind": "simple",
+  "arm": "actions3",
+  "enemies": 1,
+  "tier": 2,
+  "mode": "hp",
+  "goal": "comeback",
+  "n": 2,
+  "audit_n": 2,
+  "horizon": 9,
+  "checkpoints": [
+    0,
+    2,
+    4,
+    7,
+    9
+  ],
+  "win_rate": 1.0,
+  "mean_turns": 8,
+  "early_end_rate": 0.5,
+  "truncated": 0,
+  "external_mse": 0.20416666666666666,
+  "corrected_mse": 0.19523809523809524,
+  "comeback_success": 0,
+  "action_counts": {
+    "attack": 2,
+    "strong": 10,
+    "enemy_heal": 4
+  },
+  "elapsed_seconds": 0.03100000007543713,
+  "total_rollouts": 56,
+  "truncated_rollouts": 0
+}

@@ -1,0 +1,73 @@
+{
+  "date_jst": "2026-11-13",
+  "arguments": {
+    "battles": 400,
+    "states": 100,
+    "repeats": 64,
+    "out": "out\\RPG_20261113_allturns\\intermediate",
+    "seed": 20261110,
+    "plot_only": false
+  },
+  "heroes": [
+    {
+      "name": "戦士",
+      "hp": 300,
+      "mp": 0,
+      "damage": 65
+    },
+    {
+      "name": "魔法使い",
+      "hp": 190,
+      "mp": 100,
+      "damage": 24
+    },
+    {
+      "name": "僧侶",
+      "hp": 220,
+      "mp": 120,
+      "damage": 22
+    }
+  ],
+  "boss_hp": 3600,
+  "boss_damage": 80,
+  "hit_probability": 0.9,
+  "magic_damage": 110,
+  "magic_cost": 10,
+  "heal_amount": 95,
+  "heal_cost": 8,
+  "heal_threshold": 0.55,
+  "max_turns_absolute": 100,
+  "order": [
+    "warrior",
+    "mage",
+    "priest",
+    "boss"
+  ],
+  "rules": "fixed sequential order, per-action victory; priest heals living lowest HP-fraction target below 0.55 if MP>=8 else attacks; mage uses magic if MP>=10 else attacks; boss single uniform living target; no random alternative actions",
+  "pilot_seed": 711110000,
+  "main_seed": 80261111,
+  "pilot": "Prior selected boss balance held fixed; no new selection",
+  "states": 11952,
+  "continuations": 764928,
+  "checks": {
+    "magic_mp_boundary": true,
+    "heal_mp_boundary": true,
+    "heal_target_and_consumed_action": true,
+    "per_action_victory": true,
+    "dead_unit_skipped_no_revive": true,
+    "input_immutable_and_reproducible": true
+  },
+  "script_sha256": "772120394d8ab56786bdff21cfd56fb5e40cb69c3095713d793f278ecd80fbd7",
+  "scoring": "maximum currently available expected attack; reflects whether current mage MP can pay one spell, ignores future MP depletion, healing contribution and turn order",
+  "limitations": [
+    "single balance and fixed order/AI",
+    "previous simple environment also differs in HP/damage, role composition and simultaneous-vs-sequential rule",
+    "not a causal ablation of MP or healing alone",
+    "64-trial Monte Carlo uncertainty"
+  ],
+  "sampling": "ALL completed-turn nonterminal boundaries, elapsed turns 1 through terminal_turn-1; initial and terminal excluded",
+  "source_parity": true,
+  "coverage_verified": true,
+  "continuation_seed_note": "Same seed construction as original scripts; state ids change with full coverage, so shared old states may receive different continuation seeds.",
+  "runner_sha256": "1bb32fdeb921ce1d58c9d1fc623ab39075d4b8baaea30e73c2b824061ae9852f"
+}

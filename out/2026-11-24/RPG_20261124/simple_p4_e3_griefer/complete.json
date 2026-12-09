@@ -1,0 +1,109 @@
+{
+  "tag": "simple_p4_e3_griefer",
+  "kind": "simple",
+  "party": 4,
+  "enemies": 3,
+  "policy": "griefer",
+  "states": 2366,
+  "initial_probes": 1,
+  "continuations": 151488,
+  "source_truncated": 0,
+  "rollout_truncated": 0,
+  "source_wins": 400,
+  "seconds": 27.890999999945052,
+  "configuration": {
+    "max_turns": 100,
+    "alternate_probability": 0.12,
+    "attack_hit": 0.92,
+    "magic_hit": 0.95,
+    "boss_hit": 0.9,
+    "damage_scale": 1.0,
+    "defense_factor": 0.5,
+    "buff_duration": 3,
+    "attack_buff": 1.5,
+    "ward_factor": 0.7,
+    "speed_buff": 1.5,
+    "boss_buff_duration": 3,
+    "boss_attack_buff": 1.35,
+    "magic_power": 110,
+    "magic_cost": 10,
+    "heal_power": 95,
+    "heal_cost": 8,
+    "heal_threshold": 0.55,
+    "revive_fraction": 0.25,
+    "revive_cost": 18,
+    "boss_single_power": 1.0,
+    "boss_area_power": 0.65,
+    "boss_big_power": 1.25,
+    "boss_weights": {
+      "attack": 4,
+      "area": 2,
+      "self_buff": 1,
+      "charge": 1
+    },
+    "actors": {
+      "warrior": {
+        "hp": 300,
+        "mp": 0,
+        "attack": 20,
+        "armor": 0,
+        "speed": 28
+      },
+      "mage": {
+        "hp": 140,
+        "mp": 0,
+        "attack": 70,
+        "armor": 0,
+        "speed": 25
+      },
+      "priest": {
+        "hp": 220,
+        "mp": 0,
+        "attack": 40,
+        "armor": 0,
+        "speed": 30
+      },
+      "support": {
+        "hp": 240,
+        "mp": 0,
+        "attack": 30,
+        "armor": 0,
+        "speed": 35
+      },
+      "enemy0": {
+        "hp": 267,
+        "mp": 0,
+        "attack": 27,
+        "armor": 0,
+        "speed": 27
+      },
+      "enemy1": {
+        "hp": 267,
+        "mp": 0,
+        "attack": 27,
+        "armor": 0,
+        "speed": 27
+      },
+      "enemy2": {
+        "hp": 266,
+        "mp": 0,
+        "attack": 26,
+        "armor": 0,
+        "speed": 27
+      }
+    },
+    "support_cost": 6,
+    "provisional_rules": {
+      "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+      "speed_tie": "\u30bf\u30fc\u30f3\u958b\u59cb\u6642\u306b\u62bd\u9078\u3057\u305f\u56fa\u5b9a\u9806\u4f4d",
+      "revived_action": "\u958b\u59cb\u6642\u306b\u884c\u52d5\u3092\u9078\u629e\u3057\u305f\u8005\u306e\u307f\u3001\u672a\u884c\u52d5\u306a\u3089\u8607\u751f\u5f8c\u306b\u884c\u52d5\u53ef\u80fd",
+      "area_hit": "\u5bfe\u8c61\u3054\u3068\u306b\u72ec\u7acb\u5224\u5b9a",
+      "big_attack": "\u6b21\u306e\u30dc\u30b9\u624b\u756a\u306b\u751f\u5b58\u5473\u65b9\u5168\u54e1\u3078\u5fc5\u4e2d\u653b\u6483",
+      "buff_stack": "\u540c\u7a2e\u306f\u91cd\u8907\u305b\u305a\u3001\u518d\u4f7f\u7528\u3067\u671f\u9593\u66f4\u65b0\u3002\u9632\u5fa1\u3068\u8efd\u6e1b\u306f\u4e57\u7b97",
+      "victory_check": "\u5404\u884c\u52d5\u7d42\u4e86\u5f8c\u306b\u5224\u5b9a"
+    },
+    "kind": "simple",
+    "party": 4,
+    "enemies": 3
+  }
+}

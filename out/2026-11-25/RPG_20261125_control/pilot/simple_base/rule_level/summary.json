@@ -1,0 +1,31 @@
+{
+  "kind": "simple",
+  "arm": "base",
+  "enemies": 1,
+  "tier": 0,
+  "mode": "rule",
+  "goal": "level",
+  "n": 2,
+  "audit_n": 2,
+  "horizon": 9,
+  "checkpoints": [
+    0,
+    2,
+    4,
+    7,
+    9
+  ],
+  "win_rate": 0.0,
+  "mean_turns": 9,
+  "early_end_rate": 0,
+  "truncated": 0,
+  "external_mse": 0.2015625,
+  "corrected_mse": 0.19464285714285715,
+  "comeback_success": 0,
+  "action_counts": {
+    "attack": 18
+  },
+  "elapsed_seconds": 0.015000000013969839,
+  "total_rollouts": 64,
+  "truncated_rollouts": 0
+}

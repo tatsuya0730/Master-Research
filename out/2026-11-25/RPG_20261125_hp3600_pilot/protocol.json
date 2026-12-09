@@ -1,0 +1,38 @@
+{
+  "type": "pilot, not the previous 400-battle main experiment",
+  "enemies": [
+    1,
+    2,
+    3
+  ],
+  "hp_per_enemy": 3600,
+  "total_hp": [
+    3600,
+    7200,
+    10800
+  ],
+  "total_base_attack": 80,
+  "individual_attack": [
+    [
+      80
+    ],
+    [
+      40,
+      40
+    ],
+    [
+      27,
+      27,
+      26
+    ]
+  ],
+  "party": 3,
+  "environment": "intermediate: MP, magic, healing, fixed order",
+  "hero_policy": "rule",
+  "enemy_policy": "attack only, uniform living target",
+  "source_battles_per_condition": 100,
+  "train": 70,
+  "test": 30,
+  "repeats": 64,
+  "max_turns": 100
+}

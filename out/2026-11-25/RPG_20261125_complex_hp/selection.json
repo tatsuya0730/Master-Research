@@ -1,0 +1,50 @@
+{
+  "selected_hp": 3000,
+  "selected_tuning_win_rate": 0.216796875,
+  "target": 0.255,
+  "observations": [
+    {
+      "hp": 2200,
+      "wins": 493,
+      "battles": 512,
+      "win_rate": 0.962890625
+    },
+    {
+      "hp": 6200,
+      "wins": 0,
+      "battles": 512,
+      "win_rate": 0.0
+    },
+    {
+      "hp": 4200,
+      "wins": 0,
+      "battles": 512,
+      "win_rate": 0.0
+    },
+    {
+      "hp": 3200,
+      "wins": 17,
+      "battles": 512,
+      "win_rate": 0.033203125
+    },
+    {
+      "hp": 2600,
+      "wins": 432,
+      "battles": 512,
+      "win_rate": 0.84375
+    },
+    {
+      "hp": 2800,
+      "wins": 287,
+      "battles": 512,
+      "win_rate": 0.560546875
+    },
+    {
+      "hp": 3000,
+      "wins": 111,
+      "battles": 512,
+      "win_rate": 0.216796875
+    }
+  ],
+  "seed_base": 1600000000
+}

@@ -1,0 +1,1279 @@
+{
+  "conditions": [
+    {
+      "tag": "simple_p3_e1_rule",
+      "states": 3113,
+      "trials": 199232,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1000000000000,
+        1000000199231
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2566,
+          1795532120611558500
+        ],
+        "source_battles.csv": [
+          11395,
+          1795532120561043500
+        ],
+        "state_results.csv": [
+          918117,
+          1795532120610558600
+        ],
+        "sampled_states.jsonl": [
+          2145535,
+          1795532120559043000
+        ],
+        "rollouts.csv": [
+          5798833,
+          1795532120559043000
+        ]
+      }
+    },
+    {
+      "tag": "simple_p3_e1_random",
+      "states": 3131,
+      "trials": 200384,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1010000000000,
+        1010000200383
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2570,
+          1795532118531828700
+        ],
+        "source_battles.csv": [
+          11403,
+          1795532118492825900
+        ],
+        "state_results.csv": [
+          921383,
+          1795532118529828800
+        ],
+        "sampled_states.jsonl": [
+          2157830,
+          1795532118450319500
+        ],
+        "rollouts.csv": [
+          5835336,
+          1795532118450319500
+        ]
+      }
+    },
+    {
+      "tag": "simple_p3_e1_griefer",
+      "states": 3113,
+      "trials": 199232,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1020000000000,
+        1020000199231
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2572,
+          1795532120449533800
+        ],
+        "source_battles.csv": [
+          11395,
+          1795532120406533100
+        ],
+        "state_results.csv": [
+          918402,
+          1795532120447533300
+        ],
+        "sampled_states.jsonl": [
+          2145535,
+          1795532120395532900
+        ],
+        "rollouts.csv": [
+          5798662,
+          1795532120395532900
+        ]
+      }
+    },
+    {
+      "tag": "simple_p3_e3_rule",
+      "states": 3749,
+      "trials": 239936,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1030000000000,
+        1030000239935
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2829,
+          1795532141069212400
+        ],
+        "source_battles.csv": [
+          11356,
+          1795532141021212200
+        ],
+        "state_results.csv": [
+          1083053,
+          1795532141068214700
+        ],
+        "sampled_states.jsonl": [
+          3811906,
+          1795532141009211500
+        ],
+        "rollouts.csv": [
+          6882717,
+          1795532141008211500
+        ]
+      }
+    },
+    {
+      "tag": "simple_p3_e3_random",
+      "states": 3287,
+      "trials": 210368,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1040000000000,
+        1040000210367
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2833,
+          1795532131466245100
+        ],
+        "source_battles.csv": [
+          11294,
+          1795532131417244700
+        ],
+        "state_results.csv": [
+          963529,
+          1795532131464245800
+        ],
+        "sampled_states.jsonl": [
+          3343596,
+          1795532131405244200
+        ],
+        "rollouts.csv": [
+          6038316,
+          1795532131404244100
+        ]
+      }
+    },
+    {
+      "tag": "simple_p3_e3_griefer",
+      "states": 3511,
+      "trials": 224704,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1050000000000,
+        1050000224703
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2835,
+          1795532140720683000
+        ],
+        "source_battles.csv": [
+          11433,
+          1795532140671174700
+        ],
+        "state_results.csv": [
+          1029589,
+          1795532140719682800
+        ],
+        "sampled_states.jsonl": [
+          3570084,
+          1795532140660173700
+        ],
+        "rollouts.csv": [
+          6483718,
+          1795532140660173700
+        ]
+      }
+    },
+    {
+      "tag": "simple_p4_e1_rule",
+      "states": 2251,
+      "trials": 144064,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1060000000000,
+        1060000144063
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2686,
+          1795532136295281100
+        ],
+        "source_battles.csv": [
+          11054,
+          1795532136263770400
+        ],
+        "state_results.csv": [
+          642655,
+          1795532136294279300
+        ],
+        "sampled_states.jsonl": [
+          1890255,
+          1795532136224770100
+        ],
+        "rollouts.csv": [
+          4087376,
+          1795532136171262700
+        ]
+      }
+    },
+    {
+      "tag": "simple_p4_e1_random",
+      "states": 2284,
+      "trials": 146176,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1070000000000,
+        1070000146175
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2690,
+          1795532136237769900
+        ],
+        "source_battles.csv": [
+          11058,
+          1795532136035753200
+        ],
+        "state_results.csv": [
+          651680,
+          1795532136175262400
+        ],
+        "sampled_states.jsonl": [
+          1917869,
+          1795532136027753100
+        ],
+        "rollouts.csv": [
+          4148117,
+          1795532136027753100
+        ]
+      }
+    },
+    {
+      "tag": "simple_p4_e1_griefer",
+      "states": 2251,
+      "trials": 144064,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1080000000000,
+        1080000144063
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2704,
+          1795532138061971900
+        ],
+        "source_battles.csv": [
+          11054,
+          1795532138031971000
+        ],
+        "state_results.csv": [
+          642639,
+          1795532138060971300
+        ],
+        "sampled_states.jsonl": [
+          1890255,
+          1795532138019971600
+        ],
+        "rollouts.csv": [
+          4087370,
+          1795532138019971600
+        ]
+      }
+    },
+    {
+      "tag": "simple_p4_e3_rule",
+      "states": 2341,
+      "trials": 149824,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1090000000000,
+        1090000149823
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2963,
+          1795532157585105800
+        ],
+        "source_battles.csv": [
+          11028,
+          1795532157553101400
+        ],
+        "state_results.csv": [
+          673553,
+          1795532157583105500
+        ],
+        "sampled_states.jsonl": [
+          2734354,
+          1795532157542100300
+        ],
+        "rollouts.csv": [
+          4250552,
+          1795532157542100300
+        ]
+      }
+    },
+    {
+      "tag": "simple_p4_e3_random",
+      "states": 2320,
+      "trials": 148480,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1100000000000,
+        1100000148479
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2955,
+          1795532160379587500
+        ],
+        "source_battles.csv": [
+          11031,
+          1795532160348587000
+        ],
+        "state_results.csv": [
+          662881,
+          1795532160378587300
+        ],
+        "sampled_states.jsonl": [
+          2710325,
+          1795532160337587400
+        ],
+        "rollouts.csv": [
+          4211751,
+          1795532160336587100
+        ]
+      }
+    },
+    {
+      "tag": "simple_p4_e3_griefer",
+      "states": 2367,
+      "trials": 151488,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1110000000000,
+        1110000151487
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2969,
+          1795532164190253900
+        ],
+        "source_battles.csv": [
+          11028,
+          1795532164159248000
+        ],
+        "state_results.csv": [
+          675440,
+          1795532164189253400
+        ],
+        "sampled_states.jsonl": [
+          2766432,
+          1795532164148247800
+        ],
+        "rollouts.csv": [
+          4298520,
+          1795532164148247800
+        ]
+      }
+    },
+    {
+      "tag": "intermediate_p3_e1_rule",
+      "states": 11953,
+      "trials": 764992,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1120000000000,
+        1120000764991
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2589,
+          1795532470294259000
+        ],
+        "source_battles.csv": [
+          12124,
+          1795532470128244200
+        ],
+        "state_results.csv": [
+          3717650,
+          1795532470292259100
+        ],
+        "sampled_states.jsonl": [
+          8347987,
+          1795532470127243900
+        ],
+        "rollouts.csv": [
+          23233813,
+          1795532470126243800
+        ]
+      }
+    },
+    {
+      "tag": "intermediate_p3_e1_random",
+      "states": 8685,
+      "trials": 555840,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1130000000000,
+        1130000555839
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2591,
+          1795532298388313900
+        ],
+        "source_battles.csv": [
+          12219,
+          1795532298254803400
+        ],
+        "state_results.csv": [
+          2705053,
+          1795532298386313700
+        ],
+        "sampled_states.jsonl": [
+          6066863,
+          1795532298252803500
+        ],
+        "rollouts.csv": [
+          16829446,
+          1795532298252803500
+        ]
+      }
+    },
+    {
+      "tag": "intermediate_p3_e1_griefer",
+      "states": 4050,
+      "trials": 259200,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1140000000000,
+        1140000259199
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2592,
+          1795532183677457600
+        ],
+        "source_battles.csv": [
+          12092,
+          1795532183622457500
+        ],
+        "state_results.csv": [
+          1266118,
+          1795532183675456000
+        ],
+        "sampled_states.jsonl": [
+          2832952,
+          1795532183610456800
+        ],
+        "rollouts.csv": [
+          7692298,
+          1795532183610456800
+        ]
+      }
+    },
+    {
+      "tag": "intermediate_p3_e3_rule",
+      "states": 12286,
+      "trials": 786304,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1150000000000,
+        1150000786303
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2854,
+          1795532685085730900
+        ],
+        "source_battles.csv": [
+          11826,
+          1795532684919714200
+        ],
+        "state_results.csv": [
+          3819934,
+          1795532685082730600
+        ],
+        "sampled_states.jsonl": [
+          12646255,
+          1795532684917712500
+        ],
+        "rollouts.csv": [
+          23313688,
+          1795532684917712500
+        ]
+      }
+    },
+    {
+      "tag": "intermediate_p3_e3_random",
+      "states": 6365,
+      "trials": 407360,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1160000000000,
+        1160000407359
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2857,
+          1795532319319584600
+        ],
+        "source_battles.csv": [
+          12222,
+          1795532319228072500
+        ],
+        "state_results.csv": [
+          1999698,
+          1795532319317578400
+        ],
+        "sampled_states.jsonl": [
+          6558357,
+          1795532319206566300
+        ],
+        "rollouts.csv": [
+          12262476,
+          1795532319206566300
+        ]
+      }
+    },
+    {
+      "tag": "intermediate_p3_e3_griefer",
+      "states": 4040,
+      "trials": 258560,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1170000000000,
+        1170000258559
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2858,
+          1795532238021239300
+        ],
+        "source_battles.csv": [
+          12145,
+          1795532237965730600
+        ],
+        "state_results.csv": [
+          1264358,
+          1795532238019239200
+        ],
+        "sampled_states.jsonl": [
+          4169788,
+          1795532237959730500
+        ],
+        "rollouts.csv": [
+          7672671,
+          1795532237963730400
+        ]
+      }
+    },
+    {
+      "tag": "intermediate_p4_e1_rule",
+      "states": 9604,
+      "trials": 614656,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1180000000000,
+        1180000614655
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2721,
+          1795532484338293300
+        ],
+        "source_battles.csv": [
+          11826,
+          1795532484208273500
+        ],
+        "state_results.csv": [
+          2958718,
+          1795532484335787000
+        ],
+        "sampled_states.jsonl": [
+          8172220,
+          1795532484197273200
+        ],
+        "rollouts.csv": [
+          18043198,
+          1795532484197273200
+        ]
+      }
+    },
+    {
+      "tag": "intermediate_p4_e1_random",
+      "states": 10071,
+      "trials": 644544,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1190000000000,
+        1190000644543
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2727,
+          1795532498117752800
+        ],
+        "source_battles.csv": [
+          12044,
+          1795532497983241500
+        ],
+        "state_results.csv": [
+          3140073,
+          1795532498115752500
+        ],
+        "sampled_states.jsonl": [
+          8560871,
+          1795532497971240400
+        ],
+        "rollouts.csv": [
+          19284584,
+          1795532497971240400
+        ]
+      }
+    },
+    {
+      "tag": "intermediate_p4_e1_griefer",
+      "states": 5381,
+      "trials": 344384,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1200000000000,
+        1200000344383
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2726,
+          1795532387006423400
+        ],
+        "source_battles.csv": [
+          12226,
+          1795532386929420500
+        ],
+        "state_results.csv": [
+          1692440,
+          1795532387004423400
+        ],
+        "sampled_states.jsonl": [
+          4579342,
+          1795532386927419800
+        ],
+        "rollouts.csv": [
+          10320873,
+          1795532386927419800
+        ]
+      }
+    },
+    {
+      "tag": "intermediate_p4_e3_rule",
+      "states": 9359,
+      "trials": 598976,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1210000000000,
+        1210000598975
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2989,
+          1795532718137274700
+        ],
+        "source_battles.csv": [
+          11826,
+          1795532718006756900
+        ],
+        "state_results.csv": [
+          2946218,
+          1795532718135274000
+        ],
+        "sampled_states.jsonl": [
+          11055830,
+          1795532717990756300
+        ],
+        "rollouts.csv": [
+          17575228,
+          1795532717994756700
+        ]
+      }
+    },
+    {
+      "tag": "intermediate_p4_e3_random",
+      "states": 9188,
+      "trials": 588032,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1220000000000,
+        1220000588031
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2993,
+          1795532745368767500
+        ],
+        "source_battles.csv": [
+          12117,
+          1795532745239254700
+        ],
+        "state_results.csv": [
+          2895070,
+          1795532745366767500
+        ],
+        "sampled_states.jsonl": [
+          10849130,
+          1795532745228254500
+        ],
+        "rollouts.csv": [
+          17652586,
+          1795532745228254500
+        ]
+      }
+    },
+    {
+      "tag": "intermediate_p4_e3_griefer",
+      "states": 5424,
+      "trials": 347136,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1230000000000,
+        1230000347135
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2993,
+          1795532624081390700
+        ],
+        "source_battles.csv": [
+          12226,
+          1795532623979879800
+        ],
+        "state_results.csv": [
+          1710233,
+          1795532624079390500
+        ],
+        "sampled_states.jsonl": [
+          6417017,
+          1795532623968879900
+        ],
+        "rollouts.csv": [
+          10405196,
+          1795532623967879600
+        ]
+      }
+    },
+    {
+      "tag": "complex_p3_e1_rule",
+      "states": 6940,
+      "trials": 444160,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1240000000000,
+        1240000444159
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2577,
+          1795532958142142600
+        ],
+        "source_battles.csv": [
+          12060,
+          1795532958040632100
+        ],
+        "state_results.csv": [
+          2242361,
+          1795532958140146300
+        ],
+        "sampled_states.jsonl": [
+          4890823,
+          1795532958029631600
+        ],
+        "rollouts.csv": [
+          13232388,
+          1795532958029631600
+        ]
+      }
+    },
+    {
+      "tag": "complex_p3_e1_random",
+      "states": 7148,
+      "trials": 457472,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1250000000000,
+        1250000457471
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2578,
+          1795532887845767200
+        ],
+        "source_battles.csv": [
+          12219,
+          1795532887748248500
+        ],
+        "state_results.csv": [
+          2265647,
+          1795532887843767600
+        ],
+        "sampled_states.jsonl": [
+          5042196,
+          1795532887737249000
+        ],
+        "rollouts.csv": [
+          13808694,
+          1795532887737249000
+        ]
+      }
+    },
+    {
+      "tag": "complex_p3_e1_griefer",
+      "states": 6437,
+      "trials": 411968,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1260000000000,
+        1260000411967
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2581,
+          1795532917544905300
+        ],
+        "source_battles.csv": [
+          12226,
+          1795532917460395400
+        ],
+        "state_results.csv": [
+          1950407,
+          1795532917542905000
+        ],
+        "sampled_states.jsonl": [
+          4546363,
+          1795532917449395700
+        ],
+        "rollouts.csv": [
+          12407096,
+          1795532917449395700
+        ]
+      }
+    },
+    {
+      "tag": "complex_p3_e3_rule",
+      "states": 8327,
+      "trials": 532928,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1270000000000,
+        1270000532927
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2842,
+          1795533532812697700
+        ],
+        "source_battles.csv": [
+          11826,
+          1795533532693187200
+        ],
+        "state_results.csv": [
+          2638935,
+          1795533532810697600
+        ],
+        "sampled_states.jsonl": [
+          8626450,
+          1795533532682187500
+        ],
+        "rollouts.csv": [
+          15602395,
+          1795533532682187500
+        ]
+      }
+    },
+    {
+      "tag": "complex_p3_e3_random",
+      "states": 7874,
+      "trials": 503936,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1280000000000,
+        1280000503935
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2845,
+          1795533532990716600
+        ],
+        "source_battles.csv": [
+          12214,
+          1795533532885207600
+        ],
+        "state_results.csv": [
+          2504999,
+          1795533532988716900
+        ],
+        "sampled_states.jsonl": [
+          8192353,
+          1795533532883207500
+        ],
+        "rollouts.csv": [
+          15213393,
+          1795533532883207500
+        ]
+      }
+    },
+    {
+      "tag": "complex_p3_e3_griefer",
+      "states": 9061,
+      "trials": 579904,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1290000000000,
+        1290000579903
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2836,
+          1795533704511433100
+        ],
+        "source_battles.csv": [
+          12226,
+          1795533704391418500
+        ],
+        "state_results.csv": [
+          2730276,
+          1795533704509434600
+        ],
+        "sampled_states.jsonl": [
+          9441332,
+          1795533704379415100
+        ],
+        "rollouts.csv": [
+          17583516,
+          1795533704379415100
+        ]
+      }
+    },
+    {
+      "tag": "complex_p4_e1_rule",
+      "states": 5803,
+      "trials": 371392,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1300000000000,
+        1300000371391
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2713,
+          1795533384374418700
+        ],
+        "source_battles.csv": [
+          11909,
+          1795533384290904600
+        ],
+        "state_results.csv": [
+          1878430,
+          1795533384372418400
+        ],
+        "sampled_states.jsonl": [
+          5117959,
+          1795533384269904500
+        ],
+        "rollouts.csv": [
+          10863598,
+          1795533384269904500
+        ]
+      }
+    },
+    {
+      "tag": "complex_p4_e1_random",
+      "states": 7939,
+      "trials": 508096,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1310000000000,
+        1310000508095
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2704,
+          1795533530932991000
+        ],
+        "source_battles.csv": [
+          12223,
+          1795533530814482300
+        ],
+        "state_results.csv": [
+          2504946,
+          1795533530930990900
+        ],
+        "sampled_states.jsonl": [
+          6931533,
+          1795533530812480000
+        ],
+        "rollouts.csv": [
+          15372885,
+          1795533530812480000
+        ]
+      }
+    },
+    {
+      "tag": "complex_p4_e1_griefer",
+      "states": 7450,
+      "trials": 476800,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1320000000000,
+        1320000476799
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2716,
+          1795533483205889800
+        ],
+        "source_battles.csv": [
+          12226,
+          1795533483105373200
+        ],
+        "state_results.csv": [
+          2243302,
+          1795533483203889300
+        ],
+        "sampled_states.jsonl": [
+          6396826,
+          1795533483095372600
+        ],
+        "rollouts.csv": [
+          14406317,
+          1795533483103372500
+        ]
+      }
+    },
+    {
+      "tag": "complex_p4_e3_rule",
+      "states": 6030,
+      "trials": 385920,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1330000000000,
+        1330000385919
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2976,
+          1795533984951273700
+        ],
+        "source_battles.csv": [
+          11826,
+          1795533984877761500
+        ],
+        "state_results.csv": [
+          1909071,
+          1795533984949271400
+        ],
+        "sampled_states.jsonl": [
+          7326524,
+          1795533984866760800
+        ],
+        "rollouts.csv": [
+          11215582,
+          1795533984866760800
+        ]
+      }
+    },
+    {
+      "tag": "complex_p4_e3_random",
+      "states": 9268,
+      "trials": 593152,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1340000000000,
+        1340000593151
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2981,
+          1795534585699159100
+        ],
+        "source_battles.csv": [
+          12162,
+          1795534585593613300
+        ],
+        "state_results.csv": [
+          2946559,
+          1795534585697167000
+        ],
+        "sampled_states.jsonl": [
+          11169213,
+          1795534585576621300
+        ],
+        "rollouts.csv": [
+          17868897,
+          1795534585582621000
+        ]
+      }
+    },
+    {
+      "tag": "complex_p4_e3_griefer",
+      "states": 10171,
+      "trials": 650944,
+      "coverage": true,
+      "binary_counts": true,
+      "actor_bounds": true,
+      "seed_sequence_unique": true,
+      "seed_range": [
+        1350000000000,
+        1350000650943
+      ],
+      "fingerprint": {
+        "complete.json": [
+          2983,
+          1795534813612750500
+        ],
+        "source_battles.csv": [
+          12226,
+          1795534813505228100
+        ],
+        "state_results.csv": [
+          3050913,
+          1795534813610747500
+        ],
+        "sampled_states.jsonl": [
+          12147335,
+          1795534813484226100
+        ],
+        "rollouts.csv": [
+          19787702,
+          1795534813493226000
+        ]
+      }
+    }
+  ],
+  "original_source_parity": {
+    "simple": 400,
+    "intermediate": 400,
+    "complex": 400
+  },
+  "frozen_code_hashes": true,
+  "all_continuation_seeds_unique": true,
+  "total_main_continuations": 14244608,
+  "diagnostics": {
+    "states": 108,
+    "continuations": 6912,
+    "counts_verified": true,
+    "seeds_unique_and_separate": true,
+    "equal_hp_difference": true
+  }
+}

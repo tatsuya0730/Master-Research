@@ -1,0 +1,12 @@
+{
+  "date_jst": "2026-11-11",
+  "same_config": true,
+  "same_engine": true,
+  "same_sample_sizes": true,
+  "source_seeds_disjoint": true,
+  "continuation_seeds_disjoint": true,
+  "train_test_sources_disjoint": true,
+  "truncated": 0,
+  "old_seed": 20261110,
+  "new_seed": 120261111
+}

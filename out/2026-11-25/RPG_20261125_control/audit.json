@@ -1,0 +1,26 @@
+{
+  "groups": 150,
+  "main_battles": 60000,
+  "unique_baseline_battles_note": "baseline same seed repeated for two goal scores; not independent extra samples",
+  "calibration_battles": 6000,
+  "audit_battles": 6000,
+  "checkpoints_saved_and_replayed": 30000,
+  "rollouts": 1723584,
+  "main_truncations": 633,
+  "rollout_truncations": 0,
+  "degenerate_conditions": [
+    "intermediate_enemy2",
+    "intermediate_enemy3",
+    "complex_enemy2",
+    "complex_enemy3"
+  ],
+  "verified": "150 groups; 400 ordered battle IDs each; 40x5 checkpoint records; MSE recomputed; target/terminal/binomial-grid checked; baseline replay matches between goals",
+  "source_sha256": {
+    "RPG_20261125_control.py": "575b3e8fb8466314464895c34568c9515c2727d2ca0f93e065688057b1829a39",
+    "RPG_20261125_control_analysis.py": "7219b07dd8eaa3005baab19da27127f81f15babd09fd125e91c3aeac8e13d57b",
+    "RPG_1013.py": "1b0971e7ec0a919c696d4da224c277658ffee0253e737e9df67543f936c204f9",
+    "RPG_20261110.py": "dbfa87349a44debd5aaf2de9c2a45820fa2584c6279cd20200df441d21823ac2",
+    "RPG_20261124.py": "374fb05a0c5ec2d3d78661af47f4669e26e0a1fadab62c2cb36a0defeb52fc62",
+    "RPG_20261124_analysis.py": "1fe6b67350e3885d9e55574d6d3fad0e460d7271f4038547f188c842b8de096a"
+  }
+}

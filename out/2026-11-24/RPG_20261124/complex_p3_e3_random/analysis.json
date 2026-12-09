@@ -1,0 +1,348 @@
+{
+  "tag": "complex_p3_e3_random",
+  "kind": "complex",
+  "party": 3,
+  "enemies": 3,
+  "policy": "random",
+  "states": 7873,
+  "initial_probes": 1,
+  "continuations": 503936,
+  "source_truncated": 0,
+  "rollout_truncated": 0,
+  "source_wins": 12,
+  "seconds": 814.8439999999246,
+  "train_states": 5516,
+  "test_states": 2357,
+  "test_battles": 120,
+  "eligible_for_final_ranking": true,
+  "test_mean_win_rate": 0.06626537971998303,
+  "test_win_rate_range": [
+    0.0,
+    1.0
+  ],
+  "saturated": false,
+  "initial_probe": {
+    "state_id": "0",
+    "battle_id": "0",
+    "split": "initial",
+    "elapsed_turns": "0",
+    "hp": "0.0",
+    "hp_level": "1.0",
+    "party_hp_ratio": "1.0",
+    "enemy_hp_ratio": "1.0",
+    "ltd2": "125.72092379064497",
+    "time": "-0.2386016729261544",
+    "resource_time": "-0.04454581822671023",
+    "t_win": "13.799159505739196",
+    "t_loss": "8.482676224611708",
+    "resource_t_win": "19.058047373251547",
+    "resource_t_loss": "17.432544117710034",
+    "estimated_heals": "7.885304659498208",
+    "priest_alive": "1",
+    "priest_mp": "120",
+    "mage_mp": "100",
+    "enemy_alive": "3",
+    "ally_alive": "3",
+    "win_count": "1",
+    "loss_count": "63",
+    "draw_count": "0",
+    "truncated_count": "0",
+    "win_1": "0.0",
+    "win_3": "0.0",
+    "win_5": "0.0",
+    "loss_1": "0.0",
+    "loss_3": "0.0",
+    "loss_5": "0.0",
+    "draw_1": "0.0",
+    "draw_3": "0.0",
+    "draw_5": "0.0",
+    "win_rate": "0.015625",
+    "remaining_turns": "21.671875",
+    "repeats": "64"
+  },
+  "metrics": {
+    "hp": {
+      "mean": 0.03758087050250903,
+      "ci95": [
+        0.025033073292364327,
+        0.05073109625967983
+      ],
+      "equal_battle_mean": 0.029498262240512448,
+      "equal_battle_fit_and_evaluation": 0.029807221824698873,
+      "spearman_raw": 0.7327793538950681,
+      "spearman_calibrated": 0.7327790524779125
+    },
+    "ltd2": {
+      "mean": 0.053366949529759074,
+      "ci95": [
+        0.03192915887912131,
+        0.07746071129896225
+      ],
+      "equal_battle_mean": 0.039876494913593054,
+      "equal_battle_fit_and_evaluation": 0.040959093645207764,
+      "spearman_raw": 0.25924359068888037,
+      "spearman_calibrated": 0.25924359068888037
+    },
+    "time": {
+      "mean": 0.03734369410978973,
+      "ci95": [
+        0.025690039487977157,
+        0.05054618529729206
+      ],
+      "equal_battle_mean": 0.029614100987208535,
+      "equal_battle_fit_and_evaluation": 0.029761274087391435,
+      "spearman_raw": 0.7094955081633869,
+      "spearman_calibrated": 0.7094955081633869
+    },
+    "hp_joint": {
+      "mean": 0.03483459766663107,
+      "ci95": [
+        0.02412053323583095,
+        0.04600729772401551
+      ],
+      "equal_battle_mean": 0.027828542097740046,
+      "equal_battle_fit_and_evaluation": 0.027833726234463917,
+      "spearman_raw": null,
+      "spearman_calibrated": 0.7049362288488022
+    },
+    "resource_time": {
+      "mean": 0.03949969196153222,
+      "ci95": [
+        0.026690576850017536,
+        0.053414663986278185
+      ],
+      "equal_battle_mean": 0.031177355317843436,
+      "equal_battle_fit_and_evaluation": 0.03139772433095901,
+      "spearman_raw": 0.6848377402976819,
+      "spearman_calibrated": 0.6848377402976819
+    }
+  },
+  "models": {
+    "hp": {
+      "keys": [
+        "hp"
+      ],
+      "center": [
+        -0.191872485489773
+      ],
+      "scale": [
+        0.1766762887342757
+      ],
+      "beta": [
+        -4.685932721476167,
+        2.307709402788194
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 3.756444971759995e-11
+    },
+    "ltd2": {
+      "keys": [
+        "ltd2"
+      ],
+      "center": [
+        -677.2404781919191
+      ],
+      "scale": [
+        657.7981565173777
+      ],
+      "beta": [
+        -3.5766554665197585,
+        1.3907913313808105
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 9.389863485396278e-11
+    },
+    "time": {
+      "keys": [
+        "time"
+      ],
+      "center": [
+        -0.5720007494870258
+      ],
+      "scale": [
+        0.25516200031331315
+      ],
+      "beta": [
+        -4.081745529130277,
+        1.7405467966333508
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 8.501286031242698e-14
+    },
+    "hp_joint": {
+      "keys": [
+        "hp",
+        "hp_level"
+      ],
+      "center": [
+        -0.1918724854897733,
+        0.528656677025698
+      ],
+      "scale": [
+        0.17667628873427582,
+        0.2243745861927709
+      ],
+      "beta": [
+        -4.547803322015644,
+        2.2258813246304245,
+        -0.33168546814458766
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 1.7553147748608092e-09
+    },
+    "resource_time": {
+      "keys": [
+        "resource_time"
+      ],
+      "center": [
+        -0.4814874024175691
+      ],
+      "scale": [
+        0.30345863913460247
+      ],
+      "beta": [
+        -4.291907031672926,
+        1.8907989872384867
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 4.646498739260007e-13
+    }
+  },
+  "constant_brier": {
+    "mean": 0.06220968050844545,
+    "ci95": [
+      0.034813925705783774,
+      0.0939878011673093
+    ],
+    "equal_battle_mean": 0.044993471531086224
+  },
+  "paired_improvements": {
+    "hp_minus_hp_joint": {
+      "mean": 0.002746272835877959,
+      "ci95": [
+        0.0005641954835293547,
+        0.005292840164653914
+      ],
+      "equal_battle_mean": 0.0016697201427724013
+    },
+    "time_minus_resource_time": {
+      "mean": -0.0021559978517424793,
+      "ci95": [
+        -0.004709120924210594,
+        3.354590812718198e-05
+      ],
+      "equal_battle_mean": -0.0015632543306349038
+    },
+    "hp_minus_resource_time": {
+      "mean": -0.0019188214590231813,
+      "ci95": [
+        -0.00556181855246797,
+        0.001975236652089014
+      ],
+      "equal_battle_mean": -0.0016790930773309884
+    },
+    "ltd2_minus_resource_time": {
+      "mean": 0.01386725756822686,
+      "ci95": [
+        0.003341096672345709,
+        0.02619006965279893
+      ],
+      "equal_battle_mean": 0.008699139595749616
+    }
+  },
+  "comparisons": {
+    "all": {
+      "pairs": 357320,
+      "accuracy": {
+        "hp": 0.9795981193328109,
+        "ltd2": 0.891509011530281,
+        "time": 0.9575898354416209,
+        "resource_time": 0.9237630135452816,
+        "hp_joint_calibrated": 0.9882766147990597
+      }
+    },
+    "matched": {
+      "pairs": 14047,
+      "accuracy": {
+        "hp": 0.6814266391400299,
+        "ltd2": 0.8175411119812059,
+        "time": 0.8257991030113191,
+        "resource_time": 0.8038727130348117,
+        "hp_joint_calibrated": 0.8822524382430412
+      }
+    },
+    "change": {
+      "pairs": 37,
+      "accuracy": {
+        "hp": 0.7567567567567568,
+        "ltd2": 0.6756756756756757,
+        "time": 0.8108108108108109,
+        "resource_time": 0.7837837837837838,
+        "hp_joint_calibrated": 0.7567567567567568
+      }
+    }
+  },
+  "groups": {
+    "both_high_hp": {
+      "states": 266,
+      "battles": 120,
+      "brier": {
+        "hp": 0.03724284009454207,
+        "ltd2": 0.03659610518660189,
+        "time": 0.036998701280001725,
+        "hp_joint": 0.03476746482224146,
+        "resource_time": 0.03884983322265001
+      }
+    },
+    "both_low_hp": {
+      "states": 73,
+      "battles": 13,
+      "brier": {
+        "hp": 0.2267801548792301,
+        "ltd2": 0.26709638481728776,
+        "time": 0.10191247336993062,
+        "hp_joint": 0.17291924321671323,
+        "resource_time": 0.11234532826250845
+      }
+    },
+    "priest_dead": {
+      "states": 768,
+      "battles": 113,
+      "brier": {
+        "hp": 0.03180173333434292,
+        "ltd2": 0.045051896746268395,
+        "time": 0.022430338587417484,
+        "hp_joint": 0.026001070005430085,
+        "resource_time": 0.02575769329851668
+      }
+    },
+    "priest_mp_insufficient": {
+      "states": 28,
+      "battles": 7,
+      "brier": {
+        "hp": 0.05480155623203422,
+        "ltd2": 0.21229841917950568,
+        "time": 0.03254141428692376,
+        "hp_joint": 0.04483609281371396,
+        "resource_time": 0.07231046221023454
+      }
+    },
+    "enemy_eliminated": {
+      "states": 172,
+      "battles": 14,
+      "brier": {
+        "hp": 0.19270469185400999,
+        "ltd2": 0.3486336869592364,
+        "time": 0.1771358241822851,
+        "hp_joint": 0.15881949310857998,
+        "resource_time": 0.18367893138307476
+      }
+    }
+  },
+  "raw_brier_verified": true
+}

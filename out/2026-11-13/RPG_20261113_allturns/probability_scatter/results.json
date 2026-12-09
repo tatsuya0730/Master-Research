@@ -1,0 +1,310 @@
+{
+  "全ターン": [
+    {
+      "setting": 1,
+      "states": 916,
+      "battles": 120,
+      "metrics": {
+        "hp": {
+          "winrate_mse": 0.07824394166766806,
+          "brier": 0.18968587457910369,
+          "mean_prediction": 0.40407042725489833,
+          "mean_empirical_win_rate": 0.4132266648471616
+        },
+        "ltd2": {
+          "winrate_mse": 0.022225799691034807,
+          "brier": 0.1336677326024704,
+          "mean_prediction": 0.3994701588744184,
+          "mean_empirical_win_rate": 0.4132266648471616
+        },
+        "time": {
+          "winrate_mse": 0.017292058264551536,
+          "brier": 0.1287339911759871,
+          "mean_prediction": 0.4126535214703533,
+          "mean_empirical_win_rate": 0.4132266648471616
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "states": 3563,
+      "battles": 120,
+      "metrics": {
+        "hp": {
+          "winrate_mse": 0.05705287868863806,
+          "brier": 0.17010362375950527,
+          "mean_prediction": 0.24612528559710198,
+          "mean_empirical_win_rate": 0.2251789222565254
+        },
+        "ltd2": {
+          "winrate_mse": 0.04975653055599443,
+          "brier": 0.16280727562686167,
+          "mean_prediction": 0.2460940989211882,
+          "mean_empirical_win_rate": 0.2251789222565254
+        },
+        "time": {
+          "winrate_mse": 0.038349839030803926,
+          "brier": 0.15140058410167118,
+          "mean_prediction": 0.24440544972645425,
+          "mean_empirical_win_rate": 0.2251789222565254
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "states": 1732,
+      "battles": 120,
+      "metrics": {
+        "hp": {
+          "winrate_mse": 0.03448854773092364,
+          "brier": 0.1332914974909554,
+          "mean_prediction": 0.7746227147374841,
+          "mean_empirical_win_rate": 0.7882776414549654
+        },
+        "ltd2": {
+          "winrate_mse": 0.06456613949530897,
+          "brier": 0.16336908925534074,
+          "mean_prediction": 0.7752835501495932,
+          "mean_empirical_win_rate": 0.7882776414549654
+        },
+        "time": {
+          "winrate_mse": 0.01599549739856709,
+          "brier": 0.11479844715859884,
+          "mean_prediction": 0.7816693588910586,
+          "mean_empirical_win_rate": 0.7882776414549654
+        }
+      }
+    }
+  ],
+  "序盤": [
+    {
+      "setting": 1,
+      "states": 312,
+      "battles": 120,
+      "metrics": {
+        "hp": {
+          "winrate_mse": 0.07875274309184853,
+          "brier": 0.2698577298206145,
+          "mean_prediction": 0.32957630013441275,
+          "mean_empirical_win_rate": 0.4300380608974359
+        },
+        "ltd2": {
+          "winrate_mse": 0.023151052598351124,
+          "brier": 0.21425603932711715,
+          "mean_prediction": 0.30660361664052554,
+          "mean_empirical_win_rate": 0.4300380608974359
+        },
+        "time": {
+          "winrate_mse": 0.02859457300800831,
+          "brier": 0.21969955973677435,
+          "mean_prediction": 0.44354354675402125,
+          "mean_empirical_win_rate": 0.4300380608974359
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "states": 1183,
+      "battles": 120,
+      "metrics": {
+        "hp": {
+          "winrate_mse": 0.02281834514307851,
+          "brier": 0.17346425497243187,
+          "mean_prediction": 0.17073615450168367,
+          "mean_empirical_win_rate": 0.22127271766694845
+        },
+        "ltd2": {
+          "winrate_mse": 0.02231439357644703,
+          "brier": 0.17296030340580038,
+          "mean_prediction": 0.18565901847945862,
+          "mean_empirical_win_rate": 0.22127271766694845
+        },
+        "time": {
+          "winrate_mse": 0.02108367062319768,
+          "brier": 0.17172958045255102,
+          "mean_prediction": 0.1939080009967776,
+          "mean_empirical_win_rate": 0.22127271766694845
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "states": 579,
+      "battles": 120,
+      "metrics": {
+        "hp": {
+          "winrate_mse": 0.02870603653249435,
+          "brier": 0.18970560475356515,
+          "mean_prediction": 0.6736442046795734,
+          "mean_empirical_win_rate": 0.7668933506044905
+        },
+        "ltd2": {
+          "winrate_mse": 0.016032217665154076,
+          "brier": 0.17703178588622487,
+          "mean_prediction": 0.743744300384878,
+          "mean_empirical_win_rate": 0.7668933506044905
+        },
+        "time": {
+          "winrate_mse": 0.015575110241536665,
+          "brier": 0.17657467846260747,
+          "mean_prediction": 0.7234520324670647,
+          "mean_empirical_win_rate": 0.7668933506044905
+        }
+      }
+    }
+  ],
+  "中盤": [
+    {
+      "setting": 1,
+      "states": 337,
+      "battles": 120,
+      "metrics": {
+        "hp": {
+          "winrate_mse": 0.09601421720366365,
+          "brier": 0.19530628183645296,
+          "mean_prediction": 0.45227679027793655,
+          "mean_empirical_win_rate": 0.3781528189910979
+        },
+        "ltd2": {
+          "winrate_mse": 0.009796153135668522,
+          "brier": 0.10908821776845785,
+          "mean_prediction": 0.39321713923152274,
+          "mean_empirical_win_rate": 0.3781528189910979
+        },
+        "time": {
+          "winrate_mse": 0.015877957044418432,
+          "brier": 0.11517002167720775,
+          "mean_prediction": 0.3714163157982906,
+          "mean_empirical_win_rate": 0.3781528189910979
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "states": 1231,
+      "battles": 120,
+      "metrics": {
+        "hp": {
+          "winrate_mse": 0.048028344618823375,
+          "brier": 0.16598594863740584,
+          "mean_prediction": 0.2833091979859533,
+          "mean_empirical_win_rate": 0.2089637489845654
+        },
+        "ltd2": {
+          "winrate_mse": 0.04223704994545556,
+          "brier": 0.160194653964038,
+          "mean_prediction": 0.20696917650052407,
+          "mean_empirical_win_rate": 0.2089637489845654
+        },
+        "time": {
+          "winrate_mse": 0.04176661244824923,
+          "brier": 0.15972421646683166,
+          "mean_prediction": 0.20549588608703034,
+          "mean_empirical_win_rate": 0.2089637489845654
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "states": 616,
+      "battles": 120,
+      "metrics": {
+        "hp": {
+          "winrate_mse": 0.027118469380731702,
+          "brier": 0.12690143787707908,
+          "mean_prediction": 0.789632951682117,
+          "mean_empirical_win_rate": 0.789265422077922
+        },
+        "ltd2": {
+          "winrate_mse": 0.0622778779337915,
+          "brier": 0.1620608464301389,
+          "mean_prediction": 0.7753074092011638,
+          "mean_empirical_win_rate": 0.789265422077922
+        },
+        "time": {
+          "winrate_mse": 0.014816836148778748,
+          "brier": 0.11459980464512615,
+          "mean_prediction": 0.7830827574929475,
+          "mean_empirical_win_rate": 0.789265422077922
+        }
+      }
+    }
+  ],
+  "終盤": [
+    {
+      "setting": 1,
+      "states": 267,
+      "battles": 120,
+      "metrics": {
+        "hp": {
+          "winrate_mse": 0.05522023792244403,
+          "brier": 0.08890798663499085,
+          "mean_prediction": 0.43027500898833504,
+          "mean_empirical_win_rate": 0.4378511235955056
+        },
+        "ltd2": {
+          "winrate_mse": 0.03683296067259191,
+          "brier": 0.07052070938513873,
+          "mean_prediction": 0.5158807536183528,
+          "mean_empirical_win_rate": 0.4378511235955056
+        },
+        "time": {
+          "winrate_mse": 0.005869464673638947,
+          "brier": 0.03955721338618576,
+          "mean_prediction": 0.4286057702455619,
+          "mean_empirical_win_rate": 0.4378511235955056
+        }
+      }
+    },
+    {
+      "setting": 2,
+      "states": 1149,
+      "battles": 120,
+      "metrics": {
+        "hp": {
+          "winrate_mse": 0.10196902718675713,
+          "brier": 0.17105508707579106,
+          "mean_prediction": 0.28390765803853274,
+          "mean_empirical_win_rate": 0.24657310704960836
+        },
+        "ltd2": {
+          "winrate_mse": 0.08606682531524415,
+          "brier": 0.15515288520427808,
+          "mean_prediction": 0.3502346382270224,
+          "mean_empirical_win_rate": 0.24657310704960836
+        },
+        "time": {
+          "winrate_mse": 0.0524663134862635,
+          "brier": 0.12155237337529744,
+          "mean_prediction": 0.3380835652071664,
+          "mean_empirical_win_rate": 0.24657310704960836
+        }
+      }
+    },
+    {
+      "setting": 3,
+      "states": 537,
+      "battles": 120,
+      "metrics": {
+        "hp": {
+          "winrate_mse": 0.04917763943969237,
+          "brier": 0.07979523793247635,
+          "mean_prediction": 0.8662805385096187,
+          "mean_empirical_win_rate": 0.8102013500931099
+        },
+        "ltd2": {
+          "winrate_mse": 0.11952090646282186,
+          "brier": 0.15013850495560585,
+          "mean_prediction": 0.8092621878367489,
+          "mean_empirical_win_rate": 0.8102013500931099
+        },
+        "time": {
+          "winrate_mse": 0.017800822340448347,
+          "brier": 0.048418420833232334,
+          "mean_prediction": 0.8428186670115966,
+          "mean_empirical_win_rate": 0.8102013500931099
+        }
+      }
+    }
+  ]
+}

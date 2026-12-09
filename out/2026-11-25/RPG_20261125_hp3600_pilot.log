@@ -1,0 +1,10 @@
+intermediate_p3_e1_rule: 50/100, states=1497, seconds=38
+intermediate_p3_e2_rule: 50/100, states=1497, seconds=50
+intermediate_p3_e3_rule: 50/100, states=1470, seconds=63
+intermediate_p3_e1_rule: 100/100, states=3004, seconds=83
+COMPLETE {"tag": "intermediate_p3_e1_rule", "kind": "intermediate", "party": 3, "enemies": 1, "policy": "rule", "states": 3003, "initial_probes": 1, "continuations": 192256, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 29, "seconds": 82.79700000002049}
+intermediate_p3_e2_rule: 100/100, states=3017, seconds=104
+COMPLETE {"tag": "intermediate_p3_e2_rule", "kind": "intermediate", "party": 3, "enemies": 2, "policy": "rule", "states": 3016, "initial_probes": 1, "continuations": 193088, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 0, "seconds": 104.17200000002049}
+intermediate_p3_e3_rule: 100/100, states=2973, seconds=125
+COMPLETE {"tag": "intermediate_p3_e3_rule", "kind": "intermediate", "party": 3, "enemies": 3, "policy": "rule", "states": 2972, "initial_probes": 1, "continuations": 190272, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 0, "seconds": 124.81300000008196}
+COMPLETE PILOT [(1, 29, 892, False, 0), (2, 0, 906, True, 0), (3, 0, 891, True, 0)]

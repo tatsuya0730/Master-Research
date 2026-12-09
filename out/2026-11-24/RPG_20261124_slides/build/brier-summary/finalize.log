@@ -1,0 +1,16 @@
+node:internal/fs/promises:1774
+  return await PromisePrototypeThen(
+         ^
+
+Error: EPERM: operation not permitted, link 'C:\Users\tatsu\Master-Research\out\RPG_20261124_slides\build\brier-summary\output\.validated.pptx.cf492a99-64b3-4067-be18-4afe83de83d5.validated' -> 'C:\Users\tatsu\Master-Research\out\RPG_20261124_slides\build\brier-summary\output\validated.pptx'
+    at async Object.link (node:internal/fs/promises:1774:10)
+    at async finalizePresentation (file:///C:/Users/tatsu/.codex/plugins/cache/openai-primary-runtime/presentations/26.1116.12020/skills/presentations/container_tools/artifact_tool_utils.mjs:1018:5)
+    at async file:///C:/Users/tatsu/Master-Research/out/RPG_20261124_slides/build/finalize-brier-table.mjs:14:9 {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'link',
+  path: 'C:\\Users\\tatsu\\Master-Research\\out\\RPG_20261124_slides\\build\\brier-summary\\output\\.validated.pptx.cf492a99-64b3-4067-be18-4afe83de83d5.validated',
+  dest: 'C:\\Users\\tatsu\\Master-Research\\out\\RPG_20261124_slides\\build\\brier-summary\\output\\validated.pptx'
+}
+
+Node.js v24.22.3

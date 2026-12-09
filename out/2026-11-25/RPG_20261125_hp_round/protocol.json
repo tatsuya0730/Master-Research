@@ -1,0 +1,40 @@
+{
+  "hp_per_enemy": {
+    "1": 3600,
+    "2": 2400,
+    "3": 1800
+  },
+  "total_hp": [
+    3600,
+    4800,
+    5400
+  ],
+  "total_base_attack": 80,
+  "individual_attack": [
+    [
+      80
+    ],
+    [
+      40,
+      40
+    ],
+    [
+      27,
+      27,
+      26
+    ]
+  ],
+  "source_battles": 400,
+  "train": 280,
+  "test": 120,
+  "continuations_per_state": 64,
+  "max_turns": 100,
+  "source_seed_offset_new_conditions": 1500000000,
+  "continuation_indices_new_conditions": [
+    402,
+    403
+  ],
+  "baseline_reuse": "out/RPG_20261124/intermediate_p3_e1_rule",
+  "other_conditions": "3 heroes, rule AI, MP/magic/healing, fixed action order, enemies attack only",
+  "selection": "User fixed HP values; no outcome-based re-tuning"
+}

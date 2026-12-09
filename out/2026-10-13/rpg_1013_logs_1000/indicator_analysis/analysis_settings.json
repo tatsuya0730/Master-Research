@@ -1,0 +1,11 @@
+{
+  "battles": 1000,
+  "states": 15433,
+  "danger_hp": 0.3,
+  "safe_hp": 0.5,
+  "ko_horizon": 2,
+  "recovery_horizon": 3,
+  "bootstrap": 200,
+  "available_candidates": 44,
+  "unavailable_candidates": 16
+}

@@ -1,0 +1,10 @@
+complex_p3_e1_rule: 50/400, states=1489, seconds=47
+complex_p3_e1_rule: 100/400, states=2982, seconds=95
+complex_p3_e1_rule: 150/400, states=4487, seconds=144
+complex_p3_e1_rule: 200/400, states=5983, seconds=193
+complex_p3_e1_rule: 250/400, states=7488, seconds=241
+complex_p3_e1_rule: 300/400, states=8990, seconds=289
+complex_p3_e1_rule: 350/400, states=10516, seconds=339
+complex_p3_e1_rule: 400/400, states=12000, seconds=386
+COMPLETE {"tag": "complex_p3_e1_rule", "kind": "complex", "party": 3, "enemies": 1, "policy": "rule", "states": 11999, "initial_probes": 1, "continuations": 768000, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 93, "seconds": 386.56199999991804}
+COMPLETE FINAL 3000 93 3591 [0.0, 1.0]

@@ -1,0 +1,162 @@
+{
+  "tag": "intermediate_p3_e1_rule",
+  "kind": "intermediate",
+  "party": 3,
+  "enemies": 1,
+  "policy": "rule",
+  "states": 11952,
+  "initial_probes": 1,
+  "continuations": 764992,
+  "source_truncated": 0,
+  "rollout_truncated": 0,
+  "source_wins": 102,
+  "seconds": 332.2179999999935,
+  "configuration": {
+    "max_turns": 100,
+    "alternate_probability": 0.12,
+    "attack_hit": 0.92,
+    "magic_hit": 0.95,
+    "boss_hit": 0.9,
+    "damage_scale": 1.0,
+    "defense_factor": 0.5,
+    "buff_duration": 3,
+    "attack_buff": 1.5,
+    "ward_factor": 0.7,
+    "speed_buff": 1.5,
+    "boss_buff_duration": 3,
+    "boss_attack_buff": 1.35,
+    "magic_power": 110,
+    "magic_cost": 10,
+    "heal_power": 95,
+    "heal_cost": 8,
+    "heal_threshold": 0.55,
+    "revive_fraction": 0.25,
+    "revive_cost": 18,
+    "boss_single_power": 1.0,
+    "boss_area_power": 0.65,
+    "boss_big_power": 1.25,
+    "boss_weights": {
+      "attack": 4,
+      "area": 2,
+      "self_buff": 1,
+      "charge": 1
+    },
+    "actors": {
+      "warrior": {
+        "hp": 300,
+        "mp": 0,
+        "attack": 65,
+        "armor": 0,
+        "speed": 28
+      },
+      "mage": {
+        "hp": 190,
+        "mp": 100,
+        "attack": 24,
+        "armor": 0,
+        "speed": 25
+      },
+      "priest": {
+        "hp": 220,
+        "mp": 120,
+        "attack": 22,
+        "armor": 0,
+        "speed": 30
+      },
+      "enemy0": {
+        "hp": 3600,
+        "mp": 0,
+        "attack": 80,
+        "armor": 0,
+        "speed": 27
+      }
+    },
+    "support_cost": 6,
+    "provisional_rules": {
+      "damage": "floor(max(1, power - armor * 0.5) * reductions * damage_scale)",
+      "speed_tie": "ターン開始時に抽選した固定順位",
+      "revived_action": "開始時に行動を選択した者のみ、未行動なら蘇生後に行動可能",
+      "area_hit": "対象ごとに独立判定",
+      "big_attack": "次のボス手番に生存味方全員へ必中攻撃",
+      "buff_stack": "同種は重複せず、再使用で期間更新。防御と軽減は乗算",
+      "victory_check": "各行動終了後に判定"
+    },
+    "kind": "intermediate",
+    "party": 3,
+    "enemies": 1
+  },
+  "hp_per_enemy": 3600,
+  "total_hp": 3600,
+  "reused": true,
+  "source_folder": "out\\RPG_20261124\\intermediate_p3_e1_rule",
+  "actual_source_seed_offset": 0,
+  "test_states": 3563,
+  "train_battles": 280,
+  "test_battles": 120,
+  "win_rate_range": [
+    0.0,
+    1.0
+  ],
+  "saturated": false,
+  "models": {
+    "hp": {
+      "keys": [
+        "hp"
+      ],
+      "center": [
+        0.15657912422016237
+      ],
+      "scale": [
+        0.18876907657806805
+      ],
+      "beta": [
+        -1.1465547473490185,
+        0.42461531336420205
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 3.0248239291221167e-15
+    },
+    "ltd2": {
+      "keys": [
+        "ltd2"
+      ],
+      "center": [
+        -1278.8057496717124
+      ],
+      "scale": [
+        480.7732600683488
+      ],
+      "beta": [
+        -1.1627141126109053,
+        0.5119203349893214
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 2.5639283282003824e-15
+    },
+    "time": {
+      "keys": [
+        "time"
+      ],
+      "center": [
+        -0.33965583985741105
+      ],
+      "scale": [
+        0.21267535874551047
+      ],
+      "beta": [
+        -1.2390483763191307,
+        0.9254530220591264
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 2.38697487872904e-10
+    }
+  },
+  "brier": {
+    "hp": 0.16877490176073082,
+    "ltd2": 0.16169920047917524,
+    "time": 0.1504278595162253
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "intermediate",
+  "arm": "actions3",
+  "enemies": 1,
+  "tier": 2,
+  "mode": "rule",
+  "goal": "comeback",
+  "n": 400,
+  "audit_n": 40,
+  "horizon": 31,
+  "checkpoints": [
+    0,
+    8,
+    16,
+    23,
+    31
+  ],
+  "win_rate": 0.0,
+  "mean_turns": 11.33,
+  "early_end_rate": 0.97,
+  "truncated": 0,
+  "external_mse": 0.20136109160583052,
+  "corrected_mse": 0.20048189471222932,
+  "comeback_success": 0,
+  "action_counts": {
+    "self_buff": 1393,
+    "strong": 2400,
+    "attack": 739
+  },
+  "elapsed_seconds": 5.453000000095926,
+  "total_rollouts": 5440,
+  "truncated_rollouts": 0
+}

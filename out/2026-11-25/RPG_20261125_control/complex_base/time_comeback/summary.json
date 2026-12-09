@@ -1,0 +1,31 @@
+{
+  "kind": "complex",
+  "arm": "base",
+  "enemies": 1,
+  "tier": 0,
+  "mode": "time",
+  "goal": "comeback",
+  "n": 400,
+  "audit_n": 40,
+  "horizon": 21,
+  "checkpoints": [
+    0,
+    5,
+    10,
+    16,
+    21
+  ],
+  "win_rate": 0.765,
+  "mean_turns": 21.9675,
+  "early_end_rate": 0.2475,
+  "truncated": 0,
+  "external_mse": 0.2751938094573767,
+  "corrected_mse": 0.27478537769274375,
+  "comeback_success": 0,
+  "action_counts": {
+    "attack": 8514
+  },
+  "elapsed_seconds": 16.79700000002049,
+  "total_rollouts": 11712,
+  "truncated_rollouts": 0
+}

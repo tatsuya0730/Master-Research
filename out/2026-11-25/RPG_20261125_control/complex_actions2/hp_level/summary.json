@@ -1,0 +1,33 @@
+{
+  "kind": "complex",
+  "arm": "actions2",
+  "enemies": 1,
+  "tier": 1,
+  "mode": "hp",
+  "goal": "level",
+  "n": 400,
+  "audit_n": 40,
+  "horizon": 21,
+  "checkpoints": [
+    0,
+    5,
+    10,
+    16,
+    21
+  ],
+  "win_rate": 0.61,
+  "mean_turns": 44.8175,
+  "early_end_rate": 0.0625,
+  "truncated": 29,
+  "external_mse": 0.181051025390625,
+  "corrected_mse": 0.1799565972222222,
+  "comeback_success": 0.25,
+  "action_counts": {
+    "strong": 3942,
+    "attack": 2839,
+    "defend": 10953
+  },
+  "elapsed_seconds": 28.68799999996554,
+  "total_rollouts": 12352,
+  "truncated_rollouts": 0
+}

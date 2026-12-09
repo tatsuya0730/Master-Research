@@ -1,0 +1,71 @@
+{
+  "kind": "simple",
+  "arm": "base",
+  "models": {
+    "hp": {
+      "keys": [
+        "hp"
+      ],
+      "center": [
+        0.07671200808721101
+      ],
+      "scale": [
+        0.12575787894681828
+      ],
+      "beta": [
+        -0.19378020623580727,
+        1.272152265420209
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 2.4293899772981528e-14
+    },
+    "ltd2": {
+      "keys": [
+        "ltd2"
+      ],
+      "center": [
+        -370.7007151518425
+      ],
+      "scale": [
+        326.9379503092706
+      ],
+      "beta": [
+        -0.23976941466464552,
+        2.4886263245596685
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 3.967743524819055e-13
+    },
+    "time": {
+      "keys": [
+        "time"
+      ],
+      "center": [
+        0.06044355259283699
+      ],
+      "scale": [
+        0.35462220189568944
+      ],
+      "beta": [
+        -0.9853804409290542,
+        3.6528073043485523
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 1.9119328883722587e-12
+    }
+  },
+  "heldout_binary_brier": {
+    "hp": 0.19108813378103076,
+    "ltd2": 0.14616132136393062,
+    "time": 0.14507267032960836
+  },
+  "source_battles": 400,
+  "source_win_rate": 0.44,
+  "source_truncations": 0,
+  "training_median_turns": 9.0,
+  "training_states": 2450,
+  "heldout_states": 1081
+}

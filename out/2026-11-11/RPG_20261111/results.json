@@ -1,0 +1,108 @@
+{
+  "train_battles": 280,
+  "test_battles": 120,
+  "train_states": 1120,
+  "test_states": 480,
+  "metrics": {
+    "hp": {
+      "win_spearman": 0.7000602531843294,
+      "hp_delta_spearman": 0.09528740125596878,
+      "brier": 0.18430882357859613,
+      "brier_ci": [
+        0.16898296411677569,
+        0.19879192094773637
+      ],
+      "winrate_mse": 0.07255803012156488,
+      "raw_sign_win_nonwin_accuracy": 0.62119140625,
+      "calibrated_50pct_score": 0.12658496273341469,
+      "win_3_spearman": 0.6041774585736565,
+      "loss_3_spearman": -0.47981602171988863,
+      "calibration": {
+        "center": 0.09671333874458872,
+        "scale": 0.13177594480776195,
+        "intercept": -0.3422836711590621,
+        "slope": 1.5099531975940437
+      }
+    },
+    "ltd2": {
+      "win_spearman": 0.9305028221885838,
+      "hp_delta_spearman": 0.37866592404952804,
+      "brier": 0.13076724927256742,
+      "brier_ci": [
+        0.11718658304916403,
+        0.14432534444642056
+      ],
+      "winrate_mse": 0.019016455815536147,
+      "raw_sign_win_nonwin_accuracy": 0.6995768229166667,
+      "calibrated_50pct_score": -273.82333697673306,
+      "win_3_spearman": 0.7432067676700348,
+      "loss_3_spearman": -0.4215007932533502,
+      "calibration": {
+        "center": -330.7899050719357,
+        "scale": 353.4164918581457,
+        "intercept": -0.4260828102824449,
+        "slope": 2.64338711434089
+      }
+    },
+    "time": {
+      "win_spearman": 0.9272229519779329,
+      "hp_delta_spearman": 0.519385689728772,
+      "brier": 0.12971158408022665,
+      "brier_ci": [
+        0.11720579829257283,
+        0.14093629560010798
+      ],
+      "winrate_mse": 0.017960790623195392,
+      "raw_sign_win_nonwin_accuracy": 0.74091796875,
+      "calibrated_50pct_score": 0.1842656429042842,
+      "win_3_spearman": 0.660373166378383,
+      "loss_3_spearman": -0.6068052780598826,
+      "calibration": {
+        "center": 0.06827753782121129,
+        "scale": 0.3795680782953648,
+        "intercept": -1.2069956241990365,
+        "slope": 3.9498620074878885
+      }
+    }
+  },
+  "paired_brier_improvements": {
+    "ltd2": {
+      "brier_improvement_over_hp": 0.05354157430602872,
+      "ci": [
+        0.043250567642304644,
+        0.06355647861516403
+      ]
+    },
+    "time": {
+      "brier_improvement_over_hp": 0.054597239498369476,
+      "ci": [
+        0.0457463159390908,
+        0.06429984428500407
+      ]
+    }
+  },
+  "matched_hp_descriptive": {
+    "hp": {
+      "pairs": 19194,
+      "concordance": 0.5730176096696884
+    },
+    "ltd2": {
+      "pairs": 19194,
+      "concordance": 0.9153902261123268
+    },
+    "time": {
+      "pairs": 19194,
+      "concordance": 0.8295040116703136
+    }
+  },
+  "source_outcomes": {
+    "win": 178,
+    "loss": 196,
+    "draw": 26,
+    "truncated": 0
+  },
+  "test_mean_win_rate": 0.45094401041666665,
+  "test_mean_draw_rate": 0.05970052083333333,
+  "constant_train_winrate_baseline_brier": 0.24791222137658775,
+  "bootstrap": "500 source-battle resamples; calibration fixed; matched pairs descriptive"
+}

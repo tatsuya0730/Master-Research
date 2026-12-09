@@ -1,0 +1,74 @@
+{
+  "tag": "actions3",
+  "source": "out\\RPG_20261125_ofat\\actions3\\intermediate_p3_e1_rule",
+  "provenance": "new",
+  "source_wins": 229,
+  "test_states": 5910,
+  "test_battles": 120,
+  "saturated": false,
+  "win_rate_range": [
+    0.0,
+    1.0
+  ],
+  "models": {
+    "hp": {
+      "keys": [
+        "hp"
+      ],
+      "center": [
+        0.13787243951214906
+      ],
+      "scale": [
+        0.23537873358404074
+      ],
+      "beta": [
+        0.5305077507523309,
+        1.011929449824165
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 1.161386792719453e-09
+    },
+    "ltd2": {
+      "keys": [
+        "ltd2"
+      ],
+      "center": [
+        -2534.117730664578
+      ],
+      "scale": [
+        1581.9476323804988
+      ],
+      "beta": [
+        0.4364922254935673,
+        0.2950168311773605
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 2.5346861721026882e-12
+    },
+    "time": {
+      "keys": [
+        "time"
+      ],
+      "center": [
+        -0.5201166850052505
+      ],
+      "scale": [
+        0.30526131776588633
+      ],
+      "beta": [
+        0.6284852750529978,
+        1.2367072624292799
+      ],
+      "degenerate": false,
+      "ridge": 1e-06,
+      "max_mean_gradient": 1.869870162436359e-11
+    }
+  },
+  "brier": {
+    "hp": 0.20094094086128045,
+    "ltd2": 0.23602840933748168,
+    "time": 0.20424971387265378
+  }
+}

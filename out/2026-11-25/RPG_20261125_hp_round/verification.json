@@ -1,0 +1,6 @@
+{
+  "source_trajectories": 300,
+  "turns_compared": 11941,
+  "continuation_restores_compared": 1844,
+  "state_and_rng_exact_parity": true
+}

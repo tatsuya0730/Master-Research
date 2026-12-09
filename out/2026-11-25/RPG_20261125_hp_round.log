@@ -1,0 +1,20 @@
+VERIFIED {'source_trajectories': 300, 'turns_compared': 11941, 'continuation_restores_compared': 1844, 'state_and_rng_exact_parity': True}
+intermediate_p3_e2_rule: 50/400, states=2013, seconds=18
+intermediate_p3_e3_rule: 50/400, states=2321, seconds=26
+intermediate_p3_e2_rule: 100/400, states=4062, seconds=36
+intermediate_p3_e3_rule: 100/400, states=4680, seconds=53
+intermediate_p3_e2_rule: 150/400, states=6126, seconds=54
+intermediate_p3_e2_rule: 200/400, states=8182, seconds=76
+intermediate_p3_e3_rule: 150/400, states=7028, seconds=86
+intermediate_p3_e2_rule: 250/400, states=10217, seconds=105
+intermediate_p3_e3_rule: 200/400, states=9372, seconds=123
+intermediate_p3_e2_rule: 300/400, states=12275, seconds=127
+intermediate_p3_e2_rule: 350/400, states=14329, seconds=150
+intermediate_p3_e3_rule: 250/400, states=11726, seconds=157
+intermediate_p3_e2_rule: 400/400, states=16349, seconds=169
+COMPLETE {"tag": "intermediate_p3_e2_rule", "kind": "intermediate", "party": 3, "enemies": 2, "policy": "rule", "states": 16348, "initial_probes": 1, "continuations": 1046336, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 84, "seconds": 169.46899999992456}
+intermediate_p3_e3_rule: 300/400, states=14131, seconds=185
+intermediate_p3_e3_rule: 350/400, states=16502, seconds=213
+intermediate_p3_e3_rule: 400/400, states=18815, seconds=239
+COMPLETE {"tag": "intermediate_p3_e3_rule", "kind": "intermediate", "party": 3, "enemies": 3, "policy": "rule", "states": 18814, "initial_probes": 1, "continuations": 1204160, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 94, "seconds": 239.06300000008196}
+COMPLETE [(1, 3600, 102, 3563), (2, 2400, 84, 4864), (3, 1800, 94, 5634)]

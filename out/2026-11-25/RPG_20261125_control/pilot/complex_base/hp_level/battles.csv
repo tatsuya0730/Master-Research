@@ -1,0 +1,3 @@
+﻿battle_id,outcome,turns,win,early_end,decisions,candidate_samples,proxy_mse_hp,proxy_mse_ltd2,proxy_mse_time,external_mse,corrected_mse,middle_q,comeback_success
+0,win,23,1,0,22,264,0.2158216559344944,0.19537762183869137,0.21892951704345653,0.25,0.25,1.0,0
+1,win,19,1,1,18,216,0.2137341807927185,0.20734149494638965,0.2259457886814964,0.25,0.25,1.0,0

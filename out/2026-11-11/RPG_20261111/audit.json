@@ -1,0 +1,13 @@
+{
+  "counts_ok": true,
+  "split_disjoint": true,
+  "seeds_unique": true,
+  "outcome_counts_ok": true,
+  "max_hp_accounting_error": 0.0,
+  "script_hash_ok": true,
+  "time_brier_improvement_over_ltd2": 0.0010556651923407552,
+  "paired_95pct_ci": [
+    -0.0035102101808796677,
+    0.007481446049837032
+  ]
+}

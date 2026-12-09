@@ -1,0 +1,35 @@
+{
+  "tag": "intermediate_p4_e3_griefer",
+  "states": 5424,
+  "trials": 347136,
+  "coverage": true,
+  "binary_counts": true,
+  "actor_bounds": true,
+  "seed_sequence_unique": true,
+  "seed_range": [
+    1230000000000,
+    1230000347135
+  ],
+  "fingerprint": {
+    "complete.json": [
+      2993,
+      1795532624081390700
+    ],
+    "source_battles.csv": [
+      12226,
+      1795532623979879800
+    ],
+    "state_results.csv": [
+      1710233,
+      1795532624079390500
+    ],
+    "sampled_states.jsonl": [
+      6417017,
+      1795532623968879900
+    ],
+    "rollouts.csv": [
+      10405196,
+      1795532623967879600
+    ]
+  }
+}

@@ -1,7 +1,13 @@
 .venv/
+.rpg_plot_dependencies/
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
 *.mov
 
 clean_data/
+
+# Relocated cleaned dataset
+!data/clean_data/
+data/clean_data/*
+!data/clean_data/outliers.csv

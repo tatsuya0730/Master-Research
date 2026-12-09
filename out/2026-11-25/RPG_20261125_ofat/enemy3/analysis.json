@@ -1,0 +1,59 @@
+{
+  "tag": "enemy3",
+  "source": "out\\RPG_20261124\\intermediate_p3_e3_rule",
+  "provenance": "reused",
+  "source_wins": 400,
+  "test_states": 3692,
+  "test_battles": 120,
+  "saturated": true,
+  "win_rate_range": [
+    1.0,
+    1.0
+  ],
+  "models": {
+    "hp": {
+      "keys": [
+        "hp"
+      ],
+      "center": [
+        0.2774065945513389
+      ],
+      "scale": [
+        0.2751472380495373
+      ],
+      "constant": 1.0,
+      "degenerate": true
+    },
+    "ltd2": {
+      "keys": [
+        "ltd2"
+      ],
+      "center": [
+        398.9823766402896
+      ],
+      "scale": [
+        412.1043239062588
+      ],
+      "constant": 1.0,
+      "degenerate": true
+    },
+    "time": {
+      "keys": [
+        "time"
+      ],
+      "center": [
+        0.08253592345225239
+      ],
+      "scale": [
+        0.4539069775017059
+      ],
+      "constant": 1.0,
+      "degenerate": true
+    }
+  },
+  "brier": {
+    "hp": 0.0,
+    "ltd2": 0.0,
+    "time": 0.0
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "intermediate",
+  "arm": "enemy3",
+  "enemies": 3,
+  "tier": 0,
+  "mode": "random",
+  "goal": "comeback",
+  "n": 400,
+  "audit_n": 40,
+  "horizon": 31,
+  "checkpoints": [
+    0,
+    8,
+    16,
+    23,
+    31
+  ],
+  "win_rate": 1.0,
+  "mean_turns": 31.6725,
+  "early_end_rate": 0.245,
+  "truncated": 0,
+  "external_mse": 0.3009755463059313,
+  "corrected_mse": 0.3009755463059313,
+  "comeback_success": 0,
+  "action_counts": {
+    "attack": 21984
+  },
+  "elapsed_seconds": 11.875,
+  "total_rollouts": 11072,
+  "truncated_rollouts": 0
+}

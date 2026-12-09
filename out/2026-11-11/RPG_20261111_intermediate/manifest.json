@@ -1,0 +1,67 @@
+{
+  "date_jst": "2026-11-11",
+  "arguments": {
+    "battles": 400,
+    "states": 4,
+    "repeats": 64,
+    "out": "out\\RPG_20261111_intermediate",
+    "plot_only": false
+  },
+  "heroes": [
+    {
+      "name": "戦士",
+      "hp": 300,
+      "mp": 0,
+      "damage": 65
+    },
+    {
+      "name": "魔法使い",
+      "hp": 190,
+      "mp": 100,
+      "damage": 24
+    },
+    {
+      "name": "僧侶",
+      "hp": 220,
+      "mp": 120,
+      "damage": 22
+    }
+  ],
+  "boss_hp": 800,
+  "boss_damage": 80,
+  "hit_probability": 0.9,
+  "magic_damage": 110,
+  "magic_cost": 10,
+  "heal_amount": 95,
+  "heal_cost": 8,
+  "heal_threshold": 0.55,
+  "max_turns_absolute": 100,
+  "order": [
+    "warrior",
+    "mage",
+    "priest",
+    "boss"
+  ],
+  "rules": "fixed sequential order, per-action victory; priest heals living lowest HP-fraction target below 0.55 if MP>=8 else attacks; mage uses magic if MP>=10 else attacks; boss single uniform living target; no random alternative actions",
+  "pilot_seed": 711110000,
+  "main_seed": 80261111,
+  "pilot": "separate-seed 1000 trials per HP candidate; select initial win rate nearest .50, ties lower HP; no indicator performance selection",
+  "states": 1600,
+  "continuations": 102400,
+  "checks": {
+    "magic_mp_boundary": true,
+    "heal_mp_boundary": true,
+    "heal_target_and_consumed_action": true,
+    "per_action_victory": true,
+    "dead_unit_skipped_no_revive": true,
+    "input_immutable_and_reproducible": true
+  },
+  "script_sha256": "9d3cce31f1e60742ecb36614027ea128867646f6962f97bcf8a804522b719a20",
+  "scoring": "maximum currently available expected attack; reflects whether current mage MP can pay one spell, ignores future MP depletion, healing contribution and turn order",
+  "limitations": [
+    "single balance and fixed order/AI",
+    "previous simple environment also differs in HP/damage, role composition and simultaneous-vs-sequential rule",
+    "not a causal ablation of MP or healing alone",
+    "64-trial Monte Carlo uncertainty"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "train_states": 1120,
+  "test_states": 480,
+  "train_battles": 280,
+  "test_battles": 120,
+  "metrics": {
+    "hp": {
+      "win_spearman": 0.8575539427707112,
+      "hp_delta_spearman": -0.1302689806134915,
+      "raw_sign_accuracy": 0.75517578125,
+      "raw_positive_fraction": 0.675,
+      "calibrated_50pct_score": -0.13862933006563075,
+      "win_3_spearman": 0.5256217135965386,
+      "loss_3_spearman": -0.3453222457396875,
+      "win_5_spearman": 0.663366218908225,
+      "loss_5_spearman": -0.40922966063477495,
+      "brier": 0.13518295640387973,
+      "winrate_mse": 0.038146721866119324,
+      "brier_ci": [
+        0.11752486722788492,
+        0.15243886392215977
+      ],
+      "calibration": {
+        "center": 0.10492677717019822,
+        "scale": 0.2130724963118848,
+        "intercept": 1.645593182520593,
+        "slope": 1.4396298712968647
+      }
+    },
+    "ltd2": {
+      "win_spearman": 0.4865251864477335,
+      "hp_delta_spearman": 0.379986959030307,
+      "raw_sign_accuracy": 0.24645182291666667,
+      "raw_positive_fraction": 0.022916666666666665,
+      "calibrated_50pct_score": -14958.452150721421,
+      "win_3_spearman": 0.6380188834623357,
+      "loss_3_spearman": 0.17203091619464544,
+      "win_5_spearman": 0.73562051064169,
+      "loss_5_spearman": 0.11935556476981721,
+      "brier": 0.16859853465083952,
+      "winrate_mse": 0.07156230011307911,
+      "brier_ci": [
+        0.1454489256807706,
+        0.19026040522252244
+      ],
+      "calibration": {
+        "center": -3533.4928044378917,
+        "scale": 2712.6559612402916,
+        "intercept": 1.2129476216333483,
+        "slope": 0.28799311199004435
+      }
+    },
+    "time": {
+      "win_spearman": 0.8909648132556057,
+      "hp_delta_spearman": 0.2541673444992668,
+      "raw_sign_accuracy": 0.43564453125,
+      "raw_positive_fraction": 0.21458333333333332,
+      "calibrated_50pct_score": -0.5210345714501363,
+      "win_3_spearman": 0.615107875221262,
+      "loss_3_spearman": -0.41646148550982265,
+      "win_5_spearman": 0.688581528833612,
+      "loss_5_spearman": -0.4666258020226123,
+      "brier": 0.11476139806072058,
+      "winrate_mse": 0.01772516352296018,
+      "brier_ci": [
+        0.10167781506838214,
+        0.12732563815628328
+      ],
+      "calibration": {
+        "center": -0.23292301886538067,
+        "scale": 0.34230778810339185,
+        "intercept": 2.2075388910522755,
+        "slope": 2.622795747581216
+      }
+    }
+  },
+  "paired_brier_improvements": {
+    "ltd2": {
+      "brier_improvement_over_hp": -0.03341557824695978,
+      "ci": [
+        -0.04584402460780044,
+        -0.022647033582300084
+      ]
+    },
+    "time": {
+      "brier_improvement_over_hp": 0.020421558343159143,
+      "ci": [
+        0.012950556545443493,
+        0.028370237029685472
+      ]
+    }
+  },
+  "matched_hp_descriptive": {
+    "hp": {
+      "pairs": 6616,
+      "concordance": 0.5678657799274486
+    },
+    "ltd2": {
+      "pairs": 6616,
+      "concordance": 0.5500302297460702
+    },
+    "time": {
+      "pairs": 6616,
+      "concordance": 0.8290507859733979
+    }
+  },
+  "source_wins": 308,
+  "source_losses": 92,
+  "test_mean_win_rate": 0.77646484375,
+  "truncated_continuations": 0,
+  "bootstrap": "500 paired source-battle resamples; fitted calibration held fixed",
+  "same_hp_analysis": "descriptive dependent pairs, not independent significance evidence"
+}

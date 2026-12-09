@@ -1,0 +1,28 @@
+intermediate_p3_e1_rule: 50/400, states=1448, seconds=37
+intermediate_p3_e1_rule: 100/400, states=2896, seconds=75
+intermediate_p3_e2_rule: 50/400, states=2019, seconds=84
+intermediate_p3_e1_rule: 150/400, states=4334, seconds=113
+intermediate_p3_e3_rule: 50/400, states=2350, seconds=133
+intermediate_p3_e1_rule: 200/400, states=5780, seconds=159
+intermediate_p3_e2_rule: 100/400, states=4055, seconds=183
+intermediate_p3_e1_rule: 250/400, states=7221, seconds=206
+intermediate_p3_e1_rule: 300/400, states=8678, seconds=248
+intermediate_p3_e2_rule: 150/400, states=6070, seconds=282
+intermediate_p3_e3_rule: 100/400, states=4687, seconds=284
+intermediate_p3_e1_rule: 350/400, states=10135, seconds=289
+intermediate_p3_e1_rule: 400/400, states=11573, seconds=329
+COMPLETE {"tag": "intermediate_p3_e1_rule", "kind": "intermediate", "party": 3, "enemies": 1, "policy": "rule", "states": 11572, "initial_probes": 1, "continuations": 740672, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 199, "seconds": 328.81200000003446}
+intermediate_p3_e2_rule: 200/400, states=8085, seconds=374
+intermediate_p3_e3_rule: 150/400, states=7038, seconds=424
+intermediate_p3_e2_rule: 250/400, states=10089, seconds=463
+intermediate_p3_e2_rule: 300/400, states=12122, seconds=555
+intermediate_p3_e3_rule: 200/400, states=9395, seconds=566
+intermediate_p3_e2_rule: 350/400, states=14135, seconds=642
+intermediate_p3_e3_rule: 250/400, states=11771, seconds=693
+intermediate_p3_e2_rule: 400/400, states=16142, seconds=715
+COMPLETE {"tag": "intermediate_p3_e2_rule", "kind": "intermediate", "party": 3, "enemies": 2, "policy": "rule", "states": 16141, "initial_probes": 1, "continuations": 1033088, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 224, "seconds": 714.8120000000345}
+intermediate_p3_e3_rule: 300/400, states=14129, seconds=800
+intermediate_p3_e3_rule: 350/400, states=16482, seconds=906
+intermediate_p3_e3_rule: 400/400, states=18841, seconds=1011
+COMPLETE {"tag": "intermediate_p3_e3_rule", "kind": "intermediate", "party": 3, "enemies": 3, "policy": "rule", "states": 18840, "initial_probes": 1, "continuations": 1205824, "source_truncated": 0, "rollout_truncated": 0, "source_wins": 189, "seconds": 1010.9530000000959}
+COMPLETE [(1, 3420, 199, 3480, False), (2, 4560, 224, 4868, False), (3, 5202, 189, 5673, False)]

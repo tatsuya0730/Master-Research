@@ -1,0 +1,35 @@
+{
+  "kind": "complex",
+  "arm": "actions3",
+  "enemies": 1,
+  "tier": 2,
+  "mode": "random",
+  "goal": "level",
+  "n": 400,
+  "audit_n": 40,
+  "horizon": 21,
+  "checkpoints": [
+    0,
+    5,
+    10,
+    16,
+    21
+  ],
+  "win_rate": 0.8775,
+  "mean_turns": 35.605,
+  "early_end_rate": 0.035,
+  "truncated": 0,
+  "external_mse": 0.21065673828125,
+  "corrected_mse": 0.21003224206349205,
+  "comeback_success": 0,
+  "action_counts": {
+    "strong": 1332,
+    "self_buff": 914,
+    "attack": 5249,
+    "enemy_heal": 1230,
+    "defend": 5235
+  },
+  "elapsed_seconds": 26.46799999999348,
+  "total_rollouts": 12544,
+  "truncated_rollouts": 0
+}

@@ -1,0 +1,22 @@
+file:///C:/Users/tatsu/.codex/plugins/cache/openai-primary-runtime/presentations/26.1116.12020/skills/presentations/container_tools/artifact_tool_utils.mjs:483
+  const error = new Error(`${message}${details ? `\n${details.slice(0, 8000)}` : ""}`, {
+                ^
+
+Error: chart-data-snapshot validator did not pass
+{"error": "[WinError 5] \u30a2\u30af\u30bb\u30b9\u304c\u62d2\u5426\u3055\u308c\u307e\u3057\u305f\u3002: 'C:\\\\Users\\\\tatsu\\\\Master-Research\\\\out\\\\RPG_20261124_slides\\\\.chart-data-sUBTzX\\\\.literal-chart-snapshot-2q6mz9f5' -> 'C:\\\\Users\\\\tatsu\\\\Master-Research\\\\out\\\\RPG_20261124_slides\\\\.chart-data-sUBTzX\\\\candidate.pptx'", "error_category": "PermissionError", "ok": false}
+    at processFailure (file:///C:/Users/tatsu/.codex/plugins/cache/openai-primary-runtime/presentations/26.1116.12020/skills/presentations/container_tools/artifact_tool_utils.mjs:483:17)
+    at executeOptionalValidator (file:///C:/Users/tatsu/.codex/plugins/cache/openai-primary-runtime/presentations/26.1116.12020/skills/presentations/container_tools/artifact_tool_utils.mjs:541:11)
+    at preparePortableChartData (file:///C:/Users/tatsu/.codex/plugins/cache/openai-primary-runtime/presentations/26.1116.12020/skills/presentations/container_tools/artifact_tool_utils.mjs:746:22)
+    at async finalizePresentation (file:///C:/Users/tatsu/.codex/plugins/cache/openai-primary-runtime/presentations/26.1116.12020/skills/presentations/container_tools/artifact_tool_utils.mjs:933:24)
+    at async file:///C:/Users/tatsu/Master-Research/out/RPG_20261124_slides/build/finalize-ofat.mjs:12:9 {
+  code: 'PRESENTATION_VALIDATION_FAILED',
+  validator: 'chart-data-snapshot',
+  exitCode: 2,
+  signal: null,
+  stdout: '',
+  stderr: `{"error": "[WinError 5] \\u30a2\\u30af\\u30bb\\u30b9\\u304c\\u62d2\\u5426\\u3055\\u308c\\u307e\\u3057\\u305f\\u3002: 'C:\\\\\\\\Users\\\\\\\\tatsu\\\\\\\\Master-Research\\\\\\\\out\\\\\\\\RPG_20261124_slides\\\\\\\\.chart-data-sUBTzX\\\\\\\\.literal-chart-snapshot-2q6mz9f5' -> 'C:\\\\\\\\Users\\\\\\\\tatsu\\\\\\\\Master-Research\\\\\\\\out\\\\\\\\RPG_20261124_slides\\\\\\\\.chart-data-sUBTzX\\\\\\\\candidate.pptx'", "error_category": "PermissionError", "ok": false}\r\n`,
+  report: undefined,
+  [cause]: undefined
+}
+
+Node.js v24.22.3

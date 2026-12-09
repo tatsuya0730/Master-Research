@@ -1,0 +1,53 @@
+{
+  "date_jst": "2026-11-11",
+  "arguments": {
+    "battles": 400,
+    "states": 4,
+    "repeats": 64,
+    "out": "out\\RPG_20261111",
+    "plot_only": false
+  },
+  "heroes": [
+    {
+      "name": "守備型",
+      "hp": 300,
+      "damage": 20
+    },
+    {
+      "name": "攻撃型",
+      "hp": 140,
+      "damage": 70
+    },
+    {
+      "name": "均衡型",
+      "hp": 220,
+      "damage": 40
+    }
+  ],
+  "boss_hp": 800,
+  "boss_damage": 80,
+  "hit_probability": 0.9,
+  "max_turns_absolute": 100,
+  "rules": "3 heroes all target boss; boss selects one living hero uniformly; all start-of-turn survivors attack simultaneously; independent 0.9 hit; fixed damage; mutual KO=draw",
+  "sampling": "4 post-turn nonterminal boundaries per source, uniform without replacement; identical initial state excluded",
+  "pilot": "1000 separate seeds per candidate HP; choose closest initial win rate to 0.50 before main evaluation; no indicator performance inspected",
+  "main_seed": 20261111,
+  "pilot_seed": 611110000,
+  "states": 1600,
+  "continuations": 102400,
+  "checks": {
+    "simultaneous_mutual_ko": true,
+    "dead_units_do_not_attack": true,
+    "hp_clipping": true,
+    "score_power": true,
+    "seed_reproducibility": true
+  },
+  "script_sha256": "bfcd61b32cebd47df49f9d0cbd30f38dc762fa544c987cc05901415f60084062",
+  "outcome_target": "win vs non-win; draws retained as non-wins for win-probability Brier; draw and loss also reported separately",
+  "limitations": [
+    "single selected balance and fixed target policy",
+    "no turn order, MP, armor, skills, recovery",
+    "64-trial Monte Carlo uncertainty",
+    "do not causally attribute differences versus prior RPG to any single removed rule"
+  ]
+}

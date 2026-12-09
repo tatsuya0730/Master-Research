@@ -1,0 +1,35 @@
+{
+  "tag": "intermediate_p4_e1_random",
+  "states": 10071,
+  "trials": 644544,
+  "coverage": true,
+  "binary_counts": true,
+  "actor_bounds": true,
+  "seed_sequence_unique": true,
+  "seed_range": [
+    1190000000000,
+    1190000644543
+  ],
+  "fingerprint": {
+    "complete.json": [
+      2727,
+      1795532498117752800
+    ],
+    "source_battles.csv": [
+      12044,
+      1795532497983241500
+    ],
+    "state_results.csv": [
+      3140073,
+      1795532498115752500
+    ],
+    "sampled_states.jsonl": [
+      8560871,
+      1795532497971240400
+    ],
+    "rollouts.csv": [
+      19284584,
+      1795532497971240400
+    ]
+  }
+}
