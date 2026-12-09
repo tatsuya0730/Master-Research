@@ -1,11 +1,16 @@
 """Retro command battle GUI. Run: python rpg_gui/main.py"""
 import json
+import math
+import time
+from types import SimpleNamespace
 from datetime import datetime
 from pathlib import Path
 import tkinter as tk
+from tkinter import font as tkfont
 from tkinter import filedialog, messagebox
 
-from battle import Battle
+from battle import Battle, MP_COSTS, BOSS_NAME
+from pixel_assets import PixelAssets
 
 
 BG = '#090e21'
@@ -14,44 +19,22 @@ WHITE = '#eef3ff'
 MUTED = '#a1b4d4'
 GOLD = '#f2cf79'
 CYAN = '#78dbdb'
-LABELS = dict(attack='たたかう', power='強撃', cover='かばう', heal='ケアル',
-              guard='ぼうぎょ', potion='ポーション', revive='フェニックスの羽')
-DETAILS = dict(attack='敵単体に通常攻撃', power='MP 3 / 敵に26ダメージ',
-               cover='MP 2 / 仲間1人の単体攻撃を引き受け、被害を半減',
+RED = '#ff6262'
+BATTLE_TITLE = '紅竜の砦'
+LABELS = dict(attack='たたかう', taunt='挑発', magic='魔法攻撃', heal='回復魔法',
+              guard='ぼうぎょ', revive='復活薬', ether='MP回復薬')
+DETAILS = dict(attack='敵単体に通常攻撃', magic='MP 4 / 敵に24ダメージの魔法攻撃',
+               taunt='このラウンドの単体攻撃を戦士へ引き付ける / 全体攻撃には無効',
                heal='MP 4 / 仲間1人のHPを32回復', guard='このラウンドの被害を半減',
-               potion='共有アイテム / 仲間1人のHPを40回復',
-               revive='共有アイテム / 戦闘不能の仲間を最大HPの半分で蘇生')
-
-# Original, code-native pixel sprites. No external artwork required.
-HERO = [
-    '      hh        ', '     hhhh       ', '     hsssh      ',
-    '     ssss       ', '      ss        ', '    aaaaa       ',
-    '   aaaaaaa      ', '   saaaaass     ', '   saaaaass     ',
-    '    aaaaa       ', '    bbbbb       ', '    bb bb       ',
-    '    bb bb       ', '   ddd ddd      ',
-]
-BOSS = [
-    '      kk          kk      ', '      kck        kck      ',
-    '      kcck      kcck      ', '  kk  kcccckkkkcccck  kk  ',
-    '  kck kcccccccccccck kck  ', '  kcckkccwccccwccckkcck  ',
-    '   kcccccyccccycccccck   ', '    kccccccccccccccck    ',
-    '     kcccssssssccck      ', '    kccccsssssscccck     ',
-    '   kcccccssssssccccck    ', '  kcccccccssssccccccck   ',
-    ' kccc kcccccccccck ccck  ', ' kcc  kcccllllccck  cck  ',
-    ' kk   kcccllllccck   kk  ', '     kccccllllcccck      ',
-    '    kcccccllllccccck     ', '   kcccccccllccccccck    ',
-    '  kccccc kcccck ccccck   ', '  kcccc  kcccck  cccck   ',
-    '  kccc    kcck    ccck   ', ' kcccc    kcck    cccck  ',
-    ' kssss    kssk    ssssk  ', ' kkkkk    kkkk    kkkkk  ',
-]
-
+               revive='共有アイテム / 戦闘不能の仲間を最大HPの半分で復活',
+               ether='共有アイテム / 生存している仲間のMPを15回復')
 
 class App:
     def __init__(self, root):
         self.root = root
-        root.title('蒼の残響 — RPG Battle Lab')
+        root.title(BATTLE_TITLE + ' — RPG Battle Lab')
         root.geometry('1120x820')
-        root.minsize(960, 720)
+        root.minsize(960, 800)
         root.configure(bg=BG)
         self.font = ('Yu Gothic UI', 11)
         self.actor = 0
@@ -59,7 +42,15 @@ class App:
         self.busy = False
         self.timer = None
         self.last_events = []
+        self.animation = None
+        self.display_state = None
+        self.editing_plan = False
         self.saved_path = None
+        self.recent_messages = []
+        self.log_messages = []
+        self.message_end = None
+        self.wrapped_messages = []
+        self.assets = PixelAssets(root)
         self.build()
         root.bind('<Return>', lambda e: self.execute())
         root.bind('<Escape>', lambda e: self.cancel_target())
@@ -75,34 +66,59 @@ class App:
     def build(self):
         header = tk.Frame(self.root, bg=BG)
         header.pack(fill='x', padx=24, pady=(16, 9))
-        tk.Label(header, text='蒼 の 残 響', bg=BG, fg=WHITE,
+        tk.Label(header, text=BATTLE_TITLE, bg=BG, fg=WHITE,
                  font=('Yu Gothic UI', 23, 'bold')).pack(side='left')
         tk.Label(header, text='COMMAND BATTLE / PROTOTYPE', bg=BG, fg=MUTED,
                  font=('Consolas', 10)).pack(side='left', padx=22)
         self.button(header, '新しい戦闘', self.new_battle).pack(side='right')
         self.button(header, 'ログを保存', self.export).pack(side='right', padx=8)
         self.scene = tk.Canvas(self.root, bg='#111b30', highlightthickness=1,
-                               highlightbackground='#405275', height=260)
+                               highlightbackground='#405275', height=220)
         self.scene.pack(fill='both', expand=True, padx=24)
         self.scene.bind('<Configure>', lambda e: self.draw_scene())
-        self.intent_label = tk.Label(self.root, bg='#232e4a', fg=GOLD, anchor='w',
-                                     padx=16, pady=10, font=('Yu Gothic UI', 12, 'bold'))
-        self.intent_label.pack(fill='x', padx=24, pady=(10, 10))
+        self.message_panel = tk.Frame(self.root, bg=PANEL, padx=14, pady=8,
+                                      highlightthickness=2, highlightbackground='#9dacce')
+        self.message_panel.pack(fill='x', padx=24, pady=(10, 0))
+        self.message_font = tkfont.Font(root=self.root, family='Yu Gothic UI', size=11)
+        controls = tk.Frame(self.message_panel, bg=PANEL)
+        controls.pack(side='right', fill='y', padx=(10, 0))
+        self.latest_button = self.button(controls, '最新へ', self.latest_messages)
+        self.latest_button.pack(side='left', padx=(0, 8))
+        self.message_scrollbar = tk.Scrollbar(controls, orient='vertical', command=self.scroll_messages)
+        self.message_scrollbar.pack(side='right', fill='y')
+        self.message_text_area = tk.Frame(self.message_panel, bg=PANEL)
+        self.message_text_area.pack(side='left', fill='x', expand=True)
+        self.message_lines = []
+        for color in ('#687ca4', '#a4b3d2', WHITE):
+            line = tk.Label(self.message_text_area, text='', bg=PANEL, fg=color,
+                            font=self.message_font, anchor='w', height=1)
+            line.pack(fill='x')
+            self.message_lines.append(line)
+        self.message = self.message_lines[-1]
+        for widget in (self.message_panel, self.message_text_area, *self.message_lines):
+            widget.bind('<MouseWheel>', self.message_wheel)
+            widget.bind('<Button-4>', lambda e: self.scroll_messages('scroll', '-1', 'units'))
+            widget.bind('<Button-5>', lambda e: self.scroll_messages('scroll', '1', 'units'))
+        self.message_panel.bind('<Configure>', lambda e: self.render_messages())
         lower = tk.Frame(self.root, bg=BG)
-        lower.pack(fill='x', padx=24)
-        self.commands = tk.Frame(lower, bg=PANEL, padx=14, pady=10,
+        lower.pack(fill='x', padx=24, pady=(10, 0))
+        self.action_area = tk.Frame(lower, bg=PANEL, width=440, height=250,
+                                    highlightthickness=2, highlightbackground='#9dacce')
+        self.action_area.pack(side='left', fill='y', padx=(0, 12))
+        self.action_area.pack_propagate(False)
+        self.commands = tk.Frame(self.action_area, bg=PANEL, padx=14, pady=10,
                                  highlightthickness=2, highlightbackground='#9dacce')
-        self.commands.pack(side='left', fill='both', padx=(0, 12))
+        self.commands.pack(fill='both', expand=True)
         self.command_title = tk.Label(self.commands, bg=PANEL, fg=GOLD,
                                       font=('Yu Gothic UI', 12, 'bold'), anchor='w')
         self.command_title.grid(row=0, column=0, columnspan=2, sticky='ew', pady=(0, 7))
         self.action_buttons = []
         for n in range(5):
             b = self.button(self.commands, '', lambda slot=n: self.pick(slot), width=14)
-            b.grid(row=1 + n // 2, column=n % 2, padx=3, pady=3, sticky='ew')
+            b.grid(row=1 + n//2, column=n%2, padx=3, pady=3, sticky='ew')
             self.action_buttons.append(b)
         self.undo_button = self.button(self.commands, '入力をやり直す', self.clear_plans, width=14)
-        self.undo_button.grid(row=3, column=1, padx=3, pady=3)
+        self.undo_button.grid(row=3, column=1, padx=3, pady=3, sticky='ew')
         party = tk.Frame(lower, bg=PANEL, padx=12, pady=8,
                          highlightthickness=2, highlightbackground='#9dacce')
         party.pack(side='left', fill='both', expand=True)
@@ -122,11 +138,9 @@ class App:
         self.hint.pack(side='left', fill='x', expand=True)
         self.execute_button = self.button(bottom, '行動開始  ▶', self.execute)
         self.execute_button.pack(side='right')
-        self.log = tk.Text(self.root, height=4, bg='#0b142a', fg=WHITE,
-                           font=('Yu Gothic UI', 10), relief='flat', padx=12, pady=8,
-                           wrap='word', state='disabled')
-        self.log.pack(fill='x', padx=24, pady=(8, 8))
-        tk.Label(self.root, text='味方の名前で切替 / 回復・かばうは対象を選択 / Enter：行動開始 / Esc：対象選択を戻す',
+        self.edit_button = self.button(bottom, '入力を修正', self.clear_plans)
+        self.edit_button.pack(side='right', padx=8)
+        tk.Label(self.root, text='味方の名前で切替 / 回復魔法は対象を選択 / Enter：行動開始 / Esc：対象選択を戻す',
                  bg=BG, fg=MUTED, font=('Yu Gothic UI', 9)).pack(pady=(0, 12))
 
     def new_battle(self, initial=False):
@@ -143,18 +157,71 @@ class App:
         self.target_action = None
         self.busy = False
         self.last_events = []
+        self.animation = None
+        self.display_state = self.battle.snapshot()
+        self.editing_plan = False
         self.saved_path = None
-        self.log.configure(state='normal')
-        self.log.delete('1.0', 'end')
-        self.log.configure(state='disabled')
-        self.append_log('蒼鱗のガルムが現れた！ 予告を確認し、3人の行動を選ぼう。')
+        self.log_messages.clear()
+        self.recent_messages.clear()
+        self.message_end = None
+        self.append_log(f'{BOSS_NAME}が現れた！ 3人の行動を選ぼう。')
         self.refresh()
 
-    def append_log(self, text):
-        self.log.configure(state='normal')
-        self.log.insert('end', text + '\n')
-        self.log.see('end')
-        self.log.configure(state='disabled')
+    def append_log(self, text, show=True):
+        if show:
+            self.recent_messages.append(text)
+            self.render_messages()
+        self.log_messages.append(text)
+
+    def render_messages(self):
+        """Show the last three physical lines, oldest/dimmest at the top."""
+        width = self.message_text_area.winfo_width() - 4
+        if width <= 0:
+            width = max(720, self.root.winfo_width() - 200)
+        lines = []
+        glyph_widths = {}
+        for message in self.recent_messages:
+            for paragraph in message.splitlines() or ['']:
+                current, used = '', 0
+                for char in paragraph:
+                    if char not in glyph_widths:
+                        glyph_widths[char] = self.message_font.measure(char)
+                    size = glyph_widths[char]
+                    if current and used + size > width:
+                        lines.append(current)
+                        current, used = '', 0
+                    current += char
+                    used += size
+                lines.append(current)
+        self.wrapped_messages = [''] * max(0, 3-len(lines)) + lines
+        total = len(self.wrapped_messages)
+        end = total if self.message_end is None else min(total, max(3, self.message_end))
+        visible = self.wrapped_messages[end-3:end]
+        for label, line in zip(self.message_lines, visible):
+            label.configure(text=line)
+        self.message_scrollbar.set((end-3)/total, end/total)
+        self.latest_button.configure(state='disabled' if self.message_end is None else 'normal')
+
+    def scroll_messages(self, command, amount, units=None):
+        total = len(self.wrapped_messages)
+        end = total if self.message_end is None else self.message_end
+        if command == 'moveto':
+            end = round(float(amount)*total) + 3
+        else:
+            end += int(amount) * (3 if units == 'pages' else 1)
+        end = max(3, min(total, end))
+        self.message_end = None if end == total else end
+        self.render_messages()
+
+    def latest_messages(self):
+        self.message_end = None
+        self.render_messages()
+
+    def message_wheel(self, event):
+        if event.delta:
+            self.scroll_messages('scroll', -max(1, abs(event.delta)//120) if event.delta > 0
+                                 else max(1, abs(event.delta)//120), 'units')
+        return 'break'
 
     def select_hero(self, index):
         if self.busy or self.battle.outcome:
@@ -163,13 +230,14 @@ class App:
             self.set_plan(self.target_action, index)
         elif self.battle.heroes[index].hp > 0:
             self.actor = index
+            self.editing_plan = True
             self.refresh()
 
     def pick(self, slot):
         if self.busy or self.battle.outcome:
             return
         action = self.battle.actions(self.actor)[slot]
-        if action in ('heal', 'cover', 'potion', 'revive'):
+        if action in ('heal', 'revive', 'ether'):
             self.target_action = action
             self.refresh()
             self.hint.configure(text=f'{LABELS[action]}：右の仲間の名前をクリック / Escで戻る')
@@ -182,6 +250,7 @@ class App:
             self.hint.configure(text=error)
             return
         self.target_action = None
+        self.editing_plan = False
         pending = [i for i, h in enumerate(self.battle.heroes)
                    if h.hp > 0 and i not in self.battle.plans]
         if pending:
@@ -196,6 +265,7 @@ class App:
         if self.busy or self.battle.outcome:
             return
         self.battle.plans.clear()
+        self.editing_plan = False
         self.target_action = None
         self.actor = next(i for i, h in enumerate(self.battle.heroes) if h.hp > 0)
         self.refresh()
@@ -207,56 +277,98 @@ class App:
             self.hint.configure(text='生存している全員の行動を選んでください')
             return
         self.busy = True
+        self.display_state = self.battle.snapshot()
         self.append_log(f'── ROUND {self.battle.round:02d} ──')
-        self.last_events = self.battle.resolve()
+        self.battle.resolve()
+        self.last_events = self.battle.events
         self.refresh()
         self.play_event(0)
 
     def play_event(self, index):
         self.timer = None
         if index < len(self.last_events):
-            self.append_log(self.last_events[index])
-            self.hint.configure(text=self.last_events[index])
-            self.timer = self.root.after(380, lambda: self.play_event(index + 1))
+            event = self.last_events[index]
+            self.animation = dict(event=event, offset=0, impact=False, progress=0)
+            self.animate_event(index, time.perf_counter())
         else:
+            self.animation = None
             self.busy = False
+            self.display_state = self.battle.snapshot()
             self.actor = next((i for i, h in enumerate(self.battle.heroes) if h.hp > 0), 0)
             self.refresh()
             if self.battle.outcome:
                 self.autosave()
 
+    def animate_event(self, index, started):
+        """One timer owns the entire sequence; impact commits text and visible HP."""
+        self.timer = None
+        event = self.last_events[index]
+        moving = event['kind'] in ('attack', 'magic', 'enemy_attack', 'heal', 'taunt', 'revive', 'ether')
+        elapsed = time.perf_counter() - started
+        duration = 0.32 if moving else 0.35
+        progress = min(1.0, elapsed / duration)
+        state = self.animation
+        state['progress'] = progress
+        # Move forward, hold at impact, then return to the exact origin.
+        stride = min(progress / .25, 1.0, max(0.0, (1.0-progress) / .30))
+        distance = 32 if event['kind'] in ('attack', 'enemy_attack') else 16
+        direction = 1 if event['actor'] == 'boss' else -1
+        state['offset'] = direction * distance * stride if moving else 0
+        if not state['impact'] and (progress >= .25 or not moving):
+            state['impact'] = True
+            self.display_state = event['state']
+            self.append_log(event['text'])
+            self.refresh()
+        else:
+            self.draw_scene()
+        if progress < 1.0:
+            self.timer = self.root.after(16, lambda: self.animate_event(index, started))
+        else:
+            self.animation = None
+            self.draw_scene()
+            self.timer = self.root.after(180, lambda: self.play_event(index + 1))
+
     def refresh(self):
         battle = self.battle
-        finished = battle.outcome is not None
-        self.command_title.configure(text=f'{battle.heroes[self.actor].name} のコマンド')
+        if not self.busy:
+            self.display_state = battle.snapshot()
+        visible_heroes = [SimpleNamespace(**h) for h in self.display_state['heroes']]
+        finished = self.display_state['outcome'] is not None
+        self.command_title.configure(text='行動を解決中' if self.busy
+                                     else f'{battle.heroes[self.actor].name} のコマンド')
         for button, action in zip(self.action_buttons, battle.actions(self.actor)):
-            cost = {'power': 3, 'cover': 2, 'heal': 4}.get(action, 0)
+            cost = MP_COSTS.get(action, 0)
             unavailable = battle.heroes[self.actor].mp < cost
-            if action == 'potion':
-                unavailable |= battle.potions <= sum(a == action for i, (a, _) in battle.plans.items() if i != self.actor)
-            if action == 'revive':
-                unavailable |= battle.revivals <= sum(a == action for i, (a, _) in battle.plans.items() if i != self.actor)
-                unavailable |= not any(h.hp == 0 for h in battle.heroes)
-            button.configure(text=LABELS[action] + (f'  {cost}MP' if cost else ''),
+            if action in battle.items:
+                unavailable |= battle.available_items(action, self.actor) <= 0
+                if action == 'revive':
+                    unavailable |= not any(h.hp == 0 for h in battle.heroes)
+                else:
+                    unavailable |= not any(h.hp > 0 and h.mp < h.max_mp for h in battle.heroes)
+            suffix = f' ×{battle.items[action]}' if action in battle.items else f'  {cost}MP' if cost else ''
+            button.configure(text=LABELS[action] + suffix,
                              state='disabled' if self.busy or finished or unavailable else 'normal')
             button.bind('<Enter>', lambda e, a=action: self.show_detail(a))
             button.bind('<Leave>', lambda e: self.default_hint())
         for i, (button, label) in enumerate(self.party_rows):
-            hero = battle.heroes[i]
+            hero = visible_heroes[i]
             plan = battle.plans.get(i)
-            desc = '戦闘不能' if hero.hp == 0 else '行動を選択'
+            desc = '戦闘不能' if hero.hp == 0 else '待機中' if self.busy else '行動を選択'
+            if self.busy and self.animation and self.animation['event']['actor'] == i:
+                desc = '行動中'
             if plan:
                 desc = LABELS[plan[0]] + (f' → {battle.heroes[plan[1]].name}' if plan[1] is not None else '')
             button.configure(text=('▶ ' if i == self.actor else '') + hero.name,
+                             fg=RED if hero.hp == 0 else WHITE,
+                             disabledforeground=RED if hero.hp == 0 else MUTED,
                              bg='#35528a' if i == self.actor else '#193872',
                              state='disabled' if self.busy or finished else 'normal')
-            label.configure(text=f'{hero.role}    HP {hero.hp:3}/{hero.max_hp}    MP {hero.mp:2}/{hero.max_mp}\n{desc}',
-                            fg='#e9989f' if hero.hp == 0 else GOLD if hero.hp <= hero.max_hp // 3 else WHITE)
+            label.configure(text=f'HP {hero.hp:3}/{hero.max_hp}    MP {hero.mp:2}/{hero.max_mp}\n{desc}',
+                            fg=RED if hero.hp == 0 else GOLD if hero.hp <= hero.max_hp // 3 else WHITE)
         ready = all(h.hp == 0 or i in battle.plans for i, h in enumerate(battle.heroes))
+        self.edit_button.configure(state='normal' if ready and not self.busy and not finished else 'disabled')
         self.execute_button.configure(state='normal' if ready and not (self.busy or finished or self.target_action) else 'disabled')
         self.undo_button.configure(state='disabled' if self.busy or finished else 'normal')
-        self.intent_label.configure(text=('戦闘終了' if finished else '行動を解決中…' if self.busy
-                                         else '敵の予告  ▸  ' + battle.intent_text()))
         self.default_hint()
         self.draw_scene()
 
@@ -271,8 +383,10 @@ class App:
             text = '戦闘終了 / 新しい戦闘で再挑戦できます'
         elif self.target_action:
             text = f'{LABELS[self.target_action]}の対象を、右の仲間から選択してください'
+        elif all(h.hp == 0 or i in self.battle.plans for i, h in enumerate(self.battle.heroes)):
+            text = '全員の入力が完了しました / 行動開始で実行します'
         else:
-            text = f'ポーション {self.battle.potions} 個 / フェニックスの羽 {self.battle.revivals} 個'
+            text = '3人の行動を選択してください'
         self.hint.configure(text=text)
 
     def draw_scene(self):
@@ -280,6 +394,11 @@ class App:
             return
         c = self.scene
         c.delete('all')
+        visible = self.display_state or self.battle.snapshot()
+        heroes = [SimpleNamespace(**h) for h in visible['heroes']]
+        animation = self.animation
+        acting = animation['event']['actor'] if animation else None
+        offset = animation['offset'] if animation else 0
         width, height = max(900, c.winfo_width()), max(250, c.winfo_height())
         sx, sy = width / 1068, height / 330
 
@@ -290,65 +409,76 @@ class App:
             c.create_text(x*sx, y*sy, text=value, fill=color,
                           font=('Yu Gothic UI', size), **kw)
 
-        for n in range(18):
-            v = 18 + n
-            rect(0, n*12, 1068, (n+1)*12, f'#{v//2:02x}{v:02x}{v+22:02x}')
-        # Distant mountains and a tiled stone platform.
-        for x, peak, span in [(0, 90, 260), (180, 55, 300), (420, 100, 300), (700, 65, 370)]:
-            c.create_polygon(x*sx, 216*sy, (x+span/2)*sx, peak*sy,
-                             (x+span)*sx, 216*sy, fill='#1e3043', outline='')
-        rect(0, 212, 1068, 330, '#273c46')
-        for y in range(214, 330, 23):
-            rect(0, y, 1068, y+1, '#3a5158')
-            for x in range(-40 if (y//23)%2 else 0, 1068, 110):
-                rect(x, y, x+1, y+23, '#354c53')
-        text(28, 23, f'ROUND {self.battle.round:02d}', CYAN, 12, anchor='w')
-        text(1040, 23, '蒼鳴の遺跡', MUTED, 11, anchor='e')
-        c.create_oval(195*sx, 260*sy, 430*sx, 282*sy, fill='#172933', outline='')
-
-        def sprite(rows, x, y, scale, colors):
-            for yy, row in enumerate(rows):
-                for xx, key in enumerate(row):
-                    if key in colors:
-                        rect(x+xx*scale, y+yy*scale, x+(xx+1)*scale, y+(yy+1)*scale, colors[key])
-
-        if self.battle.boss_hp:
-            sprite(BOSS, 207, 81, 8, dict(k='#0b182b', c='#5694b0', s='#9bc8cf',
-                                        w='#fff6d3', y='#e9a14d', l='#354e73'))
-        text(310, 47, '蒼鱗のガルム', WHITE, 15)
-        rect(205, 63, 415, 69, '#0b1424')
-        rect(205, 63, 205+210*self.battle.boss_hp/self.battle.boss_max_hp, 69, '#74c4cc')
-        text(310, 302, f'HP {self.battle.boss_hp} / {self.battle.boss_max_hp}', MUTED, 10)
-        for i, hero in enumerate(self.battle.heroes):
-            x, y = 745+i*65, 86+i*58
+        base = self.assets.base['background']
+        background_zoom = math.ceil(max(width / base.width(), height / base.height()))
+        background = self.assets.image('background', background_zoom)
+        c.create_image(width/2, height, image=background, anchor='s', tags='background')
+        sprite_zoom = 1
+        # Position feet within the visible floor, accounting for background cropping.
+        floor_top = max(height * .42, height - background.height() * .43)
+        hero_feet = [floor_top + (height - floor_top) * (.24 + i * .23)
+                     for i in range(3)]
+        text(28, 23, f"ROUND {visible['round']:02d}", CYAN, 12, anchor='w')
+        text(1040, 23, '砦の城壁', MUTED, 11, anchor='e')
+        if visible['boss_hp'] or (animation and animation['event']['kind'] in ('attack', 'magic')):
+            boss_offset = offset if acting == 'boss' else 0
+            c.create_oval((170+boss_offset)*sx, 264*sy, (380+boss_offset)*sx, 300*sy,
+                          fill='#172933', outline='', tags='boss_shadow')
+            c.create_image((310 + (offset if acting == 'boss' else 0))*sx, 282*sy,
+                           image=self.assets.image('dragon', sprite_zoom), anchor='s', tags='boss_sprite')
+        text(310, 47, BOSS_NAME, WHITE, 15)
+        rect(205, 63, 415, 69, '#000000')
+        if visible['boss_hp'] > 0:
+            rect(205, 63, 205+210*visible['boss_hp']/self.battle.boss_max_hp, 69, '#74c4cc')
+        text(310, 302, f"HP {visible['boss_hp']} / {self.battle.boss_max_hp}", MUTED, 10)
+        for i, hero in enumerate(heroes):
+            x = 745+i*65 + (offset if acting == i else 0)
+            y = hero_feet[i] / sy - 65
             c.create_oval((x-10)*sx, (y+59)*sy, (x+76)*sx, (y+70)*sy, fill='#172933', outline='')
-            color = ['#759bd5', '#ac91d0', '#d9d6c7'][i] if hero.hp else '#56606b'
             if i == self.actor and not self.battle.outcome and not self.busy:
                 text(x-18, y+32, '▶', GOLD, 17)
-            sprite(HERO, x, y, 4, dict(h='#e6bf75' if i != 2 else '#d2dce8',
-                                      s='#efcfb1', a=color, b='#344766', d='#192333'))
-            if i == 0:
-                rect(x+2, y+24, x+5, y+55, '#d0e2ed')
-                rect(x-3, y+44, x+10, y+47, GOLD)
-            elif i == 1:
-                rect(x-2, y+27, x+14, y+49, '#bdc9dc')
-                rect(x+3, y+30, x+8, y+45, '#7694b2')
-            else:
-                rect(x, y+14, x+3, y+57, '#ad8a60')
-                rect(x-4, y+10, x+7, y+18, CYAN)
+            sprite_name = ['warrior', 'mage', 'priest'][i]
+            c.create_image((x+32)*sx, (y+65)*sy + self.assets.foot_padding[sprite_name]*sprite_zoom,
+                           image=self.assets.image(sprite_name, sprite_zoom, grayscale=hero.hp == 0),
+                           anchor='s', tags=f'hero_sprite_{i}')
             if not hero.hp:
                 text(x+30, y+30, 'KO', '#ffb4b4', 17)
-            text(x+35, y+77, hero.name, GOLD if hero.hp <= hero.max_hp//3 else WHITE, 10)
-            rect(x+1, y+87, x+69, y+91, '#101b2a')
-            rect(x+1, y+87, x+1+68*hero.hp/hero.max_hp, y+91,
-                 '#dfb461' if hero.hp <= hero.max_hp//3 else '#76cfb2')
-        if self.battle.outcome and not self.busy:
+            text(x+35, y+77, hero.name, RED if hero.hp == 0 else GOLD if hero.hp <= hero.max_hp//3 else WHITE,
+                 10, tags=f'hero_name_{i}')
+            rect(x+1, y+87, x+69, y+91, '#000000', tags=f'hero_hp_bg_{i}')
+            if hero.hp > 0:
+                rect(x+1, y+87, x+1+68*hero.hp/hero.max_hp, y+91,
+                     '#dfb461' if hero.hp <= hero.max_hp//3 else '#76cfb2', tags=f'hero_hp_fill_{i}')
+        if animation and animation['impact']:
+            progress = animation['progress']
+            for impact in animation['event']['impacts']:
+                target = impact['target']
+                if target == 'boss':
+                    x, y = 310, 135
+                else:
+                    x, y = 780+target*65, hero_feet[target] / sy - 49
+                rise = 30 * max(0, progress - .25)
+                color = CYAN if impact.get('resource') == 'mp' else '#99f4c0' if impact['healing'] else '#fff2c0'
+                if .25 <= progress <= .65:
+                    if impact['healing']:
+                        c.create_oval((x-30)*sx, (y-10)*sy, (x+30)*sx, (y+65)*sy,
+                                      outline='#99f4c0', width=3)
+                    elif animation['event']['kind'] == 'magic':
+                        c.create_oval((x-24)*sx, (y-8)*sy, (x+24)*sx, (y+40)*sy,
+                                      outline='#f1a26b', width=4)
+                    else:
+                        c.create_line((x-22)*sx, (y+38)*sy, (x+22)*sx, (y-5)*sy,
+                                      fill=WHITE, width=4)
+                value = ('MP+' if impact.get('resource') == 'mp' else '+' if impact['healing'] else '') + str(impact['amount'])
+                text(x+2, y-14-rise, value, '#0b1424', 21)
+                text(x, y-16-rise, value, color, 21)
+        if visible['outcome'] and not self.busy:
             rect(340, 115, 720, 215, '#102764')
-            text(530, 148, {'victory': 'VICTORY', 'defeat': 'DEFEAT', 'timeout': 'BATTLE END'}[self.battle.outcome], GOLD, 26)
+            text(530, 148, {'victory': 'VICTORY', 'defeat': 'DEFEAT', 'timeout': 'BATTLE END'}[visible['outcome']], GOLD, 26)
             text(530, 186, '新しい戦闘から、もう一度挑戦できます', WHITE, 11)
 
     def write_log(self, path):
-        payload = dict(schema_version=1, controller='fixed_cycle_v1', seed=self.battle.seed,
+        payload = dict(schema_version=5, controller='fixed_cycle_v4_balance', seed=self.battle.seed,
                        saved_at=datetime.now().isoformat(), initial=Battle(self.battle.seed).snapshot(),
                        rounds=self.battle.history, current=self.battle.snapshot())
         Path(path).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -360,7 +490,7 @@ class App:
             if self.saved_path is None:
                 self.saved_path = folder / (datetime.now().strftime('%Y%m%d_%H%M%S_%f') + '.json')
             self.write_log(self.saved_path)
-            self.append_log(f'戦闘ログを保存しました：{self.saved_path.name}')
+            self.append_log(f'戦闘ログを保存しました：{self.saved_path.name}', show=False)
         except OSError as exc:
             messagebox.showerror('保存できません', str(exc))
 

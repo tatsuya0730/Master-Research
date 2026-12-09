@@ -2,6 +2,11 @@
 from dataclasses import dataclass, asdict
 import random
 
+MP_COSTS = {'magic': 4, 'heal': 4}
+BOSS_NAME = '紅翼竜'
+BOSS_HP = 460
+BOSS_DAMAGE = {'strike': 28, 'sweep': 18, 'heavy': 56, 'rest': 0}
+
 
 @dataclass
 class Hero:
@@ -29,21 +34,21 @@ class Battle:
     def __init__(self, seed=42):
         self.seed = seed
         self.rng = random.Random(seed)
-        self.heroes = [Hero('アルト', '戦士', 90, 90, 12, 12, 12),
-                       Hero('リナ', '守護騎士', 110, 110, 12, 12, 9),
-                       Hero('ノア', '白魔道士', 72, 72, 30, 30, 6)]
-        self.boss_max_hp = self.boss_hp = 400
+        self.heroes = [Hero('戦士', '戦士', 90, 90, 0, 0, 12),
+                       Hero('魔法使い', '魔法使い', 110, 110, 30, 30, 9),
+                       Hero('僧侶', '僧侶', 72, 72, 30, 30, 6)]
+        self.boss_max_hp = self.boss_hp = BOSS_HP
         self.round = 1
-        self.potions = 3
-        self.revivals = 1
         self.plans = {}
         self.history = []
+        self.events = []
+        self.items = {'revive': 1, 'ether': 1}
         self.outcome = None
         self.intent = self.choose_intent()
 
     def snapshot(self):
         return dict(round=self.round, heroes=[asdict(h) for h in self.heroes],
-                    boss_hp=self.boss_hp, potions=self.potions, revivals=self.revivals,
+                    boss_hp=self.boss_hp, items=dict(self.items),
                     intent=asdict(self.intent), outcome=self.outcome)
 
     def choose_intent(self):
@@ -51,7 +56,7 @@ class Battle:
             (self.round - 1) % 6]
         alive = [i for i, h in enumerate(self.heroes) if h.hp > 0]
         return Intent(kind, self.rng.choice(alive) if alive else 0,
-                      {'strike': 22, 'sweep': 14, 'heavy': 48, 'rest': 0}[kind])
+                      BOSS_DAMAGE[kind])
 
     def intent_text(self):
         i = self.intent
@@ -63,31 +68,36 @@ class Battle:
         return f'{label}：{self.heroes[i.target].name}に {i.damage} ダメージ'
 
     def actions(self, actor):
-        special = ['power', 'cover', 'heal'][actor]
-        return ['attack', special, 'guard', 'potion', 'revive']
+        special = ['taunt', 'magic', 'heal'][actor]
+        if actor == 0:
+            return ['attack', 'ether', 'guard', 'revive', 'taunt']
+        return ['attack', special, 'guard', 'revive', 'ether']
+
+    def available_items(self, action, actor):
+        return self.items[action] - sum(a == action for i, (a, _) in self.plans.items()
+                                        if i != actor)
 
     def validate(self, actor, action, target=None):
         if self.outcome or self.heroes[actor].hp <= 0:
             return 'このキャラクターは行動できません'
         if action not in self.actions(actor):
             return '使えない行動です'
-        cost = {'power': 3, 'cover': 2, 'heal': 4}.get(action, 0)
+        cost = MP_COSTS.get(action, 0)
         if self.heroes[actor].mp < cost:
             return 'MPが足りません'
-        if action in ('cover', 'heal', 'potion', 'revive'):
+        if action in ('heal', 'revive', 'ether'):
             if target not in range(3):
                 return '対象を選んでください'
-            if action == 'revive':
-                if self.heroes[target].hp > 0:
-                    return '戦闘不能の仲間を選んでください'
-            elif self.heroes[target].hp <= 0:
+            if action == 'revive' and self.heroes[target].hp > 0:
+                return '戦闘不能の仲間を選んでください'
+            if action != 'revive' and self.heroes[target].hp <= 0:
                 return '生存している仲間を選んでください'
-            if action == 'cover' and target == actor:
-                return '自分以外の仲間を選んでください'
-        for item, amount in [('potion', self.potions), ('revive', self.revivals)]:
-            reserved = sum(a == item for idx, (a, _) in self.plans.items() if idx != actor)
-            if action == item and reserved >= amount:
-                return 'アイテムが足りません（予約済みを含む）'
+            if action == 'ether' and self.heroes[target].max_mp == 0:
+                return 'MPを持つ仲間を選んでください'
+            if action == 'ether' and self.heroes[target].mp >= self.heroes[target].max_mp:
+                return 'MPはすでに最大です'
+        if action in self.items and self.available_items(action, actor) <= 0:
+            return 'アイテムが足りません（予約済みを含む）'
         return None
 
     def plan(self, actor, action, target=None):
@@ -104,67 +114,91 @@ class Battle:
         before = self.snapshot()
         plans = dict(self.plans)
         messages = []
-        guards = {i for i, (a, _) in plans.items() if a in ('guard', 'cover')}
-        covers = {t: i for i, (a, t) in plans.items() if a == 'cover'}
-        # Support before attacks; heroes revived this round act next round.
+        self.events = []
+
+        def emit(kind, actor, text, impacts=None):
+            messages.append(text)
+            self.events.append(dict(kind=kind, actor=actor, text=text,
+                                    impacts=impacts or [], state=self.snapshot()))
+
+        guards = {i for i, (a, _) in plans.items() if a == 'guard'}
+        taunter = next((i for i, (a, _) in plans.items() if a == 'taunt'), None)
+        # Support before attacks. Every event captures its own visible state.
         for i in alive:
             action, target = plans[i]
             hero = self.heroes[i]
-            hero.mp -= {'power': 3, 'cover': 2, 'heal': 4}.get(action, 0)
-            if action in ('heal', 'potion', 'revive'):
+            if action in ('attack', 'magic'):
+                continue
+            hero.mp -= MP_COSTS.get(action, 0)
+            if action == 'heal':
                 other = self.heroes[target]
                 previous = other.hp
-                if action == 'revive':
-                    self.revivals -= 1
-                    other.hp = max(1, other.max_hp // 2)
-                    messages.append(f'{hero.name}はフェニックスの羽を使った！ {other.name}が復活！')
-                else:
-                    if action == 'potion':
-                        self.potions -= 1
-                    other.hp = min(other.max_hp, other.hp + (32 if action == 'heal' else 40))
-                    messages.append(f'{hero.name}の' + ('ケアル' if action == 'heal' else 'ポーション')
-                                    + f'！ {other.name}のHPが{other.hp - previous}回復。')
+                other.hp = min(other.max_hp, other.hp + 32)
+                emit('heal', i, f'{hero.name}の回復魔法！ {other.name}のHPが{other.hp - previous}回復。',
+                     [dict(target=target, amount=other.hp - previous, healing=True)])
             elif action == 'guard':
-                messages.append(f'{hero.name}は身を守っている。')
-            elif action == 'cover':
-                messages.append(f'{hero.name}は{self.heroes[target].name}をかばう！')
+                emit('guard', i, f'{hero.name}は身を守っている。')
+            elif action == 'taunt':
+                emit('taunt', i, f'{hero.name}の挑発！ 敵の単体攻撃を自分へ引き付ける。')
+            elif action == 'revive':
+                other = self.heroes[target]
+                if other.hp > 0:
+                    emit('revive', i, f'{other.name}はすでに復活している。復活薬は消費しなかった。')
+                    continue
+                self.items['revive'] -= 1
+                other.hp = max(1, other.max_hp // 2)
+                emit('revive', i, f'{hero.name}は復活薬を使った！ {other.name}がHP{other.hp}で復活！',
+                     [dict(target=target, amount=other.hp, healing=True)])
+            elif action == 'ether':
+                other = self.heroes[target]
+                previous = other.mp
+                other.mp = min(other.max_mp, other.mp + 15)
+                if other.mp == previous:
+                    emit('ether', i, f'{other.name}のMPはすでに最大。MP回復薬は消費しなかった。')
+                    continue
+                self.items['ether'] -= 1
+                emit('ether', i, f'{hero.name}はMP回復薬を使った！ {other.name}のMPが{other.mp-previous}回復。',
+                     [dict(target=target, amount=other.mp-previous, healing=True, resource='mp')])
         for i in alive:
             action, _ = plans[i]
-            if action in ('attack', 'power'):
-                damage = 26 if action == 'power' else self.heroes[i].attack
+            if action in ('attack', 'magic'):
+                self.heroes[i].mp -= MP_COSTS.get(action, 0)
+                damage = 24 if action == 'magic' else self.heroes[i].attack
                 self.boss_hp = max(0, self.boss_hp - damage)
-                messages.append(f'{self.heroes[i].name}の' + ('強撃' if action == 'power' else '攻撃')
-                                + f'！ ボスに{damage}ダメージ。')
+                emit(action, i, f'{self.heroes[i].name}の' + ('魔法攻撃' if action == 'magic' else '攻撃')
+                     + f'！ ボスに{damage}ダメージ。', [dict(target='boss', amount=damage, healing=False)])
                 if not self.boss_hp:
                     self.outcome = 'victory'
-                    messages.append('蒼鱗のガルムを倒した！')
+                    emit('result', None, f'{BOSS_NAME}を倒した！')
                     break
         if not self.outcome:
             intent = self.intent
             if intent.kind == 'rest':
-                messages.append('ガルムは体勢を整えている。反撃のチャンス！')
+                emit('rest', 'boss', f'{BOSS_NAME}は体勢を整えている。反撃のチャンス！')
             else:
-                targets = range(3) if intent.kind == 'sweep' else [intent.target]
+                impacts, damage_messages = [], []
+                targets = range(3) if intent.kind == 'sweep' else [taunter if taunter is not None else intent.target]
                 for target in targets:
                     if self.heroes[target].hp <= 0:
                         continue
-                    receiver = covers.get(target, target) if intent.kind != 'sweep' else target
-                    if self.heroes[receiver].hp <= 0:
-                        receiver = target
+                    receiver = target
                     damage = intent.damage // 2 if receiver in guards else intent.damage
                     hero = self.heroes[receiver]
                     hero.hp = max(0, hero.hp - damage)
-                    messages.append(f'{hero.name}に{damage}ダメージ！'
-                                    + (' 戦闘不能……' if hero.hp == 0 else ''))
+                    impacts.append(dict(target=receiver, amount=damage, healing=False))
+                    damage_messages.append(f'{hero.name}に{damage}ダメージ！'
+                                           + (' 戦闘不能……' if hero.hp == 0 else ''))
+                name = {'strike': '爪撃', 'sweep': '烈風', 'heavy': 'たたきつけ'}[intent.kind]
+                emit('enemy_attack', 'boss', f'{BOSS_NAME}の{name}！ ' + ' '.join(damage_messages), impacts)
             if all(h.hp <= 0 for h in self.heroes):
                 self.outcome = 'defeat'
-                messages.append('パーティーは倒れてしまった……')
+                emit('result', None, 'パーティーは倒れてしまった……')
         if not self.outcome and self.round >= 40:
             self.outcome = 'timeout'
-            messages.append('40ラウンドに到達。戦闘を終了します。')
+            emit('result', None, '40ラウンドに到達。戦闘を終了します。')
         self.history.append(dict(before=before,
                                  plans={str(i): dict(action=a, target=t) for i, (a, t) in plans.items()},
-                                 messages=messages, after=self.snapshot()))
+                                 messages=messages, events=self.events, after=self.snapshot()))
         self.plans.clear()
         if not self.outcome:
             self.round += 1
