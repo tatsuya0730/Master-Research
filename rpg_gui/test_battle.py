@@ -152,6 +152,30 @@ class BattleTests(unittest.TestCase):
         self.assertLessEqual(len(battles[0].history), 40)
         self.assertIsNotNone(battles[0].outcome)
 
+    def test_charge_is_a_non_damaging_round_before_heavy_attack(self):
+        b = Battle()
+        b.round = 3
+        b.intent = b.choose_intent()
+        self.assertEqual(b.intent.kind, 'charge')
+        self.assertFalse(b.boss_charging)
+        self.complete(b)
+        hp = [h.hp for h in b.heroes]
+        b.resolve()
+        self.assertEqual([h.hp for h in b.heroes], hp)
+        self.assertTrue(b.boss_charging)
+        self.assertEqual(b.intent.kind, 'heavy')
+        self.assertEqual(b.events[-1]['kind'], 'charge')
+        self.assertTrue(b.events[-1]['state']['boss_charging'])
+        target = b.intent.target
+        for i in range(3):
+            b.plan(i, 'guard')
+        self.assertTrue(b.boss_charging)
+        b.resolve()
+        self.assertEqual(b.heroes[target].hp, hp[target]-BOSS_DAMAGE['heavy']//2)
+        self.assertFalse(b.boss_charging)
+        self.assertEqual(b.events[-1]['action'], 'heavy')
+        self.assertFalse(b.events[-1]['state']['boss_charging'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -5,7 +5,7 @@ import random
 MP_COSTS = {'magic': 4, 'heal': 4}
 BOSS_NAME = '紅翼竜'
 BOSS_HP = 460
-BOSS_DAMAGE = {'strike': 28, 'sweep': 18, 'heavy': 56, 'rest': 0}
+BOSS_DAMAGE = {'strike': 28, 'sweep': 18, 'charge': 0, 'heavy': 56, 'rest': 0}
 
 
 @dataclass
@@ -44,16 +44,17 @@ class Battle:
         self.events = []
         self.items = {'revive': 1, 'ether': 1}
         self.outcome = None
+        self.boss_charging = False
         self.intent = self.choose_intent()
 
     def snapshot(self):
         return dict(round=self.round, heroes=[asdict(h) for h in self.heroes],
-                    boss_hp=self.boss_hp, items=dict(self.items),
+                    boss_hp=self.boss_hp, items=dict(self.items), boss_charging=self.boss_charging,
                     intent=asdict(self.intent), outcome=self.outcome)
 
     def choose_intent(self):
-        kind = ['strike', 'sweep', 'heavy', 'rest', 'strike', 'sweep'][
-            (self.round - 1) % 6]
+        kind = ['strike', 'sweep', 'charge', 'heavy', 'rest', 'strike', 'sweep'][
+            (self.round - 1) % 7]
         alive = [i for i, h in enumerate(self.heroes) if h.hp > 0]
         return Intent(kind, self.rng.choice(alive) if alive else 0,
                       BOSS_DAMAGE[kind])
@@ -62,16 +63,16 @@ class Battle:
         i = self.intent
         if i.kind == 'rest':
             return '体勢を整える：このラウンドは攻撃しない'
+        if i.kind == 'charge':
+            return '力をためる：このラウンドは攻撃しない'
         if i.kind == 'sweep':
             return f'烈風：味方全員に {i.damage} ダメージ'
-        label = 'たたきつけ' if i.kind == 'heavy' else '爪撃'
+        label = '灼熱ブレス' if i.kind == 'heavy' else '爪撃'
         return f'{label}：{self.heroes[i.target].name}に {i.damage} ダメージ'
 
     def actions(self, actor):
         special = ['taunt', 'magic', 'heal'][actor]
-        if actor == 0:
-            return ['attack', 'ether', 'guard', 'revive', 'taunt']
-        return ['attack', special, 'guard', 'revive', 'ether']
+        return ['attack', 'ether', 'guard', 'revive', special]
 
     def available_items(self, action, actor):
         return self.items[action] - sum(a == action for i, (a, _) in self.plans.items()
@@ -116,10 +117,10 @@ class Battle:
         messages = []
         self.events = []
 
-        def emit(kind, actor, text, impacts=None):
+        def emit(kind, actor, text, impacts=None, action=None):
             messages.append(text)
             self.events.append(dict(kind=kind, actor=actor, text=text,
-                                    impacts=impacts or [], state=self.snapshot()))
+                                    impacts=impacts or [], action=action, state=self.snapshot()))
 
         guards = {i for i, (a, _) in plans.items() if a == 'guard'}
         taunter = next((i for i, (a, _) in plans.items() if a == 'taunt'), None)
@@ -169,13 +170,19 @@ class Battle:
                      + f'！ ボスに{damage}ダメージ。', [dict(target='boss', amount=damage, healing=False)])
                 if not self.boss_hp:
                     self.outcome = 'victory'
+                    self.boss_charging = False
                     emit('result', None, f'{BOSS_NAME}を倒した！')
                     break
         if not self.outcome:
             intent = self.intent
             if intent.kind == 'rest':
+                self.boss_charging = False
                 emit('rest', 'boss', f'{BOSS_NAME}は体勢を整えている。反撃のチャンス！')
+            elif intent.kind == 'charge':
+                self.boss_charging = True
+                emit('charge', 'boss', f'{BOSS_NAME}が力をためている……！', action='charge')
             else:
+                self.boss_charging = False
                 impacts, damage_messages = [], []
                 targets = range(3) if intent.kind == 'sweep' else [taunter if taunter is not None else intent.target]
                 for target in targets:
@@ -188,8 +195,9 @@ class Battle:
                     impacts.append(dict(target=receiver, amount=damage, healing=False))
                     damage_messages.append(f'{hero.name}に{damage}ダメージ！'
                                            + (' 戦闘不能……' if hero.hp == 0 else ''))
-                name = {'strike': '爪撃', 'sweep': '烈風', 'heavy': 'たたきつけ'}[intent.kind]
-                emit('enemy_attack', 'boss', f'{BOSS_NAME}の{name}！ ' + ' '.join(damage_messages), impacts)
+                name = {'strike': '爪撃', 'sweep': '烈風', 'heavy': '灼熱ブレス'}[intent.kind]
+                emit('enemy_attack', 'boss', f'{BOSS_NAME}の{name}！ ' + ' '.join(damage_messages), impacts,
+                     action=intent.kind)
             if all(h.hp <= 0 for h in self.heroes):
                 self.outcome = 'defeat'
                 emit('result', None, 'パーティーは倒れてしまった……')

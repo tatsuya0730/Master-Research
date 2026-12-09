@@ -18,7 +18,7 @@ def trial(profile, seed, policy):
     rng = random.Random(seed + 90000)
     while not b.outcome:
         old = b.intent
-        b.intent = Intent(old.kind, old.target, profile[old.kind])
+        b.intent = Intent(old.kind, old.target, profile.get(old.kind, 0))
         for i, hero in enumerate(b.heroes):
             if hero.hp <= 0:
                 continue

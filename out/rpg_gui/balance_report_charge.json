@@ -1,0 +1,36 @@
+{
+  "seeds": 200,
+  "note": "Current seven-round cycle with a non-damaging charge round; scripted policies, not human difficulty ratings.",
+  "profiles": {
+    "current_charge": {
+      "hp": 460,
+      "items": {
+        "revive": 1,
+        "ether": 1
+      },
+      "strike": 28,
+      "sweep": 18,
+      "heavy": 56,
+      "rest": 0
+    }
+  },
+  "results": {
+    "current_charge": {
+      "offense": {
+        "win_rate": 0.0,
+        "mean_rounds": 11.04,
+        "mean_terminal_knockouts": 3.0
+      },
+      "imperfect": {
+        "win_rate": 0.975,
+        "mean_rounds": 14.02,
+        "mean_terminal_knockouts": 0.22
+      },
+      "careful": {
+        "win_rate": 1.0,
+        "mean_rounds": 13.6,
+        "mean_terminal_knockouts": 0.06
+      }
+    }
+  }
+}

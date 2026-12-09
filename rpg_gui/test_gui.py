@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from main import App, RED
-from battle import BOSS_HP, BOSS_DAMAGE, BOSS_NAME
+from battle import BOSS_HP, BOSS_DAMAGE, BOSS_NAME, Intent
 
 
 class AnimationTests(unittest.TestCase):
@@ -22,6 +22,7 @@ class AnimationTests(unittest.TestCase):
 
     def tearDown(self):
         self.cancel_timer()
+        self.app.stop_charge_animation()
         self.root.destroy()
 
     def frame(self, event, elapsed):
@@ -94,7 +95,7 @@ class AnimationTests(unittest.TestCase):
     def test_insufficient_mp_disables_magic_button(self):
         self.app.battle.heroes[1].mp = 3
         self.app.select_hero(1)
-        self.assertEqual(self.app.action_buttons[1].cget('state'), 'disabled')
+        self.assertEqual(self.app.action_buttons[4].cget('state'), 'disabled')
 
     def test_png_sprites_keep_transparency_and_move_with_attacker(self):
         for name in ('dragon', 'warrior', 'mage', 'priest'):
@@ -110,6 +111,12 @@ class AnimationTests(unittest.TestCase):
         self.assertEqual(self.app.scene.coords('hero_sprite_0')[0], origin)
 
     def test_knocked_out_hero_has_black_empty_bar_gray_sprite_and_red_name(self):
+        from pixel_tint import photo_rgba
+        for name in ('warrior', 'mage', 'priest'):
+            normal_pixels = photo_rgba(self.app.assets.image(name))[2]
+            gray_pixels = photo_rgba(self.app.assets.image(name, grayscale=True))[2]
+            self.assertTrue(any(0 < alpha < 255 for alpha in normal_pixels[3::4]))
+            self.assertEqual(normal_pixels[3::4], gray_pixels[3::4])
         self.app.battle.heroes[0].hp = 0
         self.app.actor = 1
         self.app.refresh()
@@ -167,6 +174,114 @@ class AnimationTests(unittest.TestCase):
             self.assertEqual(self.app.scene.itemcget(f'hero_sprite_{i}', 'image'), str(actual))
             for x, y in ((20, 20), (30, 40), (35, 65)):
                 self.assertEqual(actual.get(x, y), png.get(x, y))
+
+    def test_enemy_hit_has_exactly_two_hidden_visible_pulses(self):
+        self.app.execute()
+        states = []
+        for elapsed in (.04, .10, .16, .21, .28):
+            self.frame(0, elapsed)
+            states.append(self.app.scene.itemcget('boss_sprite', 'state'))
+        self.assertEqual(states, ['normal', 'hidden', 'normal', 'hidden', 'normal'])
+        self.assertEqual(self.app.scene.itemcget('hero_sprite_0', 'state'), 'normal')
+
+    def test_fatal_hit_blinks_twice_without_ko_text(self):
+        self.app.battle.intent = Intent('strike', 2, 200)
+        self.app.execute()
+        self.cancel_timer()
+        index = next(i for i, e in enumerate(self.app.last_events) if e['kind'] == 'enemy_attack')
+        self.app.play_event(index)
+        states = []
+        for elapsed in (.10, .16, .21, .28):
+            self.frame(index, elapsed)
+            states.append(self.app.scene.itemcget('hero_sprite_2', 'state'))
+        self.assertEqual(states, ['hidden', 'normal', 'hidden', 'normal'])
+        self.assertEqual(self.app.display_state['heroes'][2]['hp'], 0)
+        self.assertEqual(self.app.scene.itemcget('hero_name_2', 'fill'), RED)
+        texts = [self.app.scene.itemcget(item, 'text') for item in self.app.scene.find_all()
+                 if self.app.scene.type(item) == 'text']
+        self.assertNotIn('KO', texts)
+
+    def test_attack_guard_and_heal_use_distinct_effects(self):
+        self.app.battle.plans.clear()
+        self.app.battle.heroes[0].hp = 20
+        self.app.battle.plan(0, 'guard')
+        self.app.battle.plan(1, 'attack')
+        self.app.battle.plan(2, 'heal', 0)
+        self.app.execute()
+        self.assertTrue(self.app.scene.find_withtag('effect_guard'))
+        for kind, tag in [('heal', 'effect_heal'), ('attack', 'effect_magic')]:
+            self.cancel_timer()
+            index = next(i for i, e in enumerate(self.app.last_events) if e['kind'] == kind)
+            self.app.play_event(index)
+            self.frame(index, .12)
+            self.assertTrue(self.app.scene.find_withtag(tag))
+            self.assertTrue(self.app.scene.find_withtag('effect_guard'))
+
+    def test_warrior_and_priest_attacks_have_different_effects_and_number_sizes(self):
+        self.app.execute()
+        sizes = []
+        for actor, tag in ((0, 'effect_attack'), (2, 'effect_staff_hit')):
+            self.cancel_timer()
+            index = next(i for i, e in enumerate(self.app.last_events)
+                         if e['actor'] == actor and e['kind'] == 'attack')
+            self.app.play_event(index)
+            self.frame(index, .12)
+            self.assertTrue(self.app.scene.find_withtag(tag))
+            font = self.app.scene.itemcget('damage_number', 'font')
+            sizes.append(int(self.root.tk.call('font', 'actual', font, '-size')))
+        self.assertGreater(sizes[0], sizes[1])
+
+    def test_dragon_sweep_and_heavy_have_wind_and_breath_effects(self):
+        for action, tag, elapsed in (('sweep', 'effect_wind', .12), ('heavy', 'effect_breath', .78)):
+            self.app.battle.intent = Intent(action, 0, BOSS_DAMAGE[action])
+            self.app.execute()
+            self.cancel_timer()
+            index = next(i for i, e in enumerate(self.app.last_events) if e['kind'] == 'enemy_attack')
+            self.app.play_event(index)
+            self.frame(index, elapsed)
+            self.assertTrue(self.app.scene.find_withtag(tag))
+            self.assertIn(str(BOSS_DAMAGE[action]), [self.app.scene.itemcget(item, 'text')
+                          for item in self.app.scene.find_withtag('damage_number')])
+            self.cancel_timer()
+            self.app.play_event(len(self.app.last_events))
+            for i in range(3):
+                if self.app.battle.heroes[i].hp > 0:
+                    self.app.battle.plan(i, 'attack')
+
+    def test_charge_remains_visible_and_shakes_while_selecting_commands(self):
+        from pixel_tint import photo_rgba
+        self.app.battle.boss_charging = True
+        self.app.refresh()
+        self.assertFalse(self.app.busy)
+        self.assertIsNotNone(self.app.charge_timer)
+        self.assertTrue(self.app.scene.find_withtag('effect_charge'))
+        self.assertEqual(self.app.scene.itemcget('boss_sprite', 'image'),
+                         str(self.app.assets.image('dragon', charging=True)))
+        normal = photo_rgba(self.app.assets.image('dragon'))[2]
+        tinted = photo_rgba(self.app.assets.image('dragon', charging=True))[2]
+        self.assertEqual(normal[3::4], tinted[3::4])
+        before = self.app.scene.coords('boss_sprite')
+        self.app.stop_charge_animation()
+        self.app.pulse_charge()
+        self.assertNotEqual(self.app.scene.coords('boss_sprite'), before)
+        self.app.battle.boss_charging = False
+        self.app.refresh()
+        self.assertIsNone(self.app.charge_timer)
+        self.assertEqual(self.app.scene.itemcget('boss_sprite', 'image'), str(self.app.assets.image('dragon')))
+
+    def test_breath_damage_waits_until_explosion_reaches_target(self):
+        self.app.battle.intent = Intent('heavy', 0, BOSS_DAMAGE['heavy'])
+        self.app.execute()
+        self.cancel_timer()
+        index = next(i for i, event in enumerate(self.app.last_events) if event.get('action') == 'heavy')
+        self.app.play_event(index)
+        self.frame(index, .32)
+        self.assertTrue(self.app.scene.find_withtag('effect_breath'))
+        self.assertFalse(self.app.scene.find_withtag('damage_number'))
+        self.assertEqual(self.app.display_state['heroes'][0]['hp'], 90)
+        self.frame(index, .70)
+        self.assertEqual(self.app.display_state['heroes'][0]['hp'], 90-BOSS_DAMAGE['heavy'])
+        self.assertEqual(self.app.scene.itemcget('damage_number', 'text'), str(BOSS_DAMAGE['heavy']))
 
 
 if __name__ == '__main__':

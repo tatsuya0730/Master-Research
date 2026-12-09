@@ -11,6 +11,7 @@ from tkinter import filedialog, messagebox
 
 from battle import Battle, MP_COSTS, BOSS_NAME
 from pixel_assets import PixelAssets
+from battle_effects import blinking_targets, draw_effects, draw_charge, damage_font_size, impact_phase
 
 
 BG = '#090e21'
@@ -48,8 +49,13 @@ class App:
         self.saved_path = None
         self.recent_messages = []
         self.log_messages = []
+        self.history_window = None
+        self.history_text = None
         self.message_end = None
         self.wrapped_messages = []
+        self.guard_visuals = set()
+        self.charge_timer = None
+        self.charge_phase = 0
         self.assets = PixelAssets(root)
         self.build()
         root.bind('<Return>', lambda e: self.execute())
@@ -82,10 +88,16 @@ class App:
         self.message_font = tkfont.Font(root=self.root, family='Yu Gothic UI', size=11)
         controls = tk.Frame(self.message_panel, bg=PANEL)
         controls.pack(side='right', fill='y', padx=(10, 0))
-        self.latest_button = self.button(controls, '最新へ', self.latest_messages)
-        self.latest_button.pack(side='left', padx=(0, 8))
         self.message_scrollbar = tk.Scrollbar(controls, orient='vertical', command=self.scroll_messages)
         self.message_scrollbar.pack(side='right', fill='y')
+        history_buttons = tk.Frame(controls, bg=PANEL)
+        history_buttons.pack(side='left', padx=(0, 8))
+        self.full_history_button = self.button(history_buttons, '全体表示', self.show_full_history)
+        self.full_history_button.configure(pady=3)
+        self.full_history_button.pack(fill='x', pady=(0, 4))
+        self.latest_button = self.button(history_buttons, '最新へ', self.latest_messages)
+        self.latest_button.configure(pady=3)
+        self.latest_button.pack(fill='x')
         self.message_text_area = tk.Frame(self.message_panel, bg=PANEL)
         self.message_text_area.pack(side='left', fill='x', expand=True)
         self.message_lines = []
@@ -150,6 +162,7 @@ class App:
         if self.timer:
             self.root.after_cancel(self.timer)
             self.timer = None
+        self.stop_charge_animation()
         if not initial and self.battle.history:
             self.autosave()
         self.battle = Battle()
@@ -164,7 +177,9 @@ class App:
         self.log_messages.clear()
         self.recent_messages.clear()
         self.message_end = None
+        self.guard_visuals.clear()
         self.append_log(f'{BOSS_NAME}が現れた！ 3人の行動を選ぼう。')
+        self.update_full_history(reset=True)
         self.refresh()
 
     def append_log(self, text, show=True):
@@ -172,6 +187,39 @@ class App:
             self.recent_messages.append(text)
             self.render_messages()
         self.log_messages.append(text)
+        self.update_full_history()
+
+    def show_full_history(self):
+        if self.history_window is None or not self.history_window.winfo_exists():
+            self.history_window = tk.Toplevel(self.root)
+            self.history_window.title('戦闘履歴 — 全体表示')
+            self.history_window.geometry('800x480')
+            self.history_window.configure(bg=PANEL)
+            self.history_window.protocol('WM_DELETE_WINDOW', self.history_window.withdraw)
+            scrollbar = tk.Scrollbar(self.history_window, orient='vertical')
+            scrollbar.pack(side='right', fill='y')
+            self.history_text = tk.Text(self.history_window, bg=BG, fg=WHITE,
+                                        font=self.font, wrap='word', padx=14, pady=12,
+                                        relief='flat', state='disabled', yscrollcommand=scrollbar.set)
+            self.history_text.pack(fill='both', expand=True)
+            scrollbar.configure(command=self.history_text.yview)
+        self.update_full_history(reset=True)
+        self.history_window.deiconify()
+        self.history_window.lift()
+
+    def update_full_history(self, reset=False):
+        if self.history_window is None or not self.history_window.winfo_exists():
+            return
+        follow = self.history_text.yview()[1] >= .999
+        top = self.history_text.index('@0,0')
+        self.history_text.configure(state='normal')
+        self.history_text.delete('1.0', 'end')
+        self.history_text.insert('end', '\n'.join(self.log_messages) + '\n')
+        self.history_text.configure(state='disabled')
+        if reset or follow:
+            self.history_text.see('end')
+        else:
+            self.history_text.yview(top)
 
     def render_messages(self):
         """Show the last three physical lines, oldest/dimmest at the top."""
@@ -277,6 +325,7 @@ class App:
             self.hint.configure(text='生存している全員の行動を選んでください')
             return
         self.busy = True
+        self.guard_visuals.clear()
         self.display_state = self.battle.snapshot()
         self.append_log(f'── ROUND {self.battle.round:02d} ──')
         self.battle.resolve()
@@ -289,10 +338,12 @@ class App:
         if index < len(self.last_events):
             event = self.last_events[index]
             self.animation = dict(event=event, offset=0, impact=False, progress=0)
+            self.sync_charge_animation()
             self.animate_event(index, time.perf_counter())
         else:
             self.animation = None
             self.busy = False
+            self.guard_visuals.clear()
             self.display_state = self.battle.snapshot()
             self.actor = next((i for i, h in enumerate(self.battle.heroes) if h.hp > 0), 0)
             self.refresh()
@@ -305,18 +356,23 @@ class App:
         event = self.last_events[index]
         moving = event['kind'] in ('attack', 'magic', 'enemy_attack', 'heal', 'taunt', 'revive', 'ether')
         elapsed = time.perf_counter() - started
-        duration = 0.32 if moving else 0.35
+        duration = 1.05 if event.get('action') == 'heavy' else .65 if event['kind'] == 'charge' \
+            else 0.32 if moving else 0.35
         progress = min(1.0, elapsed / duration)
         state = self.animation
         state['progress'] = progress
         # Move forward, hold at impact, then return to the exact origin.
         stride = min(progress / .25, 1.0, max(0.0, (1.0-progress) / .30))
         distance = 32 if event['kind'] in ('attack', 'enemy_attack') else 16
+        if event.get('action') == 'heavy':
+            distance = 0
         direction = 1 if event['actor'] == 'boss' else -1
         state['offset'] = direction * distance * stride if moving else 0
-        if not state['impact'] and (progress >= .25 or not moving):
+        if not state['impact'] and (progress >= impact_phase(event) or not moving):
             state['impact'] = True
             self.display_state = event['state']
+            if event['kind'] == 'guard':
+                self.guard_visuals.add(event['actor'])
             self.append_log(event['text'])
             self.refresh()
         else:
@@ -370,7 +426,28 @@ class App:
         self.execute_button.configure(state='normal' if ready and not (self.busy or finished or self.target_action) else 'disabled')
         self.undo_button.configure(state='disabled' if self.busy or finished else 'normal')
         self.default_hint()
+        self.sync_charge_animation()
         self.draw_scene()
+
+    def stop_charge_animation(self):
+        if self.charge_timer is not None:
+            self.root.after_cancel(self.charge_timer)
+            self.charge_timer = None
+
+    def sync_charge_animation(self):
+        firing = self.animation and self.animation['event'].get('action') == 'heavy'
+        charging = self.display_state.get('boss_charging', False) and not self.display_state['outcome'] and not firing
+        if charging and self.charge_timer is None:
+            self.charge_timer = self.root.after(50, self.pulse_charge)
+        elif not charging:
+            self.stop_charge_animation()
+
+    def pulse_charge(self):
+        self.charge_timer = None
+        if self.display_state.get('boss_charging', False) and not self.display_state['outcome']:
+            self.charge_phase += 1
+            self.draw_scene()
+            self.sync_charge_animation()
 
     def show_detail(self, action):
         if not self.target_action and not self.busy and not self.battle.outcome:
@@ -399,15 +476,20 @@ class App:
         animation = self.animation
         acting = animation['event']['actor'] if animation else None
         offset = animation['offset'] if animation else 0
+        firing = animation and animation['event'].get('action') == 'heavy'
+        charging = visible.get('boss_charging', False) and not visible['outcome'] and not firing
+        boss_shake = (-2, 1, -1, 2)[self.charge_phase % 4] if charging else 0
+        hidden_targets = blinking_targets(animation['event'], animation['progress']) \
+            if animation and animation['impact'] else set()
         width, height = max(900, c.winfo_width()), max(250, c.winfo_height())
         sx, sy = width / 1068, height / 330
 
         def rect(x1, y1, x2, y2, color, **kw):
             c.create_rectangle(x1*sx, y1*sy, x2*sx, y2*sy, fill=color, outline='', **kw)
 
-        def text(x, y, value, color=WHITE, size=11, **kw):
+        def text(x, y, value, color=WHITE, size=11, bold=False, **kw):
             c.create_text(x*sx, y*sy, text=value, fill=color,
-                          font=('Yu Gothic UI', size), **kw)
+                          font=('Yu Gothic UI', size, 'bold' if bold else 'normal'), **kw)
 
         base = self.assets.base['background']
         background_zoom = math.ceil(max(width / base.width(), height / base.height()))
@@ -421,11 +503,12 @@ class App:
         text(28, 23, f"ROUND {visible['round']:02d}", CYAN, 12, anchor='w')
         text(1040, 23, '砦の城壁', MUTED, 11, anchor='e')
         if visible['boss_hp'] or (animation and animation['event']['kind'] in ('attack', 'magic')):
-            boss_offset = offset if acting == 'boss' else 0
+            boss_offset = (offset if acting == 'boss' else 0) + boss_shake
             c.create_oval((170+boss_offset)*sx, 264*sy, (380+boss_offset)*sx, 300*sy,
                           fill='#172933', outline='', tags='boss_shadow')
-            c.create_image((310 + (offset if acting == 'boss' else 0))*sx, 282*sy,
-                           image=self.assets.image('dragon', sprite_zoom), anchor='s', tags='boss_sprite')
+            c.create_image((310 + boss_offset)*sx, 282*sy,
+                           image=self.assets.image('dragon', sprite_zoom, charging=charging), anchor='s', tags='boss_sprite',
+                           state='hidden' if 'boss' in hidden_targets else 'normal')
         text(310, 47, BOSS_NAME, WHITE, 15)
         rect(205, 63, 415, 69, '#000000')
         if visible['boss_hp'] > 0:
@@ -440,15 +523,23 @@ class App:
             sprite_name = ['warrior', 'mage', 'priest'][i]
             c.create_image((x+32)*sx, (y+65)*sy + self.assets.foot_padding[sprite_name]*sprite_zoom,
                            image=self.assets.image(sprite_name, sprite_zoom, grayscale=hero.hp == 0),
-                           anchor='s', tags=f'hero_sprite_{i}')
-            if not hero.hp:
-                text(x+30, y+30, 'KO', '#ffb4b4', 17)
+                           anchor='s', tags=f'hero_sprite_{i}',
+                           state='hidden' if i in hidden_targets else 'normal')
             text(x+35, y+77, hero.name, RED if hero.hp == 0 else GOLD if hero.hp <= hero.max_hp//3 else WHITE,
                  10, tags=f'hero_name_{i}')
             rect(x+1, y+87, x+69, y+91, '#000000', tags=f'hero_hp_bg_{i}')
             if hero.hp > 0:
                 rect(x+1, y+87, x+1+68*hero.hp/hero.max_hp, y+91,
                      '#dfb461' if hero.hp <= hero.max_hp//3 else '#76cfb2', tags=f'hero_hp_fill_{i}')
+        centers = {'boss': (310 + (offset if acting == 'boss' else 0) + boss_shake, 170)}
+        centers.update({i: (777+i*65+(offset if acting == i else 0), hero_feet[i]/sy-45)
+                        for i in range(3)})
+        active_guards = {i for i in self.guard_visuals if heroes[i].hp > 0}
+        if charging:
+            draw_charge(c, sx, sy, centers['boss'], self.charge_phase*.15)
+        draw_effects(c, sx, sy, animation['event'] if animation else {'impacts': [], 'kind': 'idle'},
+                     animation['progress'] if animation and (animation['impact'] or firing) else 0,
+                     centers, active_guards)
         if animation and animation['impact']:
             progress = animation['progress']
             for impact in animation['event']['impacts']:
@@ -457,28 +548,19 @@ class App:
                     x, y = 310, 135
                 else:
                     x, y = 780+target*65, hero_feet[target] / sy - 49
-                rise = 30 * max(0, progress - .25)
+                rise = 30 * max(0, progress - impact_phase(animation['event']))
                 color = CYAN if impact.get('resource') == 'mp' else '#99f4c0' if impact['healing'] else '#fff2c0'
-                if .25 <= progress <= .65:
-                    if impact['healing']:
-                        c.create_oval((x-30)*sx, (y-10)*sy, (x+30)*sx, (y+65)*sy,
-                                      outline='#99f4c0', width=3)
-                    elif animation['event']['kind'] == 'magic':
-                        c.create_oval((x-24)*sx, (y-8)*sy, (x+24)*sx, (y+40)*sy,
-                                      outline='#f1a26b', width=4)
-                    else:
-                        c.create_line((x-22)*sx, (y+38)*sy, (x+22)*sx, (y-5)*sy,
-                                      fill=WHITE, width=4)
                 value = ('MP+' if impact.get('resource') == 'mp' else '+' if impact['healing'] else '') + str(impact['amount'])
-                text(x+2, y-14-rise, value, '#0b1424', 21)
-                text(x, y-16-rise, value, color, 21)
+                size = damage_font_size(impact['amount'], healing=impact['healing'])
+                text(x+2, y-14-rise, value, '#0b1424', size, bold=True, tags='damage_number_shadow')
+                text(x, y-16-rise, value, color, size, bold=True, tags='damage_number')
         if visible['outcome'] and not self.busy:
             rect(340, 115, 720, 215, '#102764')
             text(530, 148, {'victory': 'VICTORY', 'defeat': 'DEFEAT', 'timeout': 'BATTLE END'}[visible['outcome']], GOLD, 26)
             text(530, 186, '新しい戦闘から、もう一度挑戦できます', WHITE, 11)
 
     def write_log(self, path):
-        payload = dict(schema_version=5, controller='fixed_cycle_v4_balance', seed=self.battle.seed,
+        payload = dict(schema_version=6, controller='fixed_cycle_v5_charge', seed=self.battle.seed,
                        saved_at=datetime.now().isoformat(), initial=Battle(self.battle.seed).snapshot(),
                        rounds=self.battle.history, current=self.battle.snapshot())
         Path(path).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -505,6 +587,7 @@ class App:
                 messagebox.showerror('保存できません', str(exc))
 
     def close(self):
+        self.stop_charge_animation()
         if self.battle.history:
             self.autosave()
         self.root.destroy()
