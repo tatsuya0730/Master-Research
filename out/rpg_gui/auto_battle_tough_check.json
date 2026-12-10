@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "ai": {
+    "name": "fixed_cycle_v5_charge",
+    "version": 1,
+    "parameters": {
+      "cycle": [
+        "strike",
+        "sweep",
+        "charge",
+        "heavy",
+        "rest",
+        "strike",
+        "sweep"
+      ],
+      "target_selection": "uniform_alive"
+    }
+  },
+  "settings": {
+    "default_seed": 42,
+    "boss_name": "紅翼竜",
+    "boss_hp": 600,
+    "boss_damage": {
+      "strike": 30,
+      "sweep": 20,
+      "charge": 0,
+      "heavy": 60,
+      "rest": 0
+    },
+    "heroes": [
+      {
+        "name": "戦士",
+        "role": "戦士",
+        "max_hp": 90,
+        "max_mp": 0,
+        "attack": 12
+      },
+      {
+        "name": "魔法使い",
+        "role": "魔法使い",
+        "max_hp": 110,
+        "max_mp": 30,
+        "attack": 9
+      },
+      {
+        "name": "僧侶",
+        "role": "僧侶",
+        "max_hp": 72,
+        "max_mp": 30,
+        "attack": 6
+      }
+    ],
+    "mp_costs": {
+      "magic": 4,
+      "heal": 4
+    },
+    "magic_damage": 24,
+    "heal_amount": 32,
+    "ether_amount": 15,
+    "revive_divisor": 2,
+    "guard_divisor": 2,
+    "initial_items": {
+      "revive": 1,
+      "ether": 1
+    },
+    "max_rounds": 40
+  },
+  "seed_start": 42,
+  "battles_per_policy": 3,
+  "player_policy_version": 1,
+  "note": "Scripted players do not read enemy intent; these are not human difficulty ratings.",
+  "results": {
+    "careful": {
+      "battles": 3,
+      "victories": 0,
+      "defeats": 3,
+      "timeouts": 0,
+      "win_rate": 0.0,
+      "mean_rounds": 18.0,
+      "mean_terminal_knockouts": 3.0,
+      "runs": [
+        {
+          "seed": 42,
+          "outcome": "defeat",
+          "rounds": 18,
+          "boss_hp": 87,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 43,
+          "outcome": "defeat",
+          "rounds": 18,
+          "boss_hp": 63,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 44,
+          "outcome": "defeat",
+          "rounds": 18,
+          "boss_hp": 81,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 3
+        }
+      ]
+    }
+  }
+}

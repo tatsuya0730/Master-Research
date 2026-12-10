@@ -1,0 +1,5207 @@
+{
+  "schema_version": 1,
+  "ai": {
+    "name": "fixed_cycle_v5_charge",
+    "version": 1,
+    "parameters": {
+      "cycle": [
+        "strike",
+        "sweep",
+        "charge",
+        "heavy",
+        "rest",
+        "strike",
+        "sweep"
+      ],
+      "target_selection": "uniform_alive"
+    }
+  },
+  "settings": {
+    "default_seed": 42,
+    "boss_name": "紅翼竜",
+    "boss_hp": 460,
+    "boss_damage": {
+      "strike": 28,
+      "sweep": 18,
+      "charge": 0,
+      "heavy": 56,
+      "rest": 0
+    },
+    "heroes": [
+      {
+        "name": "戦士",
+        "role": "戦士",
+        "max_hp": 90,
+        "max_mp": 0,
+        "attack": 12
+      },
+      {
+        "name": "魔法使い",
+        "role": "魔法使い",
+        "max_hp": 110,
+        "max_mp": 30,
+        "attack": 9
+      },
+      {
+        "name": "僧侶",
+        "role": "僧侶",
+        "max_hp": 72,
+        "max_mp": 30,
+        "attack": 6
+      }
+    ],
+    "mp_costs": {
+      "magic": 4,
+      "heal": 4
+    },
+    "magic_damage": 24,
+    "heal_amount": 32,
+    "ether_amount": 15,
+    "revive_divisor": 2,
+    "guard_divisor": 2,
+    "initial_items": {
+      "revive": 1,
+      "ether": 1
+    },
+    "max_rounds": 40
+  },
+  "seed_start": 42,
+  "battles_per_policy": 100,
+  "player_policy_version": 1,
+  "note": "Scripted players do not read enemy intent; these are not human difficulty ratings.",
+  "results": {
+    "careful": {
+      "battles": 100,
+      "victories": 100,
+      "defeats": 0,
+      "timeouts": 0,
+      "win_rate": 1.0,
+      "mean_rounds": 13.65,
+      "mean_terminal_knockouts": 0.07,
+      "runs": [
+        {
+          "seed": 42,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            88,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 43,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            60,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 44,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            88,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 45,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            16,
+            68,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 46,
+          "outcome": "victory",
+          "rounds": 15,
+          "boss_hp": 0,
+          "hero_hp": [
+            0,
+            70,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 47,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            36,
+            68
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 48,
+          "outcome": "victory",
+          "rounds": 15,
+          "boss_hp": 0,
+          "hero_hp": [
+            0,
+            70,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 49,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            88,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 50,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            36,
+            40
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 51,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            80,
+            4,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 52,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            8,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 53,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            92,
+            12
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 54,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            68,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 55,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            32,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 56,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            32,
+            72
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 57,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            8,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 58,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            8,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 59,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            36,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 60,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            24,
+            60,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 61,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            4,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 62,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            64,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 63,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            12,
+            68,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 64,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            88,
+            12
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 65,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            8,
+            68
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 66,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            4,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 67,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            16,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 68,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            32,
+            40
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 69,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            4,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 70,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            64,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 71,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            80,
+            60,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 72,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            56,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 73,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            12,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 74,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            12,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 75,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            64,
+            2
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 76,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            52,
+            32,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 77,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            24,
+            60,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 78,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            88,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 79,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            16,
+            60,
+            68
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 80,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            12,
+            64,
+            68
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 81,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            92,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 82,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            12,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 83,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            17,
+            88,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 84,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            12,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 85,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            24,
+            60,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 86,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            4,
+            68
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 87,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            36,
+            68
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 88,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            88,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 89,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            16,
+            68,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 90,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            12,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 91,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            36,
+            68
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 92,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            12,
+            88,
+            44
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 93,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            64,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 94,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            12,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 95,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            16,
+            64,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 96,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            64,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 97,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            52,
+            32,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 98,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            40,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 99,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            88,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 100,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            64,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 101,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            16,
+            64,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 102,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            8,
+            58
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 103,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            60,
+            16
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 104,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            60,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 105,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            60,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 106,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            4,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 107,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            16,
+            64,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 108,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            36,
+            68
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 109,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            8,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 110,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            12,
+            64,
+            58
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 111,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            80,
+            60,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 112,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            36,
+            40
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 113,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            12,
+            72,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 114,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            64,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 115,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            12,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 116,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            48,
+            32,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 117,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            80,
+            32,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 118,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            12,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 119,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            16,
+            64,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 120,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            60,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 121,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            8,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 122,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            64,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 123,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            12,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 124,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            64,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 125,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            12,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 126,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            88,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 127,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            16,
+            92,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 128,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            68,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 129,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            24,
+            60,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 130,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            88,
+            12
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 131,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            64,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 132,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            45,
+            60,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 133,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            68,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 134,
+          "outcome": "victory",
+          "rounds": 15,
+          "boss_hp": 0,
+          "hero_hp": [
+            0,
+            74,
+            46
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 135,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            36,
+            40
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 136,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            64,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 137,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            40,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 138,
+          "outcome": "victory",
+          "rounds": 15,
+          "boss_hp": 0,
+          "hero_hp": [
+            0,
+            74,
+            46
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 139,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            32,
+            40
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 140,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            56,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 141,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            68,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        }
+      ]
+    },
+    "imperfect": {
+      "battles": 100,
+      "victories": 96,
+      "defeats": 4,
+      "timeouts": 0,
+      "win_rate": 0.96,
+      "mean_rounds": 14.08,
+      "mean_terminal_knockouts": 0.26,
+      "runs": [
+        {
+          "seed": 42,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            28,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            14
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 43,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            48,
+            60,
+            40
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 44,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            52,
+            60,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 45,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            45,
+            72,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 46,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            56,
+            68
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 47,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            40,
+            68
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 48,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            16,
+            88,
+            72
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 49,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            0,
+            60,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            18
+          ],
+          "terminal_knockouts": 2
+        },
+        {
+          "seed": 50,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            36,
+            40
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 51,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            48,
+            55,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            10
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 52,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            40,
+            32
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 53,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            8,
+            28,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            18
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 54,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            68,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 55,
+          "outcome": "victory",
+          "rounds": 16,
+          "boss_hp": 0,
+          "hero_hp": [
+            58,
+            0,
+            22
+          ],
+          "hero_mp": [
+            0,
+            5,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 56,
+          "outcome": "defeat",
+          "rounds": 15,
+          "boss_hp": 22,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            26
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 57,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            8,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 58,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            8,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 59,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            36,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 60,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            24,
+            60,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 61,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            40,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 62,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            17,
+            96,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 63,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            12,
+            68,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 64,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            60,
+            44
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 65,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            40,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 66,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            4,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 67,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            36,
+            48,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 68,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            55,
+            6
+          ],
+          "hero_mp": [
+            0,
+            1,
+            6
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 69,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            4,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 70,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            64,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 71,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            80,
+            60,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 72,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            73,
+            56,
+            38
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 73,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            55,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            6
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 74,
+          "outcome": "victory",
+          "rounds": 15,
+          "boss_hp": 0,
+          "hero_hp": [
+            54,
+            37,
+            40
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 75,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            36,
+            64,
+            34
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 76,
+          "outcome": "victory",
+          "rounds": 15,
+          "boss_hp": 0,
+          "hero_hp": [
+            38,
+            37,
+            32
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 77,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            45,
+            92,
+            22
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 78,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            56,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            10
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 79,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            48,
+            28,
+            68
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 80,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            12,
+            68,
+            68
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 81,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            92,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 82,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            44,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 83,
+          "outcome": "victory",
+          "rounds": 16,
+          "boss_hp": 0,
+          "hero_hp": [
+            0,
+            74,
+            22
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 84,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            12,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 85,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            45,
+            60,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 86,
+          "outcome": "victory",
+          "rounds": 17,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            9,
+            6
+          ],
+          "terminal_knockouts": 2
+        },
+        {
+          "seed": 87,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            36,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            6
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 88,
+          "outcome": "defeat",
+          "rounds": 18,
+          "boss_hp": 1,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            10
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 89,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            16,
+            68,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 90,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            12,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 91,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            68,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 92,
+          "outcome": "defeat",
+          "rounds": 14,
+          "boss_hp": 34,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            5,
+            26
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 93,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            64,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 94,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            44,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            6
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 95,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            48,
+            32,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 96,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            64,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 97,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            56,
+            55,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 98,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            72,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 99,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            56,
+            12
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 100,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            17,
+            96,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 101,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            16,
+            64,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 102,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            44,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 103,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            60,
+            48
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 104,
+          "outcome": "victory",
+          "rounds": 16,
+          "boss_hp": 0,
+          "hero_hp": [
+            0,
+            50,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 105,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            60,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 106,
+          "outcome": "victory",
+          "rounds": 18,
+          "boss_hp": 0,
+          "hero_hp": [
+            12,
+            0,
+            32
+          ],
+          "hero_mp": [
+            0,
+            13,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 107,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            48,
+            32,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 108,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            60,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 109,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            76,
+            12,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 110,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            77,
+            64,
+            30
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 111,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            80,
+            60,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 112,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            36,
+            40
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 113,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            45,
+            76,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 114,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            64,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 115,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            12,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 116,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            48,
+            32,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 117,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            80,
+            32,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 118,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            36,
+            44,
+            22
+          ],
+          "hero_mp": [
+            0,
+            1,
+            6
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 119,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            48,
+            36,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 120,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            44,
+            60,
+            40
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 121,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            8,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 122,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            40,
+            64,
+            34
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 123,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            12,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 124,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            45,
+            36,
+            50
+          ],
+          "hero_mp": [
+            0,
+            1,
+            6
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 125,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            12,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 126,
+          "outcome": "defeat",
+          "rounds": 21,
+          "boss_hp": 61,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            5,
+            2
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 127,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            48,
+            60,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 128,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            68,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 129,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            24,
+            60,
+            54
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 130,
+          "outcome": "victory",
+          "rounds": 13,
+          "boss_hp": 0,
+          "hero_hp": [
+            12,
+            64,
+            62
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 131,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            48,
+            55,
+            0
+          ],
+          "hero_mp": [
+            0,
+            1,
+            10
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 132,
+          "outcome": "victory",
+          "rounds": 17,
+          "boss_hp": 0,
+          "hero_hp": [
+            26,
+            0,
+            46
+          ],
+          "hero_mp": [
+            0,
+            9,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 133,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            68,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 134,
+          "outcome": "victory",
+          "rounds": 15,
+          "boss_hp": 0,
+          "hero_hp": [
+            0,
+            78,
+            46
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 1
+        },
+        {
+          "seed": 135,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            36,
+            40
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 136,
+          "outcome": "victory",
+          "rounds": 15,
+          "boss_hp": 0,
+          "hero_hp": [
+            31,
+            46,
+            32
+          ],
+          "hero_mp": [
+            0,
+            5,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 137,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            40,
+            36
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 138,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            20,
+            60,
+            64
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 139,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            72,
+            32,
+            40
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 140,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            45,
+            88,
+            30
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        },
+        {
+          "seed": 141,
+          "outcome": "victory",
+          "rounds": 14,
+          "boss_hp": 0,
+          "hero_hp": [
+            68,
+            68,
+            8
+          ],
+          "hero_mp": [
+            0,
+            1,
+            2
+          ],
+          "terminal_knockouts": 0
+        }
+      ]
+    },
+    "offense": {
+      "battles": 100,
+      "victories": 0,
+      "defeats": 100,
+      "timeouts": 0,
+      "win_rate": 0.0,
+      "mean_rounds": 11.1,
+      "mean_terminal_knockouts": 3.0,
+      "runs": [
+        {
+          "seed": 42,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 43,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 160,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 44,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 45,
+          "outcome": "defeat",
+          "rounds": 13,
+          "boss_hp": 106,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            6,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 46,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 148,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 47,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 127,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 48,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 49,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 154,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 50,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 118,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 51,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 154,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 52,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 118,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 53,
+          "outcome": "defeat",
+          "rounds": 13,
+          "boss_hp": 76,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 54,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 130,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 55,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 148,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 56,
+          "outcome": "defeat",
+          "rounds": 13,
+          "boss_hp": 76,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 57,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 148,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 58,
+          "outcome": "defeat",
+          "rounds": 13,
+          "boss_hp": 76,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 59,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 133,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 60,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 130,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 61,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 133,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 62,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 124,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 63,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 112,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 64,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 118,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 65,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 127,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 66,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 154,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 67,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 106,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 68,
+          "outcome": "defeat",
+          "rounds": 13,
+          "boss_hp": 76,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 69,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 70,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 133,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 71,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 130,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 72,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 154,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 73,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 106,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 74,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 106,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 75,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 112,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 76,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 77,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 130,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 78,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 79,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 148,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 80,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 127,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 81,
+          "outcome": "defeat",
+          "rounds": 13,
+          "boss_hp": 82,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 82,
+          "outcome": "defeat",
+          "rounds": 9,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 83,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 84,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 106,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 85,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 154,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 86,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 148,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 87,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 118,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 88,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 130,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 89,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 130,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 90,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 97,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 91,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 118,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 92,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 93,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 130,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 94,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 112,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 95,
+          "outcome": "defeat",
+          "rounds": 13,
+          "boss_hp": 76,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 96,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 130,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 97,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 154,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 98,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 106,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 99,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 100,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 154,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 101,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 94,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 102,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 94,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 103,
+          "outcome": "defeat",
+          "rounds": 13,
+          "boss_hp": 82,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 104,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 154,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 105,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 124,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 106,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 107,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 108,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 109,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 130,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 110,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 106,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 111,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 154,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 112,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 118,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 113,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 106,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 114,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 133,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 115,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 127,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 116,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 117,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 160,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 118,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 115,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 119,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 118,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 120,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 121,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 133,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 122,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 106,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 123,
+          "outcome": "defeat",
+          "rounds": 9,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 124,
+          "outcome": "defeat",
+          "rounds": 9,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 125,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 97,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 126,
+          "outcome": "defeat",
+          "rounds": 13,
+          "boss_hp": 82,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 127,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 148,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 128,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 130,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 129,
+          "outcome": "defeat",
+          "rounds": 9,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 130,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 118,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 131,
+          "outcome": "defeat",
+          "rounds": 9,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 132,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 133,
+          "outcome": "defeat",
+          "rounds": 13,
+          "boss_hp": 94,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            6,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 134,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 135,
+          "outcome": "defeat",
+          "rounds": 13,
+          "boss_hp": 82,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 136,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 124,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 137,
+          "outcome": "defeat",
+          "rounds": 9,
+          "boss_hp": 136,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 138,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 148,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 139,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 148,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 140,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 160,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        },
+        {
+          "seed": 141,
+          "outcome": "defeat",
+          "rounds": 11,
+          "boss_hp": 106,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            30
+          ],
+          "terminal_knockouts": 3
+        }
+      ]
+    }
+  }
+}

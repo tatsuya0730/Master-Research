@@ -1,7 +1,6 @@
 """Small reproducible balance probe; scripted players never read enemy intent."""
 import json
-import random
-from battle import Battle, Intent
+from auto_battle import run_battle
 
 
 PROFILES = {
@@ -12,37 +11,10 @@ PROFILES = {
 
 
 def trial(profile, seed, policy):
-    b = Battle(seed)
-    b.boss_hp = b.boss_max_hp = profile['hp']
-    b.items = dict(profile['items'])
-    rng = random.Random(seed + 90000)
-    while not b.outcome:
-        old = b.intent
-        b.intent = Intent(old.kind, old.target, profile.get(old.kind, 0))
-        for i, hero in enumerate(b.heroes):
-            if hero.hp <= 0:
-                continue
-            choices = []
-            attentive = policy == 'careful' or (policy == 'imperfect' and rng.random() >= .25)
-            if attentive:
-                reserved_targets = {t for a, t in b.plans.values() if a == 'revive'}
-                choices += [('revive', j) for j, h in enumerate(b.heroes)
-                            if h.hp == 0 and j not in reserved_targets]
-                if i != 2:
-                    choices += [('ether', j) for j in (2, 1)
-                                if b.heroes[j].hp > 0 and b.heroes[j].mp < 4]
-                if i == 2:
-                    low = min((j for j, h in enumerate(b.heroes) if h.hp > 0),
-                              key=lambda j: b.heroes[j].hp / b.heroes[j].max_hp)
-                    if b.heroes[low].max_hp - b.heroes[low].hp >= 24:
-                        choices.append(('heal', low))
-            if i == 1:
-                choices.append(('magic', None))
-            choices.append(('attack', None))
-            for action, target in choices:
-                if b.plan(i, action, target) is None:
-                    break
-        b.resolve()
+    settings = dict(boss_hp=profile['hp'], initial_items=profile['items'],
+                    boss_damage={kind: profile.get(kind, 0)
+                                 for kind in ('strike', 'sweep', 'charge', 'heavy', 'rest')})
+    b = run_battle(settings=settings, seed=seed, policy=policy)
     return dict(won=b.outcome == 'victory', rounds=b.round,
                 knockouts=sum(h.hp == 0 for h in b.heroes))
 

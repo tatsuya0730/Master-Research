@@ -9,35 +9,50 @@ import tkinter as tk
 from tkinter import font as tkfont
 from tkinter import filedialog, messagebox
 
-from battle import Battle, MP_COSTS, BOSS_NAME
+from battle import Battle
+from battle_config import (MP_COSTS, BOSS_NAME, MAGIC_DAMAGE, HEAL_AMOUNT,
+                           ETHER_AMOUNT, resolve_settings, load_settings)
+from dragon_ai import FixedCycleAI
 from pixel_assets import PixelAssets
 from battle_effects import blinking_targets, draw_effects, draw_charge, damage_font_size, impact_phase
+from ui_controls import CutEdgeButton
 
 
-BG = '#090e21'
-PANEL = '#102764'
-WHITE = '#eef3ff'
-MUTED = '#a1b4d4'
-GOLD = '#f2cf79'
-CYAN = '#78dbdb'
-RED = '#ff6262'
+from ui_theme import BG, PANEL, WHITE, MUTED, GOLD, CYAN, RED, BODY_FONT, TITLE_FONT, BUTTON_FONT, NUMBER_FONT, center_window
 BATTLE_TITLE = '紅竜の砦'
 LABELS = dict(attack='たたかう', taunt='挑発', magic='魔法攻撃', heal='回復魔法',
               guard='ぼうぎょ', revive='復活薬', ether='MP回復薬')
-DETAILS = dict(attack='敵単体に通常攻撃', magic='MP 4 / 敵に24ダメージの魔法攻撃',
+DETAILS = dict(attack='敵単体に通常攻撃', magic=f'MP {MP_COSTS["magic"]} / 敵に{MAGIC_DAMAGE}ダメージの魔法攻撃',
                taunt='このラウンドの単体攻撃を戦士へ引き付ける / 全体攻撃には無効',
-               heal='MP 4 / 仲間1人のHPを32回復', guard='このラウンドの被害を半減',
+               heal=f'MP {MP_COSTS["heal"]} / 仲間1人のHPを{HEAL_AMOUNT}回復', guard='このラウンドの被ダメージを1/4に軽減',
                revive='共有アイテム / 戦闘不能の仲間を最大HPの半分で復活',
-               ether='共有アイテム / 生存している仲間のMPを15回復')
+               ether=f'共有アイテム / 生存している仲間のMPを{ETHER_AMOUNT}回復')
 
 class App:
-    def __init__(self, root):
+    def __init__(self, root, dragon_ai_factory=FixedCycleAI, seed=None, settings=None,
+                 on_exit=None, experiment_metadata=None, record_logs=True):
+        self.record_logs = record_logs
+        self.on_exit = on_exit
+        self.experiment_metadata = experiment_metadata
+        self.dragon_ai_factory = dragon_ai_factory
+        self.settings = resolve_settings(settings)
+        self.seed = self.settings['default_seed'] if seed is None else seed
+        self.boss_name = self.settings['boss_name']
+        self.details = dict(DETAILS)
+        self.details.update(
+            magic=f"MP {self.settings['mp_costs']['magic']} / 敵に{self.settings['magic_damage']}ダメージの魔法攻撃",
+            heal=f"MP {self.settings['mp_costs']['heal']} / 仲間1人のHPを{self.settings['heal_amount']}回復",
+            ether=f"共有アイテム / 生存している仲間のMPを{self.settings['ether_amount']}回復",
+            guard=f"このラウンドの被ダメージを1/{self.settings['guard_divisor']}に軽減",
+            revive=(DETAILS['revive'] if self.settings['revive_divisor'] == 2 else
+                    f"共有アイテム / 戦闘不能の仲間を最大HPの1/{self.settings['revive_divisor']}で復活"))
         self.root = root
         root.title(BATTLE_TITLE + ' — RPG Battle Lab')
         root.geometry('1120x820')
         root.minsize(960, 800)
+        center_window(root, 1120, 820)
         root.configure(bg=BG)
-        self.font = ('Yu Gothic UI', 11)
+        self.font = (BODY_FONT, 11)
         self.actor = 0
         self.target_action = None
         self.busy = False
@@ -64,20 +79,23 @@ class App:
         self.new_battle(initial=True)
 
     def button(self, parent, text, command, **kw):
-        return tk.Button(parent, text=text, command=command, font=self.font,
-                         bg='#193872', fg=WHITE, activebackground='#31579b',
-                         activeforeground=WHITE, relief='flat', bd=0,
-                         cursor='hand2', padx=12, pady=7, **kw)
+        return CutEdgeButton(parent, text=text, command=command, font=(BUTTON_FONT, 11),
+                             padx=12, pady=7, **kw)
 
     def build(self):
         header = tk.Frame(self.root, bg=BG)
         header.pack(fill='x', padx=24, pady=(16, 9))
         tk.Label(header, text=BATTLE_TITLE, bg=BG, fg=WHITE,
-                 font=('Yu Gothic UI', 23, 'bold')).pack(side='left')
+                 font=(TITLE_FONT, 23)).pack(side='left')
         tk.Label(header, text='COMMAND BATTLE / PROTOTYPE', bg=BG, fg=MUTED,
-                 font=('Consolas', 10)).pack(side='left', padx=22)
+                 font=(NUMBER_FONT, 9)).pack(side='left', padx=22)
         self.button(header, '新しい戦闘', self.new_battle).pack(side='right')
-        self.button(header, 'ログを保存', self.export).pack(side='right', padx=8)
+        log_button = self.button(header, 'ログを保存', self.export)
+        log_button.pack(side='right', padx=8)
+        if not self.record_logs:
+            log_button.configure(state='disabled')
+        if self.on_exit is not None:
+            self.button(header, 'タイトルへ', self.close).pack(side='right', padx=4)
         self.scene = tk.Canvas(self.root, bg='#111b30', highlightthickness=1,
                                highlightbackground='#405275', height=220)
         self.scene.pack(fill='both', expand=True, padx=24)
@@ -85,7 +103,7 @@ class App:
         self.message_panel = tk.Frame(self.root, bg=PANEL, padx=14, pady=8,
                                       highlightthickness=2, highlightbackground='#9dacce')
         self.message_panel.pack(fill='x', padx=24, pady=(10, 0))
-        self.message_font = tkfont.Font(root=self.root, family='Yu Gothic UI', size=11)
+        self.message_font = tkfont.Font(root=self.root, family=BODY_FONT, size=11)
         controls = tk.Frame(self.message_panel, bg=PANEL)
         controls.pack(side='right', fill='y', padx=(10, 0))
         self.message_scrollbar = tk.Scrollbar(controls, orient='vertical', command=self.scroll_messages)
@@ -122,7 +140,7 @@ class App:
                                  highlightthickness=2, highlightbackground='#9dacce')
         self.commands.pack(fill='both', expand=True)
         self.command_title = tk.Label(self.commands, bg=PANEL, fg=GOLD,
-                                      font=('Yu Gothic UI', 12, 'bold'), anchor='w')
+                                      font=(TITLE_FONT, 12), anchor='w')
         self.command_title.grid(row=0, column=0, columnspan=2, sticky='ew', pady=(0, 7))
         self.action_buttons = []
         for n in range(5):
@@ -140,24 +158,31 @@ class App:
             row.pack(fill='x', pady=3)
             b = self.button(row, '', lambda who=i: self.select_hero(who), width=10)
             b.pack(side='left')
-            label = tk.Label(row, bg=PANEL, fg=WHITE, anchor='w', justify='left',
-                             font=('Yu Gothic UI', 10))
-            label.pack(side='left', padx=12, fill='x', expand=True)
+            status = tk.Frame(row, bg=PANEL)
+            status.pack(side='left', padx=12, fill='x', expand=True)
+            label = tk.Label(status, bg=PANEL, fg=WHITE, anchor='w',
+                             font=(NUMBER_FONT, 10))
+            label.pack(fill='x')
+            label.description = tk.Label(status, bg=PANEL, fg=MUTED, anchor='w',
+                                         font=(BODY_FONT, 10))
+            label.description.pack(fill='x')
             self.party_rows.append((b, label))
         bottom = tk.Frame(self.root, bg=BG)
         bottom.pack(fill='x', padx=24, pady=(8, 0))
-        self.hint = tk.Label(bottom, bg=BG, fg=CYAN, anchor='w', font=('Yu Gothic UI', 10))
+        self.hint = tk.Label(bottom, bg=BG, fg=CYAN, anchor='w', font=(BODY_FONT, 10))
         self.hint.pack(side='left', fill='x', expand=True)
-        self.execute_button = self.button(bottom, '行動開始  ▶', self.execute)
+        self.execute_button = self.button(bottom, '行動開始  ▶', self.execute, primary=True)
         self.execute_button.pack(side='right')
         self.edit_button = self.button(bottom, '入力を修正', self.clear_plans)
         self.edit_button.pack(side='right', padx=8)
         tk.Label(self.root, text='味方の名前で切替 / 回復魔法は対象を選択 / Enter：行動開始 / Esc：対象選択を戻す',
-                 bg=BG, fg=MUTED, font=('Yu Gothic UI', 9)).pack(pady=(0, 12))
+                 bg=BG, fg=MUTED, font=(BODY_FONT, 9)).pack(pady=(0, 12))
 
     def new_battle(self, initial=False):
-        if not initial and self.battle.history and not self.battle.outcome:
-            if not messagebox.askyesno('新しい戦闘', '進行中の戦闘を終了しますか？ 履歴は自動保存します。'):
+        if not initial:
+            text = ('進行中の戦闘を終了し、' if self.battle.history and not self.battle.outcome else '') + '同じ条件で新しい戦闘を開始しますか？'
+            text += '\n履歴は自動保存します。' if self.record_logs else '\n対戦記録は保存しません。'
+            if not messagebox.askyesno('新しい戦闘', text, parent=self.root, default='no'):
                 return
         if self.timer:
             self.root.after_cancel(self.timer)
@@ -165,7 +190,7 @@ class App:
         self.stop_charge_animation()
         if not initial and self.battle.history:
             self.autosave()
-        self.battle = Battle()
+        self.battle = Battle(seed=self.seed, dragon_ai=self.dragon_ai_factory(), settings=self.settings)
         self.actor = 0
         self.target_action = None
         self.busy = False
@@ -178,7 +203,7 @@ class App:
         self.recent_messages.clear()
         self.message_end = None
         self.guard_visuals.clear()
-        self.append_log(f'{BOSS_NAME}が現れた！ 3人の行動を選ぼう。')
+        self.append_log(f'{self.boss_name}が現れた！ 3人の行動を選ぼう。')
         self.update_full_history(reset=True)
         self.refresh()
 
@@ -393,7 +418,7 @@ class App:
         self.command_title.configure(text='行動を解決中' if self.busy
                                      else f'{battle.heroes[self.actor].name} のコマンド')
         for button, action in zip(self.action_buttons, battle.actions(self.actor)):
-            cost = MP_COSTS.get(action, 0)
+            cost = self.settings['mp_costs'].get(action, 0)
             unavailable = battle.heroes[self.actor].mp < cost
             if action in battle.items:
                 unavailable |= battle.available_items(action, self.actor) <= 0
@@ -419,8 +444,9 @@ class App:
                              disabledforeground=RED if hero.hp == 0 else MUTED,
                              bg='#35528a' if i == self.actor else '#193872',
                              state='disabled' if self.busy or finished else 'normal')
-            label.configure(text=f'HP {hero.hp:3}/{hero.max_hp}    MP {hero.mp:2}/{hero.max_mp}\n{desc}',
+            label.configure(text=f'HP {hero.hp}/{hero.max_hp}    MP {hero.mp}/{hero.max_mp}',
                             fg=RED if hero.hp == 0 else GOLD if hero.hp <= hero.max_hp // 3 else WHITE)
+            label.description.configure(text=desc, fg=RED if hero.hp == 0 else MUTED)
         ready = all(h.hp == 0 or i in battle.plans for i, h in enumerate(battle.heroes))
         self.edit_button.configure(state='normal' if ready and not self.busy and not finished else 'disabled')
         self.execute_button.configure(state='normal' if ready and not (self.busy or finished or self.target_action) else 'disabled')
@@ -451,7 +477,7 @@ class App:
 
     def show_detail(self, action):
         if not self.target_action and not self.busy and not self.battle.outcome:
-            self.hint.configure(text=DETAILS[action])
+            self.hint.configure(text=self.details[action])
 
     def default_hint(self):
         if self.busy:
@@ -489,7 +515,8 @@ class App:
 
         def text(x, y, value, color=WHITE, size=11, bold=False, **kw):
             c.create_text(x*sx, y*sy, text=value, fill=color,
-                          font=('Yu Gothic UI', size, 'bold' if bold else 'normal'), **kw)
+                          font=(NUMBER_FONT if str(value).isascii() else TITLE_FONT, size,
+                                'bold' if bold else 'normal'), **kw)
 
         base = self.assets.base['background']
         background_zoom = math.ceil(max(width / base.width(), height / base.height()))
@@ -509,7 +536,7 @@ class App:
             c.create_image((310 + boss_offset)*sx, 282*sy,
                            image=self.assets.image('dragon', sprite_zoom, charging=charging), anchor='s', tags='boss_sprite',
                            state='hidden' if 'boss' in hidden_targets else 'normal')
-        text(310, 47, BOSS_NAME, WHITE, 15)
+        text(310, 47, self.boss_name, WHITE, 15)
         rect(205, 63, 415, 69, '#000000')
         if visible['boss_hp'] > 0:
             rect(205, 63, 205+210*visible['boss_hp']/self.battle.boss_max_hp, 69, '#74c4cc')
@@ -560,12 +587,20 @@ class App:
             text(530, 186, '新しい戦闘から、もう一度挑戦できます', WHITE, 11)
 
     def write_log(self, path):
-        payload = dict(schema_version=6, controller='fixed_cycle_v5_charge', seed=self.battle.seed,
-                       saved_at=datetime.now().isoformat(), initial=Battle(self.battle.seed).snapshot(),
+        if not self.record_logs:
+            return
+        payload = dict(schema_version=7, controller=self.battle.experiment['ai']['name'],
+                       ai=self.battle.experiment['ai'], settings=self.battle.experiment['settings'],
+                       seed=self.battle.seed, saved_at=datetime.now().isoformat(),
+                       initial=self.battle.initial_snapshot,
                        rounds=self.battle.history, current=self.battle.snapshot())
+        if self.experiment_metadata is not None:
+            payload['experiment'] = self.experiment_metadata
         Path(path).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
 
     def autosave(self):
+        if not self.record_logs:
+            return
         try:
             folder = Path(__file__).resolve().parent / 'logs'
             folder.mkdir(exist_ok=True)
@@ -577,6 +612,8 @@ class App:
             messagebox.showerror('保存できません', str(exc))
 
     def export(self):
+        if not self.record_logs:
+            return
         path = filedialog.asksaveasfilename(title='戦闘ログを保存', defaultextension='.json',
                                           filetypes=[('JSON', '*.json')])
         if path:
@@ -588,10 +625,17 @@ class App:
 
     def close(self):
         self.stop_charge_animation()
+        if self.timer is not None:
+            self.root.after_cancel(self.timer)
+            self.timer = None
         if self.battle.history:
             self.autosave()
         self.root.destroy()
+        if self.on_exit is not None:
+            callback, self.on_exit = self.on_exit, None
+            callback()
 
 
 if __name__ == '__main__':
-    App(tk.Tk()).root.mainloop()
+    from experiment_launcher import launch
+    launch(battle_app_class=App)

@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "job": "boss",
+  "environment": {
+    "schema_version": 1,
+    "name": "標準環境",
+    "version": 1,
+    "boss_kind": "dragon",
+    "rules_version": "battle_v1_three_heroes_fixed_order",
+    "environment_id": "a62484e02eb4c679823c8a10875a925f97b1fe3f9f5550f4423b2d060470ab0f",
+    "settings": {
+      "default_seed": 42,
+      "boss_name": "紅翼竜",
+      "boss_hp": 500,
+      "boss_damage": {
+        "strike": 28,
+        "sweep": 18,
+        "charge": 0,
+        "heavy": 56,
+        "rest": 0
+      },
+      "heroes": [
+        {
+          "name": "戦士",
+          "role": "戦士",
+          "max_hp": 90,
+          "max_mp": 0,
+          "attack": 12
+        },
+        {
+          "name": "魔法使い",
+          "role": "魔法使い",
+          "max_hp": 110,
+          "max_mp": 30,
+          "attack": 9
+        },
+        {
+          "name": "僧侶",
+          "role": "僧侶",
+          "max_hp": 72,
+          "max_mp": 30,
+          "attack": 6
+        }
+      ],
+      "mp_costs": {
+        "magic": 4,
+        "heal": 4
+      },
+      "magic_damage": 24,
+      "heal_amount": 32,
+      "ether_amount": 15,
+      "revive_divisor": 2,
+      "guard_divisor": 2,
+      "initial_items": {
+        "revive": 2,
+        "ether": 3
+      },
+      "max_rounds": 40
+    },
+    "created_at": "2026-12-11T02:54:29.502162"
+  },
+  "settings": {
+    "default_seed": 42,
+    "boss_name": "紅翼竜",
+    "boss_hp": 500,
+    "boss_damage": {
+      "strike": 28,
+      "sweep": 18,
+      "charge": 0,
+      "heavy": 56,
+      "rest": 0
+    },
+    "heroes": [
+      {
+        "name": "戦士",
+        "role": "戦士",
+        "max_hp": 90,
+        "max_mp": 0,
+        "attack": 12
+      },
+      {
+        "name": "魔法使い",
+        "role": "魔法使い",
+        "max_hp": 110,
+        "max_mp": 30,
+        "attack": 9
+      },
+      {
+        "name": "僧侶",
+        "role": "僧侶",
+        "max_hp": 72,
+        "max_mp": 30,
+        "attack": 6
+      }
+    ],
+    "mp_costs": {
+      "magic": 4,
+      "heal": 4
+    },
+    "magic_damage": 24,
+    "heal_amount": 32,
+    "ether_amount": 15,
+    "revive_divisor": 2,
+    "guard_divisor": 2,
+    "initial_items": {
+      "revive": 2,
+      "ether": 3
+    },
+    "max_rounds": 40
+  },
+  "training_config": {
+    "player_episodes": 10000,
+    "boss_episodes": 20000,
+    "eval_battles": 100,
+    "validation_battles": 20,
+    "checkpoint_every": 1000,
+    "seed": 42,
+    "alpha": 0.15,
+    "gamma": 0.98,
+    "player_epsilon_start": 0.8,
+    "boss_epsilon_start": 0.6,
+    "epsilon_end": 0.05,
+    "reward": {
+      "trajectory_weight": 1.0,
+      "terminal_weight": 2.0,
+      "timeout_penalty": 2.0,
+      "step_penalty": 0.002
+    },
+    "opponent_policies": [
+      "random",
+      "rule"
+    ],
+    "opponent_weights": {
+      "random": 1.0,
+      "rule": 1.0,
+      "q_learning": 1.0
+    }
+  },
+  "episodes_attempted": 20000,
+  "selected_episode": 11000,
+  "curve": [
+    {
+      "episode": 1000,
+      "validation_mean_return": -1.4758269117647065,
+      "last_training_return": -1.3082161764705882,
+      "states": 944,
+      "opponent_counts": {
+        "random": 501,
+        "rule": 499
+      }
+    },
+    {
+      "episode": 2000,
+      "validation_mean_return": -1.4285668014705881,
+      "last_training_return": -0.8885161764705882,
+      "states": 1116,
+      "opponent_counts": {
+        "random": 1006,
+        "rule": 994
+      }
+    },
+    {
+      "episode": 3000,
+      "validation_mean_return": -1.51144099264706,
+      "last_training_return": -0.4471544117647059,
+      "states": 1219,
+      "opponent_counts": {
+        "random": 1514,
+        "rule": 1486
+      }
+    },
+    {
+      "episode": 4000,
+      "validation_mean_return": -1.2349977389705875,
+      "last_training_return": -0.40079705882352934,
+      "states": 1293,
+      "opponent_counts": {
+        "random": 2020,
+        "rule": 1980
+      }
+    },
+    {
+      "episode": 5000,
+      "validation_mean_return": -1.2863886029411773,
+      "last_training_return": -0.7948897058823531,
+      "states": 1376,
+      "opponent_counts": {
+        "random": 2511,
+        "rule": 2489
+      }
+    },
+    {
+      "episode": 6000,
+      "validation_mean_return": -1.3291302573529424,
+      "last_training_return": -0.8741,
+      "states": 1416,
+      "opponent_counts": {
+        "random": 2996,
+        "rule": 3004
+      }
+    },
+    {
+      "episode": 7000,
+      "validation_mean_return": -1.0242036213235288,
+      "last_training_return": -0.6336470588235295,
+      "states": 1446,
+      "opponent_counts": {
+        "random": 3503,
+        "rule": 3497
+      }
+    },
+    {
+      "episode": 8000,
+      "validation_mean_return": -1.3752305514705894,
+      "last_training_return": -1.122620588235294,
+      "states": 1490,
+      "opponent_counts": {
+        "random": 3998,
+        "rule": 4002
+      }
+    },
+    {
+      "episode": 9000,
+      "validation_mean_return": -1.1862916727941182,
+      "last_training_return": -1.1419955882352941,
+      "states": 1527,
+      "opponent_counts": {
+        "random": 4518,
+        "rule": 4482
+      }
+    },
+    {
+      "episode": 10000,
+      "validation_mean_return": -0.94774737132353,
+      "last_training_return": -1.3290198529411765,
+      "states": 1561,
+      "opponent_counts": {
+        "random": 5029,
+        "rule": 4971
+      }
+    },
+    {
+      "episode": 11000,
+      "validation_mean_return": -0.7098615992647052,
+      "last_training_return": -1.6012705882352942,
+      "states": 1607,
+      "opponent_counts": {
+        "random": 5553,
+        "rule": 5447
+      }
+    },
+    {
+      "episode": 12000,
+      "validation_mean_return": -0.8387494301470589,
+      "last_training_return": -1.2330058823529413,
+      "states": 1656,
+      "opponent_counts": {
+        "random": 6043,
+        "rule": 5957
+      }
+    },
+    {
+      "episode": 13000,
+      "validation_mean_return": -0.9073825367647051,
+      "last_training_return": -1.0925492647058823,
+      "states": 1689,
+      "opponent_counts": {
+        "random": 6531,
+        "rule": 6469
+      }
+    },
+    {
+      "episode": 14000,
+      "validation_mean_return": -0.7716028124999992,
+      "last_training_return": -0.6625154411764705,
+      "states": 1716,
+      "opponent_counts": {
+        "random": 7031,
+        "rule": 6969
+      }
+    },
+    {
+      "episode": 15000,
+      "validation_mean_return": -0.7997511029411771,
+      "last_training_return": -1.0753073529411765,
+      "states": 1748,
+      "opponent_counts": {
+        "random": 7561,
+        "rule": 7439
+      }
+    },
+    {
+      "episode": 16000,
+      "validation_mean_return": -1.2060211029411765,
+      "last_training_return": -0.6686875,
+      "states": 1763,
+      "opponent_counts": {
+        "random": 8055,
+        "rule": 7945
+      }
+    },
+    {
+      "episode": 17000,
+      "validation_mean_return": -0.9091666176470591,
+      "last_training_return": -0.5525933823529412,
+      "states": 1797,
+      "opponent_counts": {
+        "random": 8583,
+        "rule": 8417
+      }
+    },
+    {
+      "episode": 18000,
+      "validation_mean_return": -0.8134445772058825,
+      "last_training_return": -0.5184154411764705,
+      "states": 1825,
+      "opponent_counts": {
+        "random": 9081,
+        "rule": 8919
+      }
+    },
+    {
+      "episode": 19000,
+      "validation_mean_return": -1.0911905330882343,
+      "last_training_return": -0.3755558823529412,
+      "states": 1845,
+      "opponent_counts": {
+        "random": 9590,
+        "rule": 9410
+      }
+    },
+    {
+      "episode": 20000,
+      "validation_mean_return": -1.1753074080882357,
+      "last_training_return": -1.628858088235294,
+      "states": 1862,
+      "opponent_counts": {
+        "random": 10110,
+        "rule": 9890
+      }
+    }
+  ],
+  "opponent_episode_counts": {
+    "random": 10110,
+    "rule": 9890
+  },
+  "model_path": "C:\\Users\\tatsu\\Master-Research\\out\\rpg_gui\\experiments\\20261211_025709_789748\\boss_q.json",
+  "model_id": "22c9f471d49a87faa5628b26d1e39c60f7165e601606e224669b24051024a86c",
+  "frozen_player_model_id": null
+}

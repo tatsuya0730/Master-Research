@@ -1,0 +1,4770 @@
+{
+  "schema_version": 7,
+  "controller": "q_learning_dragon",
+  "ai": {
+    "name": "q_learning_dragon",
+    "version": 1,
+    "parameters": {
+      "model_id": "4e6d8100cc6f2fa49d66e1142370b60941887694ebab78409c61697198e2dee1",
+      "epsilon": 0,
+      "heavy_requires_charge": true,
+      "feature_version": 2,
+      "training_reward": {
+        "trajectory_weight": 1.0,
+        "terminal_weight": 2.0,
+        "timeout_penalty": 2.0,
+        "step_penalty": 0.002
+      }
+    }
+  },
+  "settings": {
+    "default_seed": 42,
+    "boss_name": "紅翼竜",
+    "boss_hp": 460,
+    "boss_damage": {
+      "strike": 28,
+      "sweep": 18,
+      "charge": 0,
+      "heavy": 56,
+      "rest": 0
+    },
+    "heroes": [
+      {
+        "name": "戦士",
+        "role": "戦士",
+        "max_hp": 90,
+        "max_mp": 0,
+        "attack": 12
+      },
+      {
+        "name": "魔法使い",
+        "role": "魔法使い",
+        "max_hp": 110,
+        "max_mp": 30,
+        "attack": 9
+      },
+      {
+        "name": "僧侶",
+        "role": "僧侶",
+        "max_hp": 72,
+        "max_mp": 30,
+        "attack": 6
+      }
+    ],
+    "mp_costs": {
+      "magic": 4,
+      "heal": 4
+    },
+    "magic_damage": 24,
+    "heal_amount": 32,
+    "ether_amount": 15,
+    "revive_divisor": 2,
+    "guard_divisor": 2,
+    "initial_items": {
+      "revive": 1,
+      "ether": 1
+    },
+    "max_rounds": 40
+  },
+  "seed": 43,
+  "player": {
+    "name": "rule",
+    "version": 1,
+    "model_id": null
+  },
+  "initial": {
+    "round": 1,
+    "heroes": [
+      {
+        "name": "戦士",
+        "role": "戦士",
+        "max_hp": 90,
+        "hp": 90,
+        "max_mp": 0,
+        "mp": 0,
+        "attack": 12
+      },
+      {
+        "name": "魔法使い",
+        "role": "魔法使い",
+        "max_hp": 110,
+        "hp": 110,
+        "max_mp": 30,
+        "mp": 30,
+        "attack": 9
+      },
+      {
+        "name": "僧侶",
+        "role": "僧侶",
+        "max_hp": 72,
+        "hp": 72,
+        "max_mp": 30,
+        "mp": 30,
+        "attack": 6
+      }
+    ],
+    "boss_hp": 460,
+    "items": {
+      "revive": 1,
+      "ether": 1
+    },
+    "boss_charging": false,
+    "intent": {
+      "kind": "strike",
+      "target": 0,
+      "damage": 28
+    },
+    "outcome": null
+  },
+  "rounds": [
+    {
+      "before": {
+        "round": 1,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 90,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 110,
+            "max_mp": 30,
+            "mp": 30,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 72,
+            "max_mp": 30,
+            "mp": 30,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 460,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "strike",
+          "target": 0,
+          "damage": 28
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "attack",
+          "target": null
+        },
+        "1": {
+          "action": "magic",
+          "target": null
+        },
+        "2": {
+          "action": "attack",
+          "target": null
+        }
+      },
+      "messages": [
+        "戦士の攻撃！ ボスに12ダメージ。",
+        "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+        "僧侶の攻撃！ ボスに6ダメージ。",
+        "紅翼竜の爪撃！ 戦士に28ダメージ！"
+      ],
+      "events": [
+        {
+          "kind": "attack",
+          "actor": 0,
+          "text": "戦士の攻撃！ ボスに12ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 12,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 1,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 90,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 110,
+                "max_mp": 30,
+                "mp": 30,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 72,
+                "max_mp": 30,
+                "mp": 30,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 448,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 0,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "magic",
+          "actor": 1,
+          "text": "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 24,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 1,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 90,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 110,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 72,
+                "max_mp": 30,
+                "mp": 30,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 424,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 0,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 2,
+          "text": "僧侶の攻撃！ ボスに6ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 6,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 1,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 90,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 110,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 72,
+                "max_mp": 30,
+                "mp": 30,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 418,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 0,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "enemy_attack",
+          "actor": "boss",
+          "text": "紅翼竜の爪撃！ 戦士に28ダメージ！",
+          "impacts": [
+            {
+              "target": 0,
+              "amount": 28,
+              "healing": false
+            }
+          ],
+          "action": "strike",
+          "state": {
+            "round": 1,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 62,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 110,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 72,
+                "max_mp": 30,
+                "mp": 30,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 418,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 0,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        }
+      ],
+      "after": {
+        "round": 1,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 62,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 110,
+            "max_mp": 30,
+            "mp": 26,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 72,
+            "max_mp": 30,
+            "mp": 30,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 418,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "strike",
+          "target": 0,
+          "damage": 28
+        },
+        "outcome": null
+      }
+    },
+    {
+      "before": {
+        "round": 2,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 62,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 110,
+            "max_mp": 30,
+            "mp": 26,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 72,
+            "max_mp": 30,
+            "mp": 30,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 418,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "sweep",
+          "target": 0,
+          "damage": 18
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "attack",
+          "target": null
+        },
+        "1": {
+          "action": "magic",
+          "target": null
+        },
+        "2": {
+          "action": "attack",
+          "target": null
+        }
+      },
+      "messages": [
+        "戦士の攻撃！ ボスに12ダメージ。",
+        "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+        "僧侶の攻撃！ ボスに6ダメージ。",
+        "紅翼竜の烈風！ 戦士に18ダメージ！ 魔法使いに18ダメージ！ 僧侶に18ダメージ！"
+      ],
+      "events": [
+        {
+          "kind": "attack",
+          "actor": 0,
+          "text": "戦士の攻撃！ ボスに12ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 12,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 2,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 62,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 110,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 72,
+                "max_mp": 30,
+                "mp": 30,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 406,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "sweep",
+              "target": 0,
+              "damage": 18
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "magic",
+          "actor": 1,
+          "text": "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 24,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 2,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 62,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 110,
+                "max_mp": 30,
+                "mp": 22,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 72,
+                "max_mp": 30,
+                "mp": 30,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 382,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "sweep",
+              "target": 0,
+              "damage": 18
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 2,
+          "text": "僧侶の攻撃！ ボスに6ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 6,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 2,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 62,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 110,
+                "max_mp": 30,
+                "mp": 22,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 72,
+                "max_mp": 30,
+                "mp": 30,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 376,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "sweep",
+              "target": 0,
+              "damage": 18
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "enemy_attack",
+          "actor": "boss",
+          "text": "紅翼竜の烈風！ 戦士に18ダメージ！ 魔法使いに18ダメージ！ 僧侶に18ダメージ！",
+          "impacts": [
+            {
+              "target": 0,
+              "amount": 18,
+              "healing": false
+            },
+            {
+              "target": 1,
+              "amount": 18,
+              "healing": false
+            },
+            {
+              "target": 2,
+              "amount": 18,
+              "healing": false
+            }
+          ],
+          "action": "sweep",
+          "state": {
+            "round": 2,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 44,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 92,
+                "max_mp": 30,
+                "mp": 22,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 30,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 376,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "sweep",
+              "target": 0,
+              "damage": 18
+            },
+            "outcome": null
+          }
+        }
+      ],
+      "after": {
+        "round": 2,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 44,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 92,
+            "max_mp": 30,
+            "mp": 22,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 54,
+            "max_mp": 30,
+            "mp": 30,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 376,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "sweep",
+          "target": 0,
+          "damage": 18
+        },
+        "outcome": null
+      }
+    },
+    {
+      "before": {
+        "round": 3,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 44,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 92,
+            "max_mp": 30,
+            "mp": 22,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 54,
+            "max_mp": 30,
+            "mp": 30,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 376,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "rest",
+          "target": 0,
+          "damage": 0
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "attack",
+          "target": null
+        },
+        "1": {
+          "action": "magic",
+          "target": null
+        },
+        "2": {
+          "action": "heal",
+          "target": 0
+        }
+      },
+      "messages": [
+        "僧侶の回復魔法！ 戦士のHPが32回復。",
+        "戦士の攻撃！ ボスに12ダメージ。",
+        "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+        "紅翼竜は体勢を整えている。反撃のチャンス！"
+      ],
+      "events": [
+        {
+          "kind": "heal",
+          "actor": 2,
+          "text": "僧侶の回復魔法！ 戦士のHPが32回復。",
+          "impacts": [
+            {
+              "target": 0,
+              "amount": 32,
+              "healing": true
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 3,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 92,
+                "max_mp": 30,
+                "mp": 22,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 376,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "rest",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 0,
+          "text": "戦士の攻撃！ ボスに12ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 12,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 3,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 92,
+                "max_mp": 30,
+                "mp": 22,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 364,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "rest",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "magic",
+          "actor": 1,
+          "text": "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 24,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 3,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 92,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 340,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "rest",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "rest",
+          "actor": "boss",
+          "text": "紅翼竜は体勢を整えている。反撃のチャンス！",
+          "impacts": [],
+          "action": null,
+          "state": {
+            "round": 3,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 92,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 340,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "rest",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        }
+      ],
+      "after": {
+        "round": 3,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 76,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 92,
+            "max_mp": 30,
+            "mp": 18,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 54,
+            "max_mp": 30,
+            "mp": 26,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 340,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "rest",
+          "target": 0,
+          "damage": 0
+        },
+        "outcome": null
+      }
+    },
+    {
+      "before": {
+        "round": 4,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 76,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 92,
+            "max_mp": 30,
+            "mp": 18,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 54,
+            "max_mp": 30,
+            "mp": 26,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 340,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "strike",
+          "target": 1,
+          "damage": 28
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "attack",
+          "target": null
+        },
+        "1": {
+          "action": "magic",
+          "target": null
+        },
+        "2": {
+          "action": "attack",
+          "target": null
+        }
+      },
+      "messages": [
+        "戦士の攻撃！ ボスに12ダメージ。",
+        "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+        "僧侶の攻撃！ ボスに6ダメージ。",
+        "紅翼竜の爪撃！ 魔法使いに28ダメージ！"
+      ],
+      "events": [
+        {
+          "kind": "attack",
+          "actor": 0,
+          "text": "戦士の攻撃！ ボスに12ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 12,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 4,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 92,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 328,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 1,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "magic",
+          "actor": 1,
+          "text": "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 24,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 4,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 92,
+                "max_mp": 30,
+                "mp": 14,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 304,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 1,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 2,
+          "text": "僧侶の攻撃！ ボスに6ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 6,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 4,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 92,
+                "max_mp": 30,
+                "mp": 14,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 298,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 1,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "enemy_attack",
+          "actor": "boss",
+          "text": "紅翼竜の爪撃！ 魔法使いに28ダメージ！",
+          "impacts": [
+            {
+              "target": 1,
+              "amount": 28,
+              "healing": false
+            }
+          ],
+          "action": "strike",
+          "state": {
+            "round": 4,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 64,
+                "max_mp": 30,
+                "mp": 14,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 298,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 1,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        }
+      ],
+      "after": {
+        "round": 4,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 76,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 64,
+            "max_mp": 30,
+            "mp": 14,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 54,
+            "max_mp": 30,
+            "mp": 26,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 298,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "strike",
+          "target": 1,
+          "damage": 28
+        },
+        "outcome": null
+      }
+    },
+    {
+      "before": {
+        "round": 5,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 76,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 64,
+            "max_mp": 30,
+            "mp": 14,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 54,
+            "max_mp": 30,
+            "mp": 26,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 298,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "sweep",
+          "target": 0,
+          "damage": 18
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "attack",
+          "target": null
+        },
+        "1": {
+          "action": "magic",
+          "target": null
+        },
+        "2": {
+          "action": "attack",
+          "target": null
+        }
+      },
+      "messages": [
+        "戦士の攻撃！ ボスに12ダメージ。",
+        "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+        "僧侶の攻撃！ ボスに6ダメージ。",
+        "紅翼竜の烈風！ 戦士に18ダメージ！ 魔法使いに18ダメージ！ 僧侶に18ダメージ！"
+      ],
+      "events": [
+        {
+          "kind": "attack",
+          "actor": 0,
+          "text": "戦士の攻撃！ ボスに12ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 12,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 5,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 64,
+                "max_mp": 30,
+                "mp": 14,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 286,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "sweep",
+              "target": 0,
+              "damage": 18
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "magic",
+          "actor": 1,
+          "text": "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 24,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 5,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 64,
+                "max_mp": 30,
+                "mp": 10,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 262,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "sweep",
+              "target": 0,
+              "damage": 18
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 2,
+          "text": "僧侶の攻撃！ ボスに6ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 6,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 5,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 64,
+                "max_mp": 30,
+                "mp": 10,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 256,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "sweep",
+              "target": 0,
+              "damage": 18
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "enemy_attack",
+          "actor": "boss",
+          "text": "紅翼竜の烈風！ 戦士に18ダメージ！ 魔法使いに18ダメージ！ 僧侶に18ダメージ！",
+          "impacts": [
+            {
+              "target": 0,
+              "amount": 18,
+              "healing": false
+            },
+            {
+              "target": 1,
+              "amount": 18,
+              "healing": false
+            },
+            {
+              "target": 2,
+              "amount": 18,
+              "healing": false
+            }
+          ],
+          "action": "sweep",
+          "state": {
+            "round": 5,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 46,
+                "max_mp": 30,
+                "mp": 10,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 36,
+                "max_mp": 30,
+                "mp": 26,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 256,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "sweep",
+              "target": 0,
+              "damage": 18
+            },
+            "outcome": null
+          }
+        }
+      ],
+      "after": {
+        "round": 5,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 58,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 46,
+            "max_mp": 30,
+            "mp": 10,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 36,
+            "max_mp": 30,
+            "mp": 26,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 256,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "sweep",
+          "target": 0,
+          "damage": 18
+        },
+        "outcome": null
+      }
+    },
+    {
+      "before": {
+        "round": 6,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 58,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 46,
+            "max_mp": 30,
+            "mp": 10,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 36,
+            "max_mp": 30,
+            "mp": 26,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 256,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "strike",
+          "target": 2,
+          "damage": 28
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "attack",
+          "target": null
+        },
+        "1": {
+          "action": "magic",
+          "target": null
+        },
+        "2": {
+          "action": "heal",
+          "target": 1
+        }
+      },
+      "messages": [
+        "僧侶の回復魔法！ 魔法使いのHPが32回復。",
+        "戦士の攻撃！ ボスに12ダメージ。",
+        "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+        "紅翼竜の爪撃！ 僧侶に28ダメージ！"
+      ],
+      "events": [
+        {
+          "kind": "heal",
+          "actor": 2,
+          "text": "僧侶の回復魔法！ 魔法使いのHPが32回復。",
+          "impacts": [
+            {
+              "target": 1,
+              "amount": 32,
+              "healing": true
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 6,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 10,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 36,
+                "max_mp": 30,
+                "mp": 22,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 256,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 2,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 0,
+          "text": "戦士の攻撃！ ボスに12ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 12,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 6,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 10,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 36,
+                "max_mp": 30,
+                "mp": 22,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 244,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 2,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "magic",
+          "actor": 1,
+          "text": "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 24,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 6,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 6,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 36,
+                "max_mp": 30,
+                "mp": 22,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 220,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 2,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "enemy_attack",
+          "actor": "boss",
+          "text": "紅翼竜の爪撃！ 僧侶に28ダメージ！",
+          "impacts": [
+            {
+              "target": 2,
+              "amount": 28,
+              "healing": false
+            }
+          ],
+          "action": "strike",
+          "state": {
+            "round": 6,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 6,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 8,
+                "max_mp": 30,
+                "mp": 22,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 220,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 2,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        }
+      ],
+      "after": {
+        "round": 6,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 58,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 78,
+            "max_mp": 30,
+            "mp": 6,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 8,
+            "max_mp": 30,
+            "mp": 22,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 220,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "strike",
+          "target": 2,
+          "damage": 28
+        },
+        "outcome": null
+      }
+    },
+    {
+      "before": {
+        "round": 7,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 58,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 78,
+            "max_mp": 30,
+            "mp": 6,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 8,
+            "max_mp": 30,
+            "mp": 22,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 220,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "rest",
+          "target": 0,
+          "damage": 0
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "attack",
+          "target": null
+        },
+        "1": {
+          "action": "magic",
+          "target": null
+        },
+        "2": {
+          "action": "heal",
+          "target": 2
+        }
+      },
+      "messages": [
+        "僧侶の回復魔法！ 僧侶のHPが32回復。",
+        "戦士の攻撃！ ボスに12ダメージ。",
+        "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+        "紅翼竜は体勢を整えている。反撃のチャンス！"
+      ],
+      "events": [
+        {
+          "kind": "heal",
+          "actor": 2,
+          "text": "僧侶の回復魔法！ 僧侶のHPが32回復。",
+          "impacts": [
+            {
+              "target": 2,
+              "amount": 32,
+              "healing": true
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 7,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 6,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 220,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "rest",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 0,
+          "text": "戦士の攻撃！ ボスに12ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 12,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 7,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 6,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 208,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "rest",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "magic",
+          "actor": 1,
+          "text": "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 24,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 7,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 2,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 184,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "rest",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "rest",
+          "actor": "boss",
+          "text": "紅翼竜は体勢を整えている。反撃のチャンス！",
+          "impacts": [],
+          "action": null,
+          "state": {
+            "round": 7,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 2,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 184,
+            "items": {
+              "revive": 1,
+              "ether": 1
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "rest",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        }
+      ],
+      "after": {
+        "round": 7,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 58,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 78,
+            "max_mp": 30,
+            "mp": 2,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 40,
+            "max_mp": 30,
+            "mp": 18,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 184,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "rest",
+          "target": 0,
+          "damage": 0
+        },
+        "outcome": null
+      }
+    },
+    {
+      "before": {
+        "round": 8,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 58,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 78,
+            "max_mp": 30,
+            "mp": 2,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 40,
+            "max_mp": 30,
+            "mp": 18,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 184,
+        "items": {
+          "revive": 1,
+          "ether": 1
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "rest",
+          "target": 0,
+          "damage": 0
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "ether",
+          "target": 1
+        },
+        "1": {
+          "action": "attack",
+          "target": null
+        },
+        "2": {
+          "action": "attack",
+          "target": null
+        }
+      },
+      "messages": [
+        "戦士はMP回復薬を使った！ 魔法使いのMPが15回復。",
+        "魔法使いの攻撃！ ボスに9ダメージ。",
+        "僧侶の攻撃！ ボスに6ダメージ。",
+        "紅翼竜は体勢を整えている。反撃のチャンス！"
+      ],
+      "events": [
+        {
+          "kind": "ether",
+          "actor": 0,
+          "text": "戦士はMP回復薬を使った！ 魔法使いのMPが15回復。",
+          "impacts": [
+            {
+              "target": 1,
+              "amount": 15,
+              "healing": true,
+              "resource": "mp"
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 8,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 17,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 184,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "rest",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 1,
+          "text": "魔法使いの攻撃！ ボスに9ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 9,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 8,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 17,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 175,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "rest",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 2,
+          "text": "僧侶の攻撃！ ボスに6ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 6,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 8,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 17,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 169,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "rest",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "rest",
+          "actor": "boss",
+          "text": "紅翼竜は体勢を整えている。反撃のチャンス！",
+          "impacts": [],
+          "action": null,
+          "state": {
+            "round": 8,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 17,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 169,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "rest",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        }
+      ],
+      "after": {
+        "round": 8,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 58,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 78,
+            "max_mp": 30,
+            "mp": 17,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 40,
+            "max_mp": 30,
+            "mp": 18,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 169,
+        "items": {
+          "revive": 1,
+          "ether": 0
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "rest",
+          "target": 0,
+          "damage": 0
+        },
+        "outcome": null
+      }
+    },
+    {
+      "before": {
+        "round": 9,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 58,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 78,
+            "max_mp": 30,
+            "mp": 17,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 40,
+            "max_mp": 30,
+            "mp": 18,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 169,
+        "items": {
+          "revive": 1,
+          "ether": 0
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "strike",
+          "target": 0,
+          "damage": 28
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "attack",
+          "target": null
+        },
+        "1": {
+          "action": "magic",
+          "target": null
+        },
+        "2": {
+          "action": "attack",
+          "target": null
+        }
+      },
+      "messages": [
+        "戦士の攻撃！ ボスに12ダメージ。",
+        "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+        "僧侶の攻撃！ ボスに6ダメージ。",
+        "紅翼竜の爪撃！ 戦士に28ダメージ！"
+      ],
+      "events": [
+        {
+          "kind": "attack",
+          "actor": 0,
+          "text": "戦士の攻撃！ ボスに12ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 12,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 9,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 17,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 157,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 0,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "magic",
+          "actor": 1,
+          "text": "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 24,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 9,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 13,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 133,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 0,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 2,
+          "text": "僧侶の攻撃！ ボスに6ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 6,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 9,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 58,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 13,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 127,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 0,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "enemy_attack",
+          "actor": "boss",
+          "text": "紅翼竜の爪撃！ 戦士に28ダメージ！",
+          "impacts": [
+            {
+              "target": 0,
+              "amount": 28,
+              "healing": false
+            }
+          ],
+          "action": "strike",
+          "state": {
+            "round": 9,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 30,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 13,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 18,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 127,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "strike",
+              "target": 0,
+              "damage": 28
+            },
+            "outcome": null
+          }
+        }
+      ],
+      "after": {
+        "round": 9,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 30,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 78,
+            "max_mp": 30,
+            "mp": 13,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 40,
+            "max_mp": 30,
+            "mp": 18,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 127,
+        "items": {
+          "revive": 1,
+          "ether": 0
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "strike",
+          "target": 0,
+          "damage": 28
+        },
+        "outcome": null
+      }
+    },
+    {
+      "before": {
+        "round": 10,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 30,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 78,
+            "max_mp": 30,
+            "mp": 13,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 40,
+            "max_mp": 30,
+            "mp": 18,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 127,
+        "items": {
+          "revive": 1,
+          "ether": 0
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "sweep",
+          "target": 0,
+          "damage": 18
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "attack",
+          "target": null
+        },
+        "1": {
+          "action": "magic",
+          "target": null
+        },
+        "2": {
+          "action": "heal",
+          "target": 0
+        }
+      },
+      "messages": [
+        "僧侶の回復魔法！ 戦士のHPが32回復。",
+        "戦士の攻撃！ ボスに12ダメージ。",
+        "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+        "紅翼竜の烈風！ 戦士に18ダメージ！ 魔法使いに18ダメージ！ 僧侶に18ダメージ！"
+      ],
+      "events": [
+        {
+          "kind": "heal",
+          "actor": 2,
+          "text": "僧侶の回復魔法！ 戦士のHPが32回復。",
+          "impacts": [
+            {
+              "target": 0,
+              "amount": 32,
+              "healing": true
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 10,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 62,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 13,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 14,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 127,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "sweep",
+              "target": 0,
+              "damage": 18
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 0,
+          "text": "戦士の攻撃！ ボスに12ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 12,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 10,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 62,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 13,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 14,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 115,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "sweep",
+              "target": 0,
+              "damage": 18
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "magic",
+          "actor": 1,
+          "text": "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 24,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 10,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 62,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 78,
+                "max_mp": 30,
+                "mp": 9,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 40,
+                "max_mp": 30,
+                "mp": 14,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 91,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "sweep",
+              "target": 0,
+              "damage": 18
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "enemy_attack",
+          "actor": "boss",
+          "text": "紅翼竜の烈風！ 戦士に18ダメージ！ 魔法使いに18ダメージ！ 僧侶に18ダメージ！",
+          "impacts": [
+            {
+              "target": 0,
+              "amount": 18,
+              "healing": false
+            },
+            {
+              "target": 1,
+              "amount": 18,
+              "healing": false
+            },
+            {
+              "target": 2,
+              "amount": 18,
+              "healing": false
+            }
+          ],
+          "action": "sweep",
+          "state": {
+            "round": 10,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 44,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 60,
+                "max_mp": 30,
+                "mp": 9,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 22,
+                "max_mp": 30,
+                "mp": 14,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 91,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "sweep",
+              "target": 0,
+              "damage": 18
+            },
+            "outcome": null
+          }
+        }
+      ],
+      "after": {
+        "round": 10,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 44,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 60,
+            "max_mp": 30,
+            "mp": 9,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 22,
+            "max_mp": 30,
+            "mp": 14,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 91,
+        "items": {
+          "revive": 1,
+          "ether": 0
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "sweep",
+          "target": 0,
+          "damage": 18
+        },
+        "outcome": null
+      }
+    },
+    {
+      "before": {
+        "round": 11,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 44,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 60,
+            "max_mp": 30,
+            "mp": 9,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 22,
+            "max_mp": 30,
+            "mp": 14,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 91,
+        "items": {
+          "revive": 1,
+          "ether": 0
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "charge",
+          "target": 0,
+          "damage": 0
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "attack",
+          "target": null
+        },
+        "1": {
+          "action": "magic",
+          "target": null
+        },
+        "2": {
+          "action": "heal",
+          "target": 2
+        }
+      },
+      "messages": [
+        "僧侶の回復魔法！ 僧侶のHPが32回復。",
+        "戦士の攻撃！ ボスに12ダメージ。",
+        "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+        "紅翼竜が力をためている……！"
+      ],
+      "events": [
+        {
+          "kind": "heal",
+          "actor": 2,
+          "text": "僧侶の回復魔法！ 僧侶のHPが32回復。",
+          "impacts": [
+            {
+              "target": 2,
+              "amount": 32,
+              "healing": true
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 11,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 44,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 60,
+                "max_mp": 30,
+                "mp": 9,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 10,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 91,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "charge",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 0,
+          "text": "戦士の攻撃！ ボスに12ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 12,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 11,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 44,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 60,
+                "max_mp": 30,
+                "mp": 9,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 10,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 79,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "charge",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "magic",
+          "actor": 1,
+          "text": "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 24,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 11,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 44,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 60,
+                "max_mp": 30,
+                "mp": 5,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 10,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 55,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "charge",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "charge",
+          "actor": "boss",
+          "text": "紅翼竜が力をためている……！",
+          "impacts": [],
+          "action": "charge",
+          "state": {
+            "round": 11,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 44,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 60,
+                "max_mp": 30,
+                "mp": 5,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 10,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 55,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": true,
+            "intent": {
+              "kind": "charge",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        }
+      ],
+      "after": {
+        "round": 11,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 44,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 60,
+            "max_mp": 30,
+            "mp": 5,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 54,
+            "max_mp": 30,
+            "mp": 10,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 55,
+        "items": {
+          "revive": 1,
+          "ether": 0
+        },
+        "boss_charging": true,
+        "intent": {
+          "kind": "charge",
+          "target": 0,
+          "damage": 0
+        },
+        "outcome": null
+      }
+    },
+    {
+      "before": {
+        "round": 12,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 44,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 60,
+            "max_mp": 30,
+            "mp": 5,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 54,
+            "max_mp": 30,
+            "mp": 10,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 55,
+        "items": {
+          "revive": 1,
+          "ether": 0
+        },
+        "boss_charging": true,
+        "intent": {
+          "kind": "heavy",
+          "target": 1,
+          "damage": 56
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "attack",
+          "target": null
+        },
+        "1": {
+          "action": "magic",
+          "target": null
+        },
+        "2": {
+          "action": "heal",
+          "target": 0
+        }
+      },
+      "messages": [
+        "僧侶の回復魔法！ 戦士のHPが32回復。",
+        "戦士の攻撃！ ボスに12ダメージ。",
+        "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+        "紅翼竜の灼熱ブレス！ 魔法使いに56ダメージ！"
+      ],
+      "events": [
+        {
+          "kind": "heal",
+          "actor": 2,
+          "text": "僧侶の回復魔法！ 戦士のHPが32回復。",
+          "impacts": [
+            {
+              "target": 0,
+              "amount": 32,
+              "healing": true
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 12,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 60,
+                "max_mp": 30,
+                "mp": 5,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 6,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 55,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": true,
+            "intent": {
+              "kind": "heavy",
+              "target": 1,
+              "damage": 56
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 0,
+          "text": "戦士の攻撃！ ボスに12ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 12,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 12,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 60,
+                "max_mp": 30,
+                "mp": 5,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 6,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 43,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": true,
+            "intent": {
+              "kind": "heavy",
+              "target": 1,
+              "damage": 56
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "magic",
+          "actor": 1,
+          "text": "魔法使いの魔法攻撃！ ボスに24ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 24,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 12,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 60,
+                "max_mp": 30,
+                "mp": 1,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 6,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 19,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": true,
+            "intent": {
+              "kind": "heavy",
+              "target": 1,
+              "damage": 56
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "enemy_attack",
+          "actor": "boss",
+          "text": "紅翼竜の灼熱ブレス！ 魔法使いに56ダメージ！",
+          "impacts": [
+            {
+              "target": 1,
+              "amount": 56,
+              "healing": false
+            }
+          ],
+          "action": "heavy",
+          "state": {
+            "round": 12,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 4,
+                "max_mp": 30,
+                "mp": 1,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 6,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 19,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "heavy",
+              "target": 1,
+              "damage": 56
+            },
+            "outcome": null
+          }
+        }
+      ],
+      "after": {
+        "round": 12,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 76,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 4,
+            "max_mp": 30,
+            "mp": 1,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 54,
+            "max_mp": 30,
+            "mp": 6,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 19,
+        "items": {
+          "revive": 1,
+          "ether": 0
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "heavy",
+          "target": 1,
+          "damage": 56
+        },
+        "outcome": null
+      }
+    },
+    {
+      "before": {
+        "round": 13,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 76,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 4,
+            "max_mp": 30,
+            "mp": 1,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 54,
+            "max_mp": 30,
+            "mp": 6,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 19,
+        "items": {
+          "revive": 1,
+          "ether": 0
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "charge",
+          "target": 0,
+          "damage": 0
+        },
+        "outcome": null
+      },
+      "plans": {
+        "0": {
+          "action": "attack",
+          "target": null
+        },
+        "1": {
+          "action": "attack",
+          "target": null
+        },
+        "2": {
+          "action": "heal",
+          "target": 1
+        }
+      },
+      "messages": [
+        "僧侶の回復魔法！ 魔法使いのHPが32回復。",
+        "戦士の攻撃！ ボスに12ダメージ。",
+        "魔法使いの攻撃！ ボスに9ダメージ。",
+        "紅翼竜を倒した！"
+      ],
+      "events": [
+        {
+          "kind": "heal",
+          "actor": 2,
+          "text": "僧侶の回復魔法！ 魔法使いのHPが32回復。",
+          "impacts": [
+            {
+              "target": 1,
+              "amount": 32,
+              "healing": true
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 13,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 36,
+                "max_mp": 30,
+                "mp": 1,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 2,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 19,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "charge",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 0,
+          "text": "戦士の攻撃！ ボスに12ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 12,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 13,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 36,
+                "max_mp": 30,
+                "mp": 1,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 2,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 7,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "charge",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "attack",
+          "actor": 1,
+          "text": "魔法使いの攻撃！ ボスに9ダメージ。",
+          "impacts": [
+            {
+              "target": "boss",
+              "amount": 9,
+              "healing": false
+            }
+          ],
+          "action": null,
+          "state": {
+            "round": 13,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 36,
+                "max_mp": 30,
+                "mp": 1,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 2,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 0,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "charge",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": null
+          }
+        },
+        {
+          "kind": "result",
+          "actor": null,
+          "text": "紅翼竜を倒した！",
+          "impacts": [],
+          "action": null,
+          "state": {
+            "round": 13,
+            "heroes": [
+              {
+                "name": "戦士",
+                "role": "戦士",
+                "max_hp": 90,
+                "hp": 76,
+                "max_mp": 0,
+                "mp": 0,
+                "attack": 12
+              },
+              {
+                "name": "魔法使い",
+                "role": "魔法使い",
+                "max_hp": 110,
+                "hp": 36,
+                "max_mp": 30,
+                "mp": 1,
+                "attack": 9
+              },
+              {
+                "name": "僧侶",
+                "role": "僧侶",
+                "max_hp": 72,
+                "hp": 54,
+                "max_mp": 30,
+                "mp": 2,
+                "attack": 6
+              }
+            ],
+            "boss_hp": 0,
+            "items": {
+              "revive": 1,
+              "ether": 0
+            },
+            "boss_charging": false,
+            "intent": {
+              "kind": "charge",
+              "target": 0,
+              "damage": 0
+            },
+            "outcome": "victory"
+          }
+        }
+      ],
+      "after": {
+        "round": 13,
+        "heroes": [
+          {
+            "name": "戦士",
+            "role": "戦士",
+            "max_hp": 90,
+            "hp": 76,
+            "max_mp": 0,
+            "mp": 0,
+            "attack": 12
+          },
+          {
+            "name": "魔法使い",
+            "role": "魔法使い",
+            "max_hp": 110,
+            "hp": 36,
+            "max_mp": 30,
+            "mp": 1,
+            "attack": 9
+          },
+          {
+            "name": "僧侶",
+            "role": "僧侶",
+            "max_hp": 72,
+            "hp": 54,
+            "max_mp": 30,
+            "mp": 2,
+            "attack": 6
+          }
+        ],
+        "boss_hp": 0,
+        "items": {
+          "revive": 1,
+          "ether": 0
+        },
+        "boss_charging": false,
+        "intent": {
+          "kind": "charge",
+          "target": 0,
+          "damage": 0
+        },
+        "outcome": "victory"
+      }
+    }
+  ],
+  "current": {
+    "round": 13,
+    "heroes": [
+      {
+        "name": "戦士",
+        "role": "戦士",
+        "max_hp": 90,
+        "hp": 76,
+        "max_mp": 0,
+        "mp": 0,
+        "attack": 12
+      },
+      {
+        "name": "魔法使い",
+        "role": "魔法使い",
+        "max_hp": 110,
+        "hp": 36,
+        "max_mp": 30,
+        "mp": 1,
+        "attack": 9
+      },
+      {
+        "name": "僧侶",
+        "role": "僧侶",
+        "max_hp": 72,
+        "hp": 54,
+        "max_mp": 30,
+        "mp": 2,
+        "attack": 6
+      }
+    ],
+    "boss_hp": 0,
+    "items": {
+      "revive": 1,
+      "ether": 0
+    },
+    "boss_charging": false,
+    "intent": {
+      "kind": "charge",
+      "target": 0,
+      "damage": 0
+    },
+    "outcome": "victory"
+  },
+  "metrics": {
+    "mean_hp_gap": 0.22684930159354713,
+    "terminal_survivor_hp_ratio": 0.6102941176470589,
+    "close_finish": false,
+    "hp_trajectory": [
+      {
+        "round": 1,
+        "party_hp_ratio": 1.0,
+        "boss_hp_ratio": 1.0,
+        "gap": 0.0
+      },
+      {
+        "round": 1,
+        "party_hp_ratio": 0.8970588235294118,
+        "boss_hp_ratio": 0.908695652173913,
+        "gap": 0.011636828644501218
+      },
+      {
+        "round": 2,
+        "party_hp_ratio": 0.6985294117647058,
+        "boss_hp_ratio": 0.8173913043478261,
+        "gap": 0.1188618925831203
+      },
+      {
+        "round": 3,
+        "party_hp_ratio": 0.8161764705882353,
+        "boss_hp_ratio": 0.7391304347826086,
+        "gap": 0.07704603580562663
+      },
+      {
+        "round": 4,
+        "party_hp_ratio": 0.7132352941176471,
+        "boss_hp_ratio": 0.6478260869565218,
+        "gap": 0.0654092071611253
+      },
+      {
+        "round": 5,
+        "party_hp_ratio": 0.5147058823529411,
+        "boss_hp_ratio": 0.5565217391304348,
+        "gap": 0.041815856777493665
+      },
+      {
+        "round": 6,
+        "party_hp_ratio": 0.5294117647058824,
+        "boss_hp_ratio": 0.4782608695652174,
+        "gap": 0.051150895140664954
+      },
+      {
+        "round": 7,
+        "party_hp_ratio": 0.6470588235294118,
+        "boss_hp_ratio": 0.4,
+        "gap": 0.24705882352941178
+      },
+      {
+        "round": 8,
+        "party_hp_ratio": 0.6470588235294118,
+        "boss_hp_ratio": 0.3673913043478261,
+        "gap": 0.2796675191815857
+      },
+      {
+        "round": 9,
+        "party_hp_ratio": 0.5441176470588235,
+        "boss_hp_ratio": 0.27608695652173915,
+        "gap": 0.26803069053708434
+      },
+      {
+        "round": 10,
+        "party_hp_ratio": 0.4632352941176471,
+        "boss_hp_ratio": 0.19782608695652174,
+        "gap": 0.26540920716112537
+      },
+      {
+        "round": 11,
+        "party_hp_ratio": 0.5808823529411765,
+        "boss_hp_ratio": 0.11956521739130435,
+        "gap": 0.4613171355498722
+      },
+      {
+        "round": 12,
+        "party_hp_ratio": 0.49264705882352944,
+        "boss_hp_ratio": 0.041304347826086954,
+        "gap": 0.4513427109974425
+      },
+      {
+        "round": 13,
+        "party_hp_ratio": 0.6102941176470589,
+        "boss_hp_ratio": 0.0,
+        "gap": 0.6102941176470589
+      }
+    ]
+  },
+  "boss_rewards": [
+    {
+      "total": -0.0022909207161125305,
+      "trajectory": -0.00029092071611253045,
+      "terminal": 0.0,
+      "timeout": 0.0,
+      "step": -0.002
+    },
+    {
+      "total": -0.0049715473145780075,
+      "trajectory": -0.0029715473145780075,
+      "terminal": 0.0,
+      "timeout": 0.0,
+      "step": -0.002
+    },
+    {
+      "total": -0.003926150895140666,
+      "trajectory": -0.0019261508951406658,
+      "terminal": 0.0,
+      "timeout": 0.0,
+      "step": -0.002
+    },
+    {
+      "total": -0.0036352301790281327,
+      "trajectory": -0.0016352301790281327,
+      "terminal": 0.0,
+      "timeout": 0.0,
+      "step": -0.002
+    },
+    {
+      "total": -0.0030453964194373418,
+      "trajectory": -0.0010453964194373417,
+      "terminal": 0.0,
+      "timeout": 0.0,
+      "step": -0.002
+    },
+    {
+      "total": -0.003278772378516624,
+      "trajectory": -0.001278772378516624,
+      "terminal": 0.0,
+      "timeout": 0.0,
+      "step": -0.002
+    },
+    {
+      "total": -0.008176470588235295,
+      "trajectory": -0.0061764705882352946,
+      "terminal": 0.0,
+      "timeout": 0.0,
+      "step": -0.002
+    },
+    {
+      "total": -0.008991687979539642,
+      "trajectory": -0.006991687979539643,
+      "terminal": 0.0,
+      "timeout": 0.0,
+      "step": -0.002
+    },
+    {
+      "total": -0.008700767263427108,
+      "trajectory": -0.006700767263427108,
+      "terminal": 0.0,
+      "timeout": 0.0,
+      "step": -0.002
+    },
+    {
+      "total": -0.008635230179028133,
+      "trajectory": -0.006635230179028134,
+      "terminal": 0.0,
+      "timeout": 0.0,
+      "step": -0.002
+    },
+    {
+      "total": -0.013532928388746805,
+      "trajectory": -0.011532928388746805,
+      "terminal": 0.0,
+      "timeout": 0.0,
+      "step": -0.002
+    },
+    {
+      "total": -0.013283567774936063,
+      "trajectory": -0.011283567774936063,
+      "terminal": 0.0,
+      "timeout": 0.0,
+      "step": -0.002
+    },
+    {
+      "total": -1.2378455882352941,
+      "trajectory": -0.015257352941176472,
+      "terminal": -1.2205882352941178,
+      "timeout": 0.0,
+      "step": -0.002
+    }
+  ]
+}

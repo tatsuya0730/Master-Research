@@ -1,5 +1,6 @@
 import unittest
 from battle import Battle, Intent, BOSS_HP, BOSS_DAMAGE
+from battle_config import GUARD_DIVISOR
 
 
 class BattleTests(unittest.TestCase):
@@ -8,12 +9,63 @@ class BattleTests(unittest.TestCase):
             if hero.hp and i not in battle.plans:
                 self.assertIsNone(battle.plan(i, 'attack'))
 
+    def test_fixed_cycle_preserves_original_rng_and_actions(self):
+        import random
+        b = Battle(seed=42)
+        rng = random.Random(42)
+        cycle = ['strike', 'sweep', 'charge', 'heavy', 'rest', 'strike', 'sweep']
+        for round_number in range(1, 22):
+            b.round = round_number
+            kind = cycle[(round_number - 1) % 7]
+            b.boss_charging = kind == 'heavy'
+            intent = b.intent if round_number == 1 else b.choose_intent()
+            self.assertEqual(intent, Intent(kind, rng.choice([0, 1, 2]), BOSS_DAMAGE[kind]))
+
+    def test_policy_injection_is_detached_and_damage_stays_in_rules(self):
+        class RestAI:
+            def metadata(self):
+                return dict(name='test_rest', version=1, parameters={})
+
+            def choose(self, state, rng):
+                state['heroes'][0]['hp'] = 0
+                state['items']['ether'] = 99
+                return 'rest', 0
+
+        b = Battle(dragon_ai=RestAI())
+        self.assertEqual(b.intent, Intent('rest', 0, 0))
+        self.assertEqual(b.heroes[0].hp, 90)
+        self.assertEqual(b.items['ether'], 1)
+        self.assertEqual(b.experiment['ai']['name'], 'test_rest')
+        self.complete(b)
+        b.resolve()
+        self.assertEqual(b.initial_snapshot['boss_hp'], BOSS_HP)
+        self.assertEqual(b.initial_snapshot['round'], 1)
+        self.assertEqual(b.initial_snapshot['intent']['kind'], 'rest')
+        self.assertEqual(b.experiment['settings']['boss_damage'], BOSS_DAMAGE)
+
     def test_intent_is_committed(self):
         b = Battle()
         intent = b.intent
         b.plan(0, 'taunt')
         b.plan(1, 'magic')
         self.assertEqual(b.intent, intent)
+
+    def test_guard_quarters_breath_and_can_prevent_a_knockout(self):
+        b = Battle()
+        b.heroes[2].hp = 20
+        b.intent = Intent('heavy', 2, 56)
+        for actor in range(3):
+            b.plan(actor, 'guard')
+        b.resolve()
+        self.assertEqual(b.heroes[2].hp, 6)
+        self.assertTrue(b.boss_recovering)
+        self.assertEqual(b.intent.kind, 'rest')
+        hp = [h.hp for h in b.heroes]
+        for actor in range(3):
+            b.plan(actor, 'guard')
+        b.resolve()
+        self.assertEqual([h.hp for h in b.heroes], hp)
+        self.assertFalse(b.boss_recovering)
 
     def test_taunt_redirects_only_this_rounds_single_target_attack(self):
         b = Battle()
@@ -36,7 +88,7 @@ class BattleTests(unittest.TestCase):
         b.plan(1, 'guard')
         b.plan(2, 'attack')
         b.resolve()
-        self.assertEqual([h.hp for h in b.heroes], [76, 103, 58])
+        self.assertEqual([h.hp for h in b.heroes], [76, 107, 58])
 
     def test_magic_costs_mp_at_execution_and_is_rejected_without_mp(self):
         b = Battle()
@@ -171,7 +223,7 @@ class BattleTests(unittest.TestCase):
             b.plan(i, 'guard')
         self.assertTrue(b.boss_charging)
         b.resolve()
-        self.assertEqual(b.heroes[target].hp, hp[target]-BOSS_DAMAGE['heavy']//2)
+        self.assertEqual(b.heroes[target].hp, hp[target]-BOSS_DAMAGE['heavy']//GUARD_DIVISOR)
         self.assertFalse(b.boss_charging)
         self.assertEqual(b.events[-1]['action'], 'heavy')
         self.assertFalse(b.events[-1]['state']['boss_charging'])

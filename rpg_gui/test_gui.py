@@ -15,10 +15,90 @@ class AnimationTests(unittest.TestCase):
         for i in range(3):
             self.app.battle.plan(i, 'attack')
 
+    def test_log_records_actual_policy_settings_and_initial_state(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from dragon_ai import FixedCycleAI
+
+        class RestAI(FixedCycleAI):
+            def choose(self, state, rng):
+                return 'rest', 0
+
+            def metadata(self):
+                return dict(name='test_rest', version=1, parameters={})
+
+        self.app.dragon_ai_factory = RestAI
+        with patch.object(self.app, 'autosave'), patch('main.messagebox.askyesno', return_value=True):
+            self.app.new_battle()
+        first_ai = self.app.battle.dragon_ai
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'battle.json'
+            self.app.write_log(path)
+            data = json.loads(path.read_text(encoding='utf-8'))
+        self.assertEqual(data['schema_version'], 7)
+        self.assertEqual(data['controller'], 'test_rest')
+        self.assertEqual(data['ai']['name'], 'test_rest')
+        self.assertEqual(data['settings']['boss_hp'], BOSS_HP)
+        self.assertEqual(data['initial']['intent']['kind'], 'rest')
+        self.assertEqual(data['seed'], 42)
+        with patch.object(self.app, 'autosave'), patch('main.messagebox.askyesno', return_value=True):
+            self.app.new_battle()
+        self.assertIsNot(first_ai, self.app.battle.dragon_ai)
+
+    def test_gui_uses_shared_custom_settings_on_restart(self):
+        from auto_battle import run_battle
+        settings = dict(boss_name='実験竜', boss_hp=650, magic_damage=31,
+                        mp_costs=dict(magic=8), max_rounds=3)
+        root = tk.Tk()
+        root.withdraw()
+        app = App(root, settings=settings, seed=9)
+        try:
+            automatic = run_battle(settings, seed=9)
+            self.assertEqual(app.battle.initial_snapshot, automatic.initial_snapshot)
+            self.assertEqual(app.battle.experiment, automatic.experiment)
+            self.assertEqual(app.boss_name, '実験竜')
+            self.assertIn('31', app.details['magic'])
+            self.assertIn('8', app.details['magic'])
+            with patch.object(app, 'autosave'), patch('main.messagebox.askyesno', return_value=True):
+                app.new_battle()
+            self.assertEqual(app.battle.initial_snapshot, automatic.initial_snapshot)
+        finally:
+            app.stop_charge_animation()
+            root.destroy()
+
     def cancel_timer(self):
         if self.app.timer:
             self.root.after_cancel(self.app.timer)
             self.app.timer = None
+
+    def test_learned_boss_checkpoint_matches_headless_start_and_stays_frozen(self):
+        import tempfile
+        from pathlib import Path
+        from copy import deepcopy
+        from auto_battle import run_battle
+        from battle_config import resolve_settings
+        from q_learning import QTable
+        from rl_dragon import checkpoint_factory
+
+        settings = resolve_settings()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'boss.json'
+            model = QTable('boss', settings)
+            model.save(path)
+            factory = checkpoint_factory(path, settings)
+            self.app.dragon_ai_factory = factory
+            with patch.object(self.app, 'autosave'), patch('main.messagebox.askyesno', return_value=True):
+                self.app.new_battle()
+            automatic = run_battle(settings, 42, 'rule', factory)
+            self.assertEqual(self.app.battle.initial_snapshot, automatic.initial_snapshot)
+            self.assertEqual(self.app.battle.experiment, automatic.experiment)
+            before = deepcopy(self.app.battle.dragon_ai.model.values)
+            for i in range(3):
+                self.app.battle.plan(i, 'attack')
+            self.app.battle.resolve()
+            self.assertEqual(before, self.app.battle.dragon_ai.model.values)
+            self.assertEqual(QTable.load(path).values, before)
 
     def tearDown(self):
         self.cancel_timer()

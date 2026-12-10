@@ -1,0 +1,49 @@
+{
+  "default_seed": 42,
+  "boss_name": "紅翼竜",
+  "boss_hp": 460,
+  "boss_damage": {
+    "strike": 28,
+    "sweep": 18,
+    "charge": 0,
+    "heavy": 56,
+    "rest": 0
+  },
+  "heroes": [
+    {
+      "name": "戦士",
+      "role": "戦士",
+      "max_hp": 90,
+      "max_mp": 0,
+      "attack": 12
+    },
+    {
+      "name": "魔法使い",
+      "role": "魔法使い",
+      "max_hp": 110,
+      "max_mp": 30,
+      "attack": 9
+    },
+    {
+      "name": "僧侶",
+      "role": "僧侶",
+      "max_hp": 72,
+      "max_mp": 30,
+      "attack": 6
+    }
+  ],
+  "mp_costs": {
+    "magic": 4,
+    "heal": 4
+  },
+  "magic_damage": 24,
+  "heal_amount": 32,
+  "ether_amount": 15,
+  "revive_divisor": 2,
+  "guard_divisor": 4,
+  "initial_items": {
+    "revive": 1,
+    "ether": 1
+  },
+  "max_rounds": 40
+}

@@ -1,0 +1,31 @@
+{
+  "random": {
+    "unique_hp_trajectories_in_100": 100,
+    "boss_actions_in_20_battles": {
+      "strike": 167,
+      "sweep": 87,
+      "rest": 272,
+      "charge": 91,
+      "heavy": 89
+    }
+  },
+  "rule": {
+    "unique_hp_trajectories_in_100": 1,
+    "boss_actions_in_20_battles": {
+      "strike": 60,
+      "sweep": 120,
+      "charge": 100,
+      "heavy": 100
+    }
+  },
+  "q_learning": {
+    "unique_hp_trajectories_in_100": 4,
+    "boss_actions_in_20_battles": {
+      "strike": 84,
+      "sweep": 80,
+      "charge": 87,
+      "heavy": 80,
+      "rest": 43
+    }
+  }
+}

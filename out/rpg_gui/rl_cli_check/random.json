@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "ai": {
+    "name": "fixed_cycle_v5_charge",
+    "version": 1,
+    "parameters": {
+      "cycle": [
+        "strike",
+        "sweep",
+        "charge",
+        "heavy",
+        "rest",
+        "strike",
+        "sweep"
+      ],
+      "target_selection": "uniform_alive"
+    }
+  },
+  "settings": {
+    "default_seed": 42,
+    "boss_name": "紅翼竜",
+    "boss_hp": 460,
+    "boss_damage": {
+      "strike": 28,
+      "sweep": 18,
+      "charge": 0,
+      "heavy": 56,
+      "rest": 0
+    },
+    "heroes": [
+      {
+        "name": "戦士",
+        "role": "戦士",
+        "max_hp": 90,
+        "max_mp": 0,
+        "attack": 12
+      },
+      {
+        "name": "魔法使い",
+        "role": "魔法使い",
+        "max_hp": 110,
+        "max_mp": 30,
+        "attack": 9
+      },
+      {
+        "name": "僧侶",
+        "role": "僧侶",
+        "max_hp": 72,
+        "max_mp": 30,
+        "attack": 6
+      }
+    ],
+    "mp_costs": {
+      "magic": 4,
+      "heal": 4
+    },
+    "magic_damage": 24,
+    "heal_amount": 32,
+    "ether_amount": 15,
+    "revive_divisor": 2,
+    "guard_divisor": 2,
+    "initial_items": {
+      "revive": 1,
+      "ether": 1
+    },
+    "max_rounds": 40
+  },
+  "seed_start": 42,
+  "battles_per_policy": 3,
+  "player_policy_version": 1,
+  "player_model_id": null,
+  "note": "Scripted players do not read enemy intent; these are not human difficulty ratings.",
+  "results": {
+    "random": {
+      "battles": 3,
+      "victories": 0,
+      "defeats": 3,
+      "timeouts": 0,
+      "win_rate": 0.0,
+      "mean_rounds": 22.0,
+      "mean_terminal_knockouts": 3.0,
+      "mean_hp_gap": 0.23578576687592032,
+      "mean_terminal_survivor_hp_ratio": 0.4608695652173913,
+      "close_finish_rate": 0.0,
+      "runs": [
+        {
+          "seed": 42,
+          "outcome": "defeat",
+          "rounds": 22,
+          "boss_hp": 181,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            10,
+            2
+          ],
+          "terminal_knockouts": 3,
+          "mean_hp_gap": 0.1557631946059056,
+          "terminal_survivor_hp_ratio": 0.3934782608695652,
+          "close_finish": false,
+          "hp_trajectory": [
+            {
+              "round": 1,
+              "party_hp_ratio": 1.0,
+              "boss_hp_ratio": 1.0,
+              "gap": 0.0
+            },
+            {
+              "round": 1,
+              "party_hp_ratio": 0.9485294117647058,
+              "boss_hp_ratio": 0.9804347826086957,
+              "gap": 0.03190537084398981
+            },
+            {
+              "round": 2,
+              "party_hp_ratio": 0.8161764705882353,
+              "boss_hp_ratio": 0.9804347826086957,
+              "gap": 0.16425831202046037
+            },
+            {
+              "round": 3,
+              "party_hp_ratio": 0.8161764705882353,
+              "boss_hp_ratio": 0.967391304347826,
+              "gap": 0.15121483375959077
+            },
+            {
+              "round": 4,
+              "party_hp_ratio": 0.6102941176470589,
+              "boss_hp_ratio": 0.9478260869565217,
+              "gap": 0.33753196930946283
+            },
+            {
+              "round": 5,
+              "party_hp_ratio": 0.7279411764705882,
+              "boss_hp_ratio": 0.8695652173913043,
+              "gap": 0.14162404092071612
+            },
+            {
+              "round": 6,
+              "party_hp_ratio": 0.7426470588235294,
+              "boss_hp_ratio": 0.85,
+              "gap": 0.10735294117647054
+            },
+            {
+              "round": 7,
+              "party_hp_ratio": 0.6948529411764706,
+              "boss_hp_ratio": 0.7978260869565217,
+              "gap": 0.10297314578005112
+            },
+            {
+              "round": 8,
+              "party_hp_ratio": 0.6580882352941176,
+              "boss_hp_ratio": 0.7521739130434782,
+              "gap": 0.09408567774936061
+            },
+            {
+              "round": 9,
+              "party_hp_ratio": 0.5257352941176471,
+              "boss_hp_ratio": 0.7326086956521739,
+              "gap": 0.20687340153452682
+            },
+            {
+              "round": 10,
+              "party_hp_ratio": 0.6433823529411765,
+              "boss_hp_ratio": 0.6804347826086956,
+              "gap": 0.03705242966751909
+            },
+            {
+              "round": 11,
+              "party_hp_ratio": 0.5882352941176471,
+              "boss_hp_ratio": 0.6282608695652174,
+              "gap": 0.04002557544757035
+            },
+            {
+              "round": 12,
+              "party_hp_ratio": 0.6213235294117647,
+              "boss_hp_ratio": 0.6282608695652174,
+              "gap": 0.006937340153452709
+            },
+            {
+              "round": 13,
+              "party_hp_ratio": 0.5698529411764706,
+              "boss_hp_ratio": 0.6086956521739131,
+              "gap": 0.03884271099744252
+            },
+            {
+              "round": 14,
+              "party_hp_ratio": 0.4889705882352941,
+              "boss_hp_ratio": 0.5891304347826087,
+              "gap": 0.10015984654731463
+            },
+            {
+              "round": 15,
+              "party_hp_ratio": 0.3860294117647059,
+              "boss_hp_ratio": 0.5565217391304348,
+              "gap": 0.1704923273657289
+            },
+            {
+              "round": 16,
+              "party_hp_ratio": 0.2867647058823529,
+              "boss_hp_ratio": 0.5434782608695652,
+              "gap": 0.25671355498721227
+            },
+            {
+              "round": 17,
+              "party_hp_ratio": 0.2867647058823529,
+              "boss_hp_ratio": 0.4782608695652174,
+              "gap": 0.19149616368286448
+            },
+            {
+              "round": 18,
+              "party_hp_ratio": 0.2977941176470588,
+              "boss_hp_ratio": 0.45869565217391306,
+              "gap": 0.16090153452685424
+            },
+            {
+              "round": 19,
+              "party_hp_ratio": 0.2977941176470588,
+              "boss_hp_ratio": 0.44565217391304346,
+              "gap": 0.14785805626598464
+            },
+            {
+              "round": 20,
+              "party_hp_ratio": 0.1948529411764706,
+              "boss_hp_ratio": 0.4326086956521739,
+              "gap": 0.23775575447570332
+            },
+            {
+              "round": 21,
+              "party_hp_ratio": 0.09926470588235294,
+              "boss_hp_ratio": 0.40652173913043477,
+              "gap": 0.30725703324808185
+            },
+            {
+              "round": 22,
+              "party_hp_ratio": 0.0,
+              "boss_hp_ratio": 0.3934782608695652,
+              "gap": 0.3934782608695652
+            }
+          ]
+        },
+        {
+          "seed": 43,
+          "outcome": "defeat",
+          "rounds": 22,
+          "boss_hp": 175,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            2,
+            2
+          ],
+          "terminal_knockouts": 3,
+          "mean_hp_gap": 0.17497093699139732,
+          "terminal_survivor_hp_ratio": 0.3804347826086957,
+          "close_finish": false,
+          "hp_trajectory": [
+            {
+              "round": 1,
+              "party_hp_ratio": 1.0,
+              "boss_hp_ratio": 1.0,
+              "gap": 0.0
+            },
+            {
+              "round": 1,
+              "party_hp_ratio": 0.8970588235294118,
+              "boss_hp_ratio": 0.9478260869565217,
+              "gap": 0.05076726342710991
+            },
+            {
+              "round": 2,
+              "party_hp_ratio": 0.7316176470588235,
+              "boss_hp_ratio": 0.8956521739130435,
+              "gap": 0.16403452685422004
+            },
+            {
+              "round": 3,
+              "party_hp_ratio": 0.8492647058823529,
+              "boss_hp_ratio": 0.8173913043478261,
+              "gap": 0.03187340153452678
+            },
+            {
+              "round": 4,
+              "party_hp_ratio": 0.6764705882352942,
+              "boss_hp_ratio": 0.7652173913043478,
+              "gap": 0.08874680306905369
+            },
+            {
+              "round": 5,
+              "party_hp_ratio": 0.7941176470588235,
+              "boss_hp_ratio": 0.7652173913043478,
+              "gap": 0.028900255754475634
+            },
+            {
+              "round": 6,
+              "party_hp_ratio": 0.6911764705882353,
+              "boss_hp_ratio": 0.7195652173913043,
+              "gap": 0.02838874680306902
+            },
+            {
+              "round": 7,
+              "party_hp_ratio": 0.6433823529411765,
+              "boss_hp_ratio": 0.7195652173913043,
+              "gap": 0.07618286445012779
+            },
+            {
+              "round": 8,
+              "party_hp_ratio": 0.6286764705882353,
+              "boss_hp_ratio": 0.6934782608695652,
+              "gap": 0.06480179028132993
+            },
+            {
+              "round": 9,
+              "party_hp_ratio": 0.5808823529411765,
+              "boss_hp_ratio": 0.6934782608695652,
+              "gap": 0.1125959079283887
+            },
+            {
+              "round": 10,
+              "party_hp_ratio": 0.6985294117647058,
+              "boss_hp_ratio": 0.6739130434782609,
+              "gap": 0.02461636828644498
+            },
+            {
+              "round": 11,
+              "party_hp_ratio": 0.49264705882352944,
+              "boss_hp_ratio": 0.6152173913043478,
+              "gap": 0.12257033248081839
+            },
+            {
+              "round": 12,
+              "party_hp_ratio": 0.49264705882352944,
+              "boss_hp_ratio": 0.6021739130434782,
+              "gap": 0.10952685421994879
+            },
+            {
+              "round": 13,
+              "party_hp_ratio": 0.3897058823529412,
+              "boss_hp_ratio": 0.55,
+              "gap": 0.16029411764705886
+            },
+            {
+              "round": 14,
+              "party_hp_ratio": 0.23161764705882354,
+              "boss_hp_ratio": 0.48478260869565215,
+              "gap": 0.2531649616368286
+            },
+            {
+              "round": 15,
+              "party_hp_ratio": 0.12867647058823528,
+              "boss_hp_ratio": 0.40652173913043477,
+              "gap": 0.2778452685421995
+            },
+            {
+              "round": 16,
+              "party_hp_ratio": 0.09558823529411764,
+              "boss_hp_ratio": 0.40652173913043477,
+              "gap": 0.3109335038363171
+            },
+            {
+              "round": 17,
+              "party_hp_ratio": 0.09558823529411764,
+              "boss_hp_ratio": 0.40652173913043477,
+              "gap": 0.3109335038363171
+            },
+            {
+              "round": 18,
+              "party_hp_ratio": 0.1323529411764706,
+              "boss_hp_ratio": 0.40652173913043477,
+              "gap": 0.2741687979539642
+            },
+            {
+              "round": 19,
+              "party_hp_ratio": 0.1323529411764706,
+              "boss_hp_ratio": 0.40652173913043477,
+              "gap": 0.2741687979539642
+            },
+            {
+              "round": 20,
+              "party_hp_ratio": 0.08088235294117647,
+              "boss_hp_ratio": 0.40652173913043477,
+              "gap": 0.3256393861892583
+            },
+            {
+              "round": 21,
+              "party_hp_ratio": 0.014705882352941176,
+              "boss_hp_ratio": 0.3934782608695652,
+              "gap": 0.37877237851662404
+            },
+            {
+              "round": 22,
+              "party_hp_ratio": 0.0,
+              "boss_hp_ratio": 0.3804347826086957,
+              "gap": 0.3804347826086957
+            }
+          ]
+        },
+        {
+          "seed": 44,
+          "outcome": "defeat",
+          "rounds": 22,
+          "boss_hp": 280,
+          "hero_hp": [
+            0,
+            0,
+            0
+          ],
+          "hero_mp": [
+            0,
+            14,
+            2
+          ],
+          "terminal_knockouts": 3,
+          "mean_hp_gap": 0.37662316903045806,
+          "terminal_survivor_hp_ratio": 0.6086956521739131,
+          "close_finish": false,
+          "hp_trajectory": [
+            {
+              "round": 1,
+              "party_hp_ratio": 1.0,
+              "boss_hp_ratio": 1.0,
+              "gap": 0.0
+            },
+            {
+              "round": 1,
+              "party_hp_ratio": 0.8970588235294118,
+              "boss_hp_ratio": 1.0,
+              "gap": 0.1029411764705882
+            },
+            {
+              "round": 2,
+              "party_hp_ratio": 0.7316176470588235,
+              "boss_hp_ratio": 1.0,
+              "gap": 0.2683823529411765
+            },
+            {
+              "round": 3,
+              "party_hp_ratio": 0.7316176470588235,
+              "boss_hp_ratio": 0.9608695652173913,
+              "gap": 0.22925191815856782
+            },
+            {
+              "round": 4,
+              "party_hp_ratio": 0.6029411764705882,
+              "boss_hp_ratio": 0.941304347826087,
+              "gap": 0.33836317135549876
+            },
+            {
+              "round": 5,
+              "party_hp_ratio": 0.6029411764705882,
+              "boss_hp_ratio": 0.941304347826087,
+              "gap": 0.33836317135549876
+            },
+            {
+              "round": 6,
+              "party_hp_ratio": 0.7169117647058824,
+              "boss_hp_ratio": 0.941304347826087,
+              "gap": 0.2243925831202046
+            },
+            {
+              "round": 7,
+              "party_hp_ratio": 0.5698529411764706,
+              "boss_hp_ratio": 0.9217391304347826,
+              "gap": 0.35188618925831205
+            },
+            {
+              "round": 8,
+              "party_hp_ratio": 0.5183823529411765,
+              "boss_hp_ratio": 0.8695652173913043,
+              "gap": 0.3511828644501278
+            },
+            {
+              "round": 9,
+              "party_hp_ratio": 0.4375,
+              "boss_hp_ratio": 0.85,
+              "gap": 0.4125
+            },
+            {
+              "round": 10,
+              "party_hp_ratio": 0.4375,
+              "boss_hp_ratio": 0.8369565217391305,
+              "gap": 0.3994565217391305
+            },
+            {
+              "round": 11,
+              "party_hp_ratio": 0.45588235294117646,
+              "boss_hp_ratio": 0.758695652173913,
+              "gap": 0.30281329923273653
+            },
+            {
+              "round": 12,
+              "party_hp_ratio": 0.5367647058823529,
+              "boss_hp_ratio": 0.7391304347826086,
+              "gap": 0.20236572890025573
+            },
+            {
+              "round": 13,
+              "party_hp_ratio": 0.4852941176470588,
+              "boss_hp_ratio": 0.7391304347826086,
+              "gap": 0.2538363171355498
+            },
+            {
+              "round": 14,
+              "party_hp_ratio": 0.3860294117647059,
+              "boss_hp_ratio": 0.7391304347826086,
+              "gap": 0.35310102301790275
+            },
+            {
+              "round": 15,
+              "party_hp_ratio": 0.28308823529411764,
+              "boss_hp_ratio": 0.6869565217391305,
+              "gap": 0.4038682864450128
+            },
+            {
+              "round": 16,
+              "party_hp_ratio": 0.21691176470588236,
+              "boss_hp_ratio": 0.6869565217391305,
+              "gap": 0.4700447570332481
+            },
+            {
+              "round": 17,
+              "party_hp_ratio": 0.21691176470588236,
+              "boss_hp_ratio": 0.6739130434782609,
+              "gap": 0.4570012787723785
+            },
+            {
+              "round": 18,
+              "party_hp_ratio": 0.11397058823529412,
+              "boss_hp_ratio": 0.6739130434782609,
+              "gap": 0.5599424552429667
+            },
+            {
+              "round": 19,
+              "party_hp_ratio": 0.11397058823529412,
+              "boss_hp_ratio": 0.6217391304347826,
+              "gap": 0.5077685421994884
+            },
+            {
+              "round": 20,
+              "party_hp_ratio": 0.0625,
+              "boss_hp_ratio": 0.6217391304347826,
+              "gap": 0.5592391304347826
+            },
+            {
+              "round": 21,
+              "party_hp_ratio": 0.01838235294117647,
+              "boss_hp_ratio": 0.6086956521739131,
+              "gap": 0.5903132992327366
+            },
+            {
+              "round": 22,
+              "party_hp_ratio": 0.0,
+              "boss_hp_ratio": 0.6086956521739131,
+              "gap": 0.6086956521739131
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

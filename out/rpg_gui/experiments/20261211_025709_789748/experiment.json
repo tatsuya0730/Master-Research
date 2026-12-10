@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "job": "boss",
+  "started_at": "2026-12-11T02:57:09.806250",
+  "environment": {
+    "schema_version": 1,
+    "name": "標準環境",
+    "version": 1,
+    "boss_kind": "dragon",
+    "rules_version": "battle_v1_three_heroes_fixed_order",
+    "environment_id": "a62484e02eb4c679823c8a10875a925f97b1fe3f9f5550f4423b2d060470ab0f",
+    "settings": {
+      "default_seed": 42,
+      "boss_name": "紅翼竜",
+      "boss_hp": 500,
+      "boss_damage": {
+        "strike": 28,
+        "sweep": 18,
+        "charge": 0,
+        "heavy": 56,
+        "rest": 0
+      },
+      "heroes": [
+        {
+          "name": "戦士",
+          "role": "戦士",
+          "max_hp": 90,
+          "max_mp": 0,
+          "attack": 12
+        },
+        {
+          "name": "魔法使い",
+          "role": "魔法使い",
+          "max_hp": 110,
+          "max_mp": 30,
+          "attack": 9
+        },
+        {
+          "name": "僧侶",
+          "role": "僧侶",
+          "max_hp": 72,
+          "max_mp": 30,
+          "attack": 6
+        }
+      ],
+      "mp_costs": {
+        "magic": 4,
+        "heal": 4
+      },
+      "magic_damage": 24,
+      "heal_amount": 32,
+      "ether_amount": 15,
+      "revive_divisor": 2,
+      "guard_divisor": 2,
+      "initial_items": {
+        "revive": 2,
+        "ether": 3
+      },
+      "max_rounds": 40
+    },
+    "created_at": "2026-12-11T02:54:29.502162"
+  },
+  "settings": {
+    "default_seed": 42,
+    "boss_name": "紅翼竜",
+    "boss_hp": 500,
+    "boss_damage": {
+      "strike": 28,
+      "sweep": 18,
+      "charge": 0,
+      "heavy": 56,
+      "rest": 0
+    },
+    "heroes": [
+      {
+        "name": "戦士",
+        "role": "戦士",
+        "max_hp": 90,
+        "max_mp": 0,
+        "attack": 12
+      },
+      {
+        "name": "魔法使い",
+        "role": "魔法使い",
+        "max_hp": 110,
+        "max_mp": 30,
+        "attack": 9
+      },
+      {
+        "name": "僧侶",
+        "role": "僧侶",
+        "max_hp": 72,
+        "max_mp": 30,
+        "attack": 6
+      }
+    ],
+    "mp_costs": {
+      "magic": 4,
+      "heal": 4
+    },
+    "magic_damage": 24,
+    "heal_amount": 32,
+    "ether_amount": 15,
+    "revive_divisor": 2,
+    "guard_divisor": 2,
+    "initial_items": {
+      "revive": 2,
+      "ether": 3
+    },
+    "max_rounds": 40
+  },
+  "training": {
+    "player_episodes": 10000,
+    "boss_episodes": 20000,
+    "eval_battles": 100,
+    "validation_battles": 20,
+    "checkpoint_every": 1000,
+    "seed": 42,
+    "alpha": 0.15,
+    "gamma": 0.98,
+    "player_epsilon_start": 0.8,
+    "boss_epsilon_start": 0.6,
+    "epsilon_end": 0.05,
+    "reward": {
+      "trajectory_weight": 1.0,
+      "terminal_weight": 2.0,
+      "timeout_penalty": 2.0,
+      "step_penalty": 0.002
+    },
+    "opponent_policies": [
+      "random",
+      "rule"
+    ],
+    "opponent_weights": {
+      "random": 1.0,
+      "rule": 1.0,
+      "q_learning": 1.0
+    }
+  },
+  "launcher": {
+    "schema_version": 2,
+    "mode": "learning",
+    "boss_kind": "dragon",
+    "battle": {
+      "default_seed": 42,
+      "boss_name": "紅翼竜",
+      "boss_hp": 500,
+      "boss_damage": {
+        "strike": 28,
+        "sweep": 18,
+        "charge": 0,
+        "heavy": 56,
+        "rest": 0
+      },
+      "heroes": [
+        {
+          "name": "戦士",
+          "role": "戦士",
+          "max_hp": 90,
+          "max_mp": 0,
+          "attack": 12
+        },
+        {
+          "name": "魔法使い",
+          "role": "魔法使い",
+          "max_hp": 110,
+          "max_mp": 30,
+          "attack": 9
+        },
+        {
+          "name": "僧侶",
+          "role": "僧侶",
+          "max_hp": 72,
+          "max_mp": 30,
+          "attack": 6
+        }
+      ],
+      "mp_costs": {
+        "magic": 4,
+        "heal": 4
+      },
+      "magic_damage": 24,
+      "heal_amount": 32,
+      "ether_amount": 15,
+      "revive_divisor": 2,
+      "guard_divisor": 2,
+      "initial_items": {
+        "revive": 2,
+        "ether": 3
+      },
+      "max_rounds": 40
+    },
+    "ether_enabled": true,
+    "revive_enabled": true,
+    "speed_enabled": false,
+    "bard_enabled": false,
+    "learned_boss": false,
+    "boss_model": "",
+    "player_model": "C:\\Users\\tatsu\\Master-Research\\out\\rpg_gui\\experiments\\20261211_025539_968346\\player_q.json",
+    "policies": [
+      "random",
+      "rule"
+    ],
+    "battles": 100,
+    "seed": 42,
+    "detailed_logs": false,
+    "output_dir": "C:\\Users\\tatsu\\Master-Research\\out\\rpg_gui\\experiments",
+    "environment_name": "標準環境",
+    "environment_version": 1,
+    "environment_paths": [
+      "C:\\Users\\tatsu\\Master-Research\\rpg_gui\\experiment_library\\environments\\28d2dcf1f8db4dd3bb9c32989530decb.json"
+    ],
+    "selected_environment": "C:\\Users\\tatsu\\Master-Research\\rpg_gui\\experiment_library\\environments\\28d2dcf1f8db4dd3bb9c32989530decb.json",
+    "condition_name": "条件A",
+    "condition_paths": [],
+    "selected_condition": "",
+    "training": {
+      "player_episodes": 10000,
+      "boss_episodes": 20000,
+      "eval_battles": 100,
+      "validation_battles": 20,
+      "checkpoint_every": 1000,
+      "seed": 42,
+      "alpha": 0.15,
+      "gamma": 0.98,
+      "player_epsilon_start": 0.8,
+      "boss_epsilon_start": 0.6,
+      "epsilon_end": 0.05,
+      "reward": {
+        "trajectory_weight": 1.0,
+        "terminal_weight": 2.0,
+        "timeout_penalty": 2.0,
+        "step_penalty": 0.002
+      },
+      "opponent_policies": [
+        "random",
+        "rule"
+      ],
+      "opponent_weights": {
+        "random": 1.0,
+        "rule": 1.0,
+        "q_learning": 1.0
+      }
+    }
+  },
+  "frozen_player_model_id": null
+}

@@ -1,0 +1,8 @@
+{
+  "boss_hp": 600,
+  "boss_damage": {
+    "strike": 30,
+    "sweep": 20,
+    "heavy": 60
+  }
+}

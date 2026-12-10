@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "name": "2026-12-11 04:19 紅翼竜 HP500 MP薬3 復活2 防御1/4",
+  "version": 1,
+  "boss_kind": "dragon",
+  "rules_version": "battle_v2_breath_recovery_guard4",
+  "environment_id": "8695828937ecaf631b23cae36f04843e65837cc3df858eb440f1e1d11c65e92b",
+  "settings": {
+    "default_seed": 42,
+    "boss_name": "紅翼竜",
+    "boss_hp": 500,
+    "boss_damage": {
+      "strike": 28,
+      "sweep": 18,
+      "charge": 0,
+      "heavy": 56,
+      "rest": 0
+    },
+    "heroes": [
+      {
+        "name": "戦士",
+        "role": "戦士",
+        "max_hp": 90,
+        "max_mp": 0,
+        "attack": 12
+      },
+      {
+        "name": "魔法使い",
+        "role": "魔法使い",
+        "max_hp": 110,
+        "max_mp": 30,
+        "attack": 9
+      },
+      {
+        "name": "僧侶",
+        "role": "僧侶",
+        "max_hp": 72,
+        "max_mp": 30,
+        "attack": 6
+      }
+    ],
+    "mp_costs": {
+      "magic": 4,
+      "heal": 4
+    },
+    "magic_damage": 24,
+    "heal_amount": 32,
+    "ether_amount": 15,
+    "revive_divisor": 2,
+    "guard_divisor": 4,
+    "initial_items": {
+      "revive": 2,
+      "ether": 3
+    },
+    "max_rounds": 40
+  },
+  "created_at": "2026-12-11T04:19:35.570596"
+}

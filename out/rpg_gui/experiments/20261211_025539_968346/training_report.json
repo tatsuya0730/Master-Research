@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "job": "player",
+  "environment": {
+    "schema_version": 1,
+    "name": "標準環境",
+    "version": 1,
+    "boss_kind": "dragon",
+    "rules_version": "battle_v1_three_heroes_fixed_order",
+    "environment_id": "a62484e02eb4c679823c8a10875a925f97b1fe3f9f5550f4423b2d060470ab0f",
+    "settings": {
+      "default_seed": 42,
+      "boss_name": "紅翼竜",
+      "boss_hp": 500,
+      "boss_damage": {
+        "strike": 28,
+        "sweep": 18,
+        "charge": 0,
+        "heavy": 56,
+        "rest": 0
+      },
+      "heroes": [
+        {
+          "name": "戦士",
+          "role": "戦士",
+          "max_hp": 90,
+          "max_mp": 0,
+          "attack": 12
+        },
+        {
+          "name": "魔法使い",
+          "role": "魔法使い",
+          "max_hp": 110,
+          "max_mp": 30,
+          "attack": 9
+        },
+        {
+          "name": "僧侶",
+          "role": "僧侶",
+          "max_hp": 72,
+          "max_mp": 30,
+          "attack": 6
+        }
+      ],
+      "mp_costs": {
+        "magic": 4,
+        "heal": 4
+      },
+      "magic_damage": 24,
+      "heal_amount": 32,
+      "ether_amount": 15,
+      "revive_divisor": 2,
+      "guard_divisor": 2,
+      "initial_items": {
+        "revive": 2,
+        "ether": 3
+      },
+      "max_rounds": 40
+    },
+    "created_at": "2026-12-11T02:54:29.502162"
+  },
+  "settings": {
+    "default_seed": 42,
+    "boss_name": "紅翼竜",
+    "boss_hp": 500,
+    "boss_damage": {
+      "strike": 28,
+      "sweep": 18,
+      "charge": 0,
+      "heavy": 56,
+      "rest": 0
+    },
+    "heroes": [
+      {
+        "name": "戦士",
+        "role": "戦士",
+        "max_hp": 90,
+        "max_mp": 0,
+        "attack": 12
+      },
+      {
+        "name": "魔法使い",
+        "role": "魔法使い",
+        "max_hp": 110,
+        "max_mp": 30,
+        "attack": 9
+      },
+      {
+        "name": "僧侶",
+        "role": "僧侶",
+        "max_hp": 72,
+        "max_mp": 30,
+        "attack": 6
+      }
+    ],
+    "mp_costs": {
+      "magic": 4,
+      "heal": 4
+    },
+    "magic_damage": 24,
+    "heal_amount": 32,
+    "ether_amount": 15,
+    "revive_divisor": 2,
+    "guard_divisor": 2,
+    "initial_items": {
+      "revive": 2,
+      "ether": 3
+    },
+    "max_rounds": 40
+  },
+  "training_config": {
+    "player_episodes": 10000,
+    "boss_episodes": 20000,
+    "eval_battles": 100,
+    "validation_battles": 20,
+    "checkpoint_every": 1000,
+    "seed": 42,
+    "alpha": 0.15,
+    "gamma": 0.98,
+    "player_epsilon_start": 0.8,
+    "boss_epsilon_start": 0.6,
+    "epsilon_end": 0.05,
+    "reward": {
+      "trajectory_weight": 1.0,
+      "terminal_weight": 2.0,
+      "timeout_penalty": 2.0,
+      "step_penalty": 0.002
+    },
+    "opponent_policies": [
+      "random",
+      "rule"
+    ],
+    "opponent_weights": {
+      "random": 1.0,
+      "rule": 1.0,
+      "q_learning": 1.0
+    }
+  },
+  "episodes_attempted": 10000,
+  "selected_episode": 4000,
+  "curve": [
+    {
+      "episode": 1000,
+      "validation_win_rate": 0.15,
+      "validation_remaining_boss_hp": 0.1285,
+      "states": 1921
+    },
+    {
+      "episode": 2000,
+      "validation_win_rate": 0.65,
+      "validation_remaining_boss_hp": 0.014000000000000002,
+      "states": 2344
+    },
+    {
+      "episode": 3000,
+      "validation_win_rate": 0.7,
+      "validation_remaining_boss_hp": 0.021,
+      "states": 2582
+    },
+    {
+      "episode": 4000,
+      "validation_win_rate": 0.7,
+      "validation_remaining_boss_hp": 0.0198,
+      "states": 2798
+    },
+    {
+      "episode": 5000,
+      "validation_win_rate": 0.3,
+      "validation_remaining_boss_hp": 0.0826,
+      "states": 2955
+    },
+    {
+      "episode": 6000,
+      "validation_win_rate": 0.4,
+      "validation_remaining_boss_hp": 0.0507,
+      "states": 3100
+    },
+    {
+      "episode": 7000,
+      "validation_win_rate": 0.35,
+      "validation_remaining_boss_hp": 0.0359,
+      "states": 3190
+    },
+    {
+      "episode": 8000,
+      "validation_win_rate": 0.5,
+      "validation_remaining_boss_hp": 0.038900000000000004,
+      "states": 3280
+    },
+    {
+      "episode": 9000,
+      "validation_win_rate": 0.05,
+      "validation_remaining_boss_hp": 0.15319999999999998,
+      "states": 3351
+    },
+    {
+      "episode": 10000,
+      "validation_win_rate": 0.05,
+      "validation_remaining_boss_hp": 0.15109999999999998,
+      "states": 3420
+    }
+  ],
+  "opponent_episode_counts": null,
+  "model_path": "C:\\Users\\tatsu\\Master-Research\\out\\rpg_gui\\experiments\\20261211_025539_968346\\player_q.json",
+  "model_id": "a820e56b0edd5a23401a68b485f839386442288739dab3dc61d9922a55990e71",
+  "frozen_player_model_id": null
+}
